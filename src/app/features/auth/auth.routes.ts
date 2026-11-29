@@ -1,11 +1,39 @@
 import { Routes } from '@angular/router';
+import { provideTranslocoScope } from '@jsverse/transloco';
+import { guestGuard } from '@core/auth/guards';
+import { challengeGuard, LoginFlow } from './application/login-flow';
 
 /** Routes owned by the auth feature. Mounted under the auth layout in app.routes.ts. */
 export const AUTH_ROUTES: Routes = [
   {
-    path: 'login',
-    title: 'Ewan ERP | Sign in',
-    loadComponent: () => import('./pages/login/login-page').then((m) => m.LoginPage),
+    path: '',
+    canActivateChild: [guestGuard],
+    providers: [LoginFlow, provideTranslocoScope('auth')],
+    children: [
+      {
+        path: 'login',
+        title: 'common.titles.login',
+        loadComponent: () => import('./presentation/login-page').then((m) => m.LoginPage),
+      },
+      {
+        path: 'login/verify',
+        title: 'common.titles.login',
+        canActivate: [challengeGuard('otp-required')],
+        loadComponent: () => import('./presentation/verify-page').then((m) => m.VerifyPage),
+      },
+      {
+        path: 'login/new-password',
+        title: 'common.titles.login',
+        canActivate: [challengeGuard('password-change-required')],
+        loadComponent: () =>
+          import('./presentation/new-password-page').then((m) => m.NewPasswordPage),
+      },
+      {
+        path: 'forgot-password',
+        title: 'common.titles.forgotPassword',
+        loadComponent: () =>
+          import('./presentation/forgot-password-page').then((m) => m.ForgotPasswordPage),
+      },
+    ],
   },
-  { path: '', redirectTo: 'login', pathMatch: 'full' },
 ];

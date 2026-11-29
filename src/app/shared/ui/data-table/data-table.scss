@@ -1,0 +1,82 @@
+:host {
+  display: block;
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+th {
+  height: 2.5rem;
+  padding: var(--space-1) var(--space-3);
+  background: var(--color-surface-alt);
+  color: var(--color-text-strong);
+  font-weight: 700;
+  text-align: start;
+  white-space: nowrap;
+}
+
+td {
+  height: 2.75rem;
+  padding: var(--space-1) var(--space-3);
+  border-block-end: 1px solid var(--color-divider);
+  white-space: nowrap;
+
+  &.wrap {
+    min-width: 14rem;
+    white-space: normal;
+  }
+}
+
+tbody tr:not(.state) {
+  transition: background-color var(--duration-fast);
+
+  &:hover {
+    background: var(--color-surface-hover);
+  }
+
+  &.selected {
+    background: var(--color-primary-soft);
+  }
+}
+
+.select {
+  width: 2.75rem;
+  text-align: center;
+}
+
+.sort {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-weight: inherit;
+
+  app-icon {
+    opacity: 0.5;
+  }
+
+  &:hover,
+  &--active {
+    color: var(--color-primary);
+  }
+
+  &--active app-icon {
+    opacity: 1;
+  }
+}
+
+.state td {
+  border: 0;
+  white-space: normal;
+}

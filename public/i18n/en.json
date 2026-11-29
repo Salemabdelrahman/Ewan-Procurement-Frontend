@@ -1,0 +1,317 @@
+{
+  "common": {
+    "appName": "Ewan Procurement",
+    "companyName": "Ewan Human Resources Company",
+    "systemName": "Procurement & Inventory",
+    "titles": {
+      "login": "Sign in",
+      "forgotPassword": "Forgot password"
+    },
+    "loading": "Loading",
+    "close": "Close",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "save": "Save",
+    "clear": "Clear",
+    "search": "Search",
+    "retry": "Try again",
+    "download": "Download",
+    "remove": "Remove",
+    "home": "Home page",
+    "skipToContent": "Skip to content",
+    "switchLanguage": "Change language to Arabic"
+  },
+  "nav": {
+    "label": "Main menu",
+    "toggle": "Show or hide the menu",
+    "userMenu": "User menu of {{ name }}",
+    "logout": "Sign out",
+    "groups": {
+      "general": "General",
+      "warehouse": "Warehouse",
+      "purchasing": "Purchasing",
+      "finance": "Finance & reports",
+      "setup": "Master data"
+    },
+    "dashboard": "Dashboard",
+    "requisitions": "Requisitions",
+    "workflow": "Approvals",
+    "inventory": "Inventory",
+    "receiving": "Receiving & inspection",
+    "procurement": "Procurement",
+    "suppliers": "Suppliers",
+    "finance": "Invoices & payments",
+    "custodyAssets": "Custody & assets",
+    "reporting": "Reports",
+    "catalog": "Products",
+    "organization": "Organization & warehouses"
+  },
+  "dashboard": {
+    "welcome": "Welcome, {{ name }}",
+    "subtitle": "Follow requisitions, purchasing and stock",
+    "emptyTitle": "No indicators yet",
+    "emptyMessage": "Pending requests, purchase orders and due invoices will appear here once the services are connected."
+  },
+  "pages": {
+    "comingSoon": "This section is under development and will be available in a coming release.",
+    "forbidden": {
+      "title": "You do not have permission",
+      "message": "You are not allowed to open this page. Contact the system administrator if you need it."
+    },
+    "notFound": {
+      "title": "Page not found",
+      "message": "The link may be wrong or the page was moved."
+    },
+    "error": {
+      "title": "Something went wrong",
+      "message": "The operation could not be completed. Try again in a moment."
+    }
+  },
+  "errors": {
+    "unexpected": "An unexpected error occurred. Try again.",
+    "newVersion": "A new version is available. Refresh the page to continue.",
+    "sessionExpired": "Your session has ended. Sign in again.",
+    "kinds": {
+      "network": "Could not reach the server. Check your connection.",
+      "unauthenticated": "Your session has ended. Sign in again.",
+      "forbidden": "You do not have permission for this action.",
+      "not-found": "The requested item does not exist.",
+      "validation": "Some data is not correct. Check the fields.",
+      "conflict": "The document has changed. Refresh and try again.",
+      "business": "The action is not allowed by the business rules.",
+      "unavailable": "The service is not available now. Try again in a moment.",
+      "server": "A server error occurred. Try again in a moment.",
+      "unknown": "An unexpected error occurred. Try again."
+    },
+    "codes": {
+      "VALIDATION_FAILED": "Some data is not correct. Check the fields.",
+      "FORBIDDEN_SCOPE": "This document is outside your scope.",
+      "DOCUMENT_NOT_FOUND": "The document does not exist.",
+      "INVALID_DOCUMENT_STATE": "The action is not allowed in the current document state.",
+      "INVALID_TRANSITION": "The document cannot move to this state.",
+      "CONCURRENCY_CONFLICT": "Another user changed this document before you.",
+      "STALE_DOCUMENT_VERSION": "Another user changed this document before you.",
+      "IDEMPOTENCY_KEY_REUSE": "This request was already sent with different data.",
+      "INSUFFICIENT_STOCK": "There is not enough stock available.",
+      "POLICY_VIOLATION": "The purchasing policy conditions are not met.",
+      "APPROVAL_CONFLICT": "You cannot approve this document.",
+      "INVOICE_MISMATCH": "The invoice does not match the order or the receipt.",
+      "DEPENDENCY_UNAVAILABLE": "An external service is not available now. Try again in a moment.",
+      "INVALID_CREDENTIALS": "The username or password is not correct.",
+      "INVALID_OTP": "The verification code is not correct.",
+      "AUTH_NOT_CONFIGURED": "The sign-in service is not connected yet."
+    }
+  },
+  "validation": {
+    "required": "This field is required",
+    "invalid": "The value is not valid",
+    "email": "The email address is not valid",
+    "pattern": "The format is not valid",
+    "min": "The lowest value is {{ min }}",
+    "max": "The highest value is {{ max }}",
+    "minLength": "At least {{ minLength }} characters",
+    "maxLength": "At most {{ maxLength }} characters",
+    "minDate": "The date is earlier than allowed",
+    "maxDate": "The date is later than allowed",
+    "otpIncomplete": "Enter the full code",
+    "passwordPolicy": "The password does not meet the rules",
+    "passwordMismatch": "The passwords do not match"
+  },
+  "ui": {
+    "breadcrumb": "Breadcrumb",
+    "password": {
+      "show": "Show password",
+      "hide": "Hide password"
+    },
+    "otp": {
+      "digit": "Digit {{ index }} of {{ count }}"
+    },
+    "select": {
+      "placeholder": "Select",
+      "empty": "No results"
+    },
+    "reason": {
+      "label": "Reason"
+    },
+    "conflict": {
+      "title": "The document was changed",
+      "message": "Another user saved a change to this document after you opened it. Reload to see the latest version; you will need to enter your changes again.",
+      "reload": "Reload data",
+      "stay": "Stay here"
+    },
+    "unsaved": {
+      "title": "Unsaved changes",
+      "message": "You have changes that are not saved. You will lose them if you leave this page.",
+      "leave": "Leave without saving",
+      "stay": "Stay on the page"
+    },
+    "idle": {
+      "title": "Are you still there?",
+      "message": "Your session will end in {{ seconds }} seconds because there is no activity.",
+      "stay": "Continue working",
+      "logout": "Sign out"
+    },
+    "error": {
+      "title": "The data could not be loaded",
+      "message": "Check your connection and try again."
+    },
+    "table": {
+      "selectAll": "Select all rows",
+      "selectRow": "Select row",
+      "emptyTitle": "No data",
+      "emptyMessage": "Try a different search or filter."
+    },
+    "paginator": {
+      "label": "Pagination",
+      "pageSize": "Rows",
+      "range": "{{ from }} - {{ to }} of {{ total }}",
+      "page": "Page {{ page }} of {{ pages }}",
+      "previous": "Previous page",
+      "next": "Next page"
+    },
+    "filter": {
+      "title": "Filter",
+      "apply": "Apply",
+      "reset": "Reset"
+    },
+    "stepper": {
+      "done": "Completed",
+      "current": "Current",
+      "upcoming": "Upcoming",
+      "error": "Stopped"
+    },
+    "masked": {
+      "show": "Show value",
+      "hide": "Hide value"
+    },
+    "files": {
+      "none": "No attachments",
+      "preview": "Preview file",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "rotate": "Rotate",
+      "previous": "Previous file",
+      "next": "Next file",
+      "position": "{{ index }} of {{ count }}",
+      "loadFailed": "The file could not be loaded",
+      "loadFailedHint": "It may have been deleted or the connection is weak.",
+      "unsupported": "This type cannot be previewed",
+      "unsupportedHint": "Download the file to open it on your device."
+    },
+    "upload": {
+      "drop": "Drop files here or",
+      "browse": "choose from your device",
+      "rules": "{{ types }} - up to {{ size }} MB per file",
+      "tooMany": "The limit is {{ max }} files",
+      "uploading": "Uploading",
+      "failed": "The upload failed",
+      "problem": {
+        "type": "This file type is not allowed",
+        "size": "The file is larger than {{ size }} MB",
+        "empty": "The file is empty",
+        "content": "The file content does not match its type"
+      }
+    }
+  },
+  "status": {
+    "Draft": "Draft",
+    "PendingApproval": "Pending approval",
+    "Approved": "Approved",
+    "UnderInventoryReview": "Under inventory review",
+    "InFulfillment": "In fulfillment",
+    "PartiallyFulfilled": "Partially fulfilled",
+    "Fulfilled": "Fulfilled",
+    "ReturnedForCorrection": "Returned for correction",
+    "Rejected": "Rejected",
+    "Cancelled": "Cancelled",
+    "Published": "Published",
+    "QuotationsReceived": "Quotations received",
+    "Evaluated": "Evaluated",
+    "Closed": "Closed",
+    "Sent": "Sent to supplier",
+    "PartiallyReceived": "Partially received",
+    "FullyReceived": "Fully received",
+    "UnderInspection": "Under inspection",
+    "Accepted": "Accepted",
+    "PartiallyAccepted": "Partially accepted",
+    "Posted": "Posted",
+    "PartiallyIssued": "Partially issued",
+    "Issued": "Issued",
+    "Acknowledged": "Acknowledged by beneficiary",
+    "UnderMatching": "Under matching",
+    "MatchingException": "Matching exception",
+    "PartiallyPaid": "Partially paid",
+    "Paid": "Paid",
+    "Processing": "Processing",
+    "Failed": "Failed"
+  },
+  "integration": {
+    "committed": "Saved",
+    "queued": "Waiting to be sent",
+    "acknowledged": "Received by the external system",
+    "reconciled": "Reconciled",
+    "failed": "Sending failed"
+  },
+  "quantity": {
+    "requested": "Requested",
+    "reserved": "Reserved",
+    "issued": "Issued",
+    "purchaseDemand": "Purchase demand",
+    "onOrder": "On order",
+    "received": "Received",
+    "cancelled": "Cancelled",
+    "outstanding": "Outstanding"
+  },
+  "workflow": {
+    "approve": "Approve",
+    "return": "Return for correction",
+    "reject": "Reject",
+    "reason": "Reason",
+    "commentOptional": "Comment (optional)",
+    "onBehalfOf": "On behalf of {{ name }}",
+    "empty": "No actions yet",
+    "dialog": {
+      "approve": "Approve the document",
+      "return": "Return the document for correction",
+      "reject": "Reject the document",
+      "action": "Confirm action: {{ action }}",
+      "count": "The action applies to {{ count }} document(s)."
+    },
+    "history": {
+      "submit": "submitted",
+      "approve": "approved",
+      "reject": "rejected",
+      "return": "returned for correction",
+      "resubmit": "resubmitted",
+      "cancel": "cancelled",
+      "delegate": "delegated",
+      "escalate": "escalated",
+      "unknown": "took an action"
+    },
+    "groups": "Stage groups",
+    "stages": "Workflow stages",
+    "comment": "Comment",
+    "selectFirst": "Select one or more documents in the table to take an action.",
+    "selectedCount": "{{ count }} documents selected",
+    "showHistory": "Comments and history",
+    "historyTitle": "History of {{ code }}",
+    "currentStage": "Current stage",
+    "loadFailed": "The workflow stages could not be loaded",
+    "result": {
+      "changed": "The status of these documents changed",
+      "unchanged": "The status of these documents did not change",
+      "dismiss": "Hide the result"
+    },
+    "task": {
+      "step": "Step",
+      "pending": "Pending",
+      "created": "Created on",
+      "due": "Due on",
+      "view": "View history"
+    },
+    "inbox": {
+      "title": "Pending requests",
+      "empty": "No pending requests"
+    }
+  }
+}

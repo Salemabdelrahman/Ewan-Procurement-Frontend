@@ -1,0 +1,72 @@
+// One look for every native control. Shared form components put this class on their inner element.
+.app-control {
+  width: 100%;
+  min-height: var(--control-height);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--text-md);
+  text-align: start;
+  transition:
+    border-color var(--duration-fast),
+    box-shadow var(--duration-fast);
+
+  &::placeholder {
+    color: var(--color-text-muted);
+    opacity: 0.85;
+  }
+
+  &:hover:not(:disabled, [readonly]) {
+    border-color: var(--color-border-strong);
+  }
+
+  &:focus,
+  &[aria-expanded='true'] {
+    border-color: var(--color-primary);
+    outline: none;
+    box-shadow: var(--focus-ring);
+  }
+
+  &[aria-invalid='true'] {
+    border-color: var(--color-danger-text);
+
+    &:focus {
+      box-shadow: 0 0 0 3px rgb(179 33 60 / 18%);
+    }
+  }
+
+  &:disabled,
+  &[readonly] {
+    background: var(--color-surface-alt);
+    color: var(--color-text-muted);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.app-control-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.app-control-affix {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: var(--color-text-muted);
+
+  &--start {
+    inset-inline-start: var(--space-3);
+    pointer-events: none;
+  }
+
+  &--end {
+    inset-inline-end: var(--space-1);
+  }
+}

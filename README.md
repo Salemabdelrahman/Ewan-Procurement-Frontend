@@ -1,60 +1,57 @@
-# Ewan ERP Login UI
+# Ewan Procurement: web client
 
-This project contains the Angular foundation and a standalone, frontend-only login screen styled to match the existing Ewan ERP applications. It does not authenticate users or connect to a backend.
+Frontend of the Procurement & Inventory Management System. Arabic and English, RTL and LTR.
+
+**Status:** the shared foundation is ready (login, popups, file preview and upload, interceptors,
+UI kit, layouts). Business screens are not built yet and no backend is connected.
 
 ## Stack
 
-- Angular 22.3
-- PrimeNG 22.1 is retained as a project dependency, but no PrimeNG component or theme is currently initialized.
-- SCSS and standalone Angular components
-- Cairo font and Ewan login assets
+| Area      | Choice                                                                      |
+| --------- | --------------------------------------------------------------------------- |
+| Framework | Angular 22 (standalone, zoneless, signals, Signal Forms)                    |
+| UI        | Own UI kit on Angular CDK (MIT, free). No PrimeNG: version 22 is commercial |
+| Languages | Transloco, one file per module, loaded when needed                          |
+| Icons     | Lucide (ISC), only the icons we list are bundled                            |
+| Font      | Cairo variable font, self-hosted (OFL)                                      |
+| Quality   | ESLint with architecture rules, Prettier, Vitest, GitHub Actions            |
 
-PrimeNG 22 showed a PrimeUI license warning during preview. Its components and theme are intentionally not initialized until the company confirms the licensing setup. The current login uses native form controls, matching the reference applications.
-
-## Run locally
-
-From PowerShell:
+## Run
 
 ```powershell
 npm.cmd install
-npm.cmd start
+npm.cmd start          # http://localhost:4200
+npm.cmd run check      # format + lint + translations + tests + production build (same as CI)
 ```
 
-Open `http://localhost:4200/`. To build or run unit tests:
+Development users (in-memory, password `Demo@1234`; they do not exist in production builds):
 
-```powershell
-npm.cmd run build
-npm.cmd test -- --watch=false
-```
+| User      | Shows                                     |
+| --------- | ----------------------------------------- |
+| `demo`    | Direct login                              |
+| `otp`     | Login with a verification code (`1234`)   |
+| `newuser` | Password change required before first use |
+
+**UI kit:** open `http://localhost:4200/dev/ui-kit` to see every shared component.
 
 ## Structure
 
 ```text
 src/
-  environments/        Build-time config (apiBaseUrl)
+  styles/           Design tokens, base styles, native controls, overlays
+  environments/     API URL, enabled releases, idle timeout
+  testing/          Test providers
   app/
-    core/              Singletons: config tokens, interceptors, guards, root services (@core/*)
-    shared/            Stateless reusable UI kit, pipes, directives, utils (@shared/*)
-    layouts/           App shells, e.g. auth-layout (@layouts/*)
-    features/          One lazy-loaded folder per business domain (@features/*)
-      auth/
-        auth.routes.ts
-        pages/login/
-    app.config.ts
-    app.routes.ts
-  assets/fonts/
-  styles.scss
-docs/
-  ARCHITECTURE_PLAN.md   Roadmap, conventions and open decisions
-  PROJECT_ANALYSIS.md    Full project analysis (start here)
+    shared/         Knows nothing about the app
+      ui/           UI kit: forms, dialog, toast, files, data-table, ...
+      business/     Procurement display components: status, workflow, quantities, money
+    core/           App services: auth, http, errors, i18n, config
+    layouts/        auth-layout, main-layout
+    features/       One folder per module: domain / application / infrastructure / presentation
+    composition/    Chooses gateway implementations and module routes
 ```
 
-Each layer has a README.md with its import rules. Read [docs/PROJECT_ANALYSIS.md](docs/PROJECT_ANALYSIS.md) first.
+Dependencies go one way: `shared <- core <- layouts / features`. Features never import each other.
+ESLint fails the build when this is broken.
 
-The login styles in the reference projects use `#990c63` and `#7f0060`; a Core UI design-token file also uses `#a3257c` as the brand color. The login page follows the shared login-screen colors pending confirmation of the canonical company token.
-
-## References
-
-- [Angular style guide](https://angular.dev/style-guide)
-- [PrimeNG installation](https://primeng.dev/installation)
-- [PrimeNG theming](https://primeng.dev/theming)
+Read [docs/PROJECT_ANALYSIS.md](docs/PROJECT_ANALYSIS.md) for the details and the decisions.

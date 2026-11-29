@@ -1,10 +1,12 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { TranslocoPipe } from '@jsverse/transloco';
+import { LanguageSwitcher } from '../components/language-switcher';
 
 @Component({
-  imports: [RouterOutlet],
   selector: 'app-auth-layout',
-  styleUrl: './auth-layout.scss',
+  imports: [LanguageSwitcher, RouterOutlet, TranslocoPipe],
   templateUrl: './auth-layout.html',
+  styleUrl: './auth-layout.scss',
 })
 export class AuthLayout {}

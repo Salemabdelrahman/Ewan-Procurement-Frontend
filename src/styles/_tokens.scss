@@ -1,0 +1,128 @@
+// Design tokens. Two levels:
+//   1. primitives (--brand-600): raw values from the Ewan ERP projects. Never use them in components.
+//   2. semantic (--color-primary): what components use. A theme only overrides this level.
+
+:root {
+  // ----- Primitives: brand (Business / HR ERP, matches the company logo)
+  --brand-50: #faf6fb;
+  --brand-100: #f3e5f5;
+  --brand-200: #e6cbe0;
+  --brand-400: #b857a8;
+  --brand-600: #a3257c;
+  --brand-700: #8d317f;
+  --brand-800: #65245b;
+
+  // ----- Primitives: neutrals
+  --neutral-0: #ffffff;
+  --neutral-50: #f4f3f8;
+  --neutral-75: #f2f3f8;
+  --neutral-100: #eeeff4;
+  --neutral-200: #ebedf2;
+  --neutral-300: #ced4da;
+  --neutral-500: #868b98;
+  --neutral-600: #646876;
+  --neutral-700: #474a56;
+  --neutral-800: #3d4149;
+  --navy-700: #132e5a;
+  --navy-800: #10216c;
+
+  // ----- Semantic: surfaces and text
+  --color-bg: var(--neutral-75);
+  --color-surface: var(--neutral-0);
+  --color-surface-alt: var(--neutral-50);
+  --color-surface-hover: var(--neutral-100);
+  --color-surface-inverse: var(--neutral-800);
+  --color-text: var(--neutral-800);
+  --color-text-strong: var(--neutral-700);
+  --color-text-muted: var(--neutral-600);
+  --color-text-inverse: var(--neutral-0);
+  --color-title: var(--navy-800);
+  --color-icon: var(--navy-700);
+  --color-border: var(--neutral-300);
+  --color-border-strong: var(--neutral-500);
+  --color-divider: var(--neutral-200);
+  --color-backdrop: rgb(19 23 41 / 48%);
+
+  // ----- Semantic: brand
+  --color-primary: var(--brand-600);
+  --color-primary-hover: var(--brand-700);
+  --color-primary-active: var(--brand-800);
+  --color-primary-soft: var(--brand-50);
+  --color-primary-soft-strong: var(--brand-100);
+  --color-primary-border: var(--brand-200);
+  --color-on-primary: var(--neutral-0);
+  --gradient-brand: linear-gradient(135deg, var(--brand-600), var(--brand-800));
+
+  // ----- Semantic: status. `*-accent` is the company colour (fills, icons, borders);
+  // `*-text` is a darker shade because the accents are below AA contrast as text.
+  --color-success-accent: #34bfa3;
+  --color-success-soft: #e6f7f3;
+  --color-success-text: #0c6b57;
+  --color-warning-accent: #ffb822;
+  --color-warning-soft: #fff6e0;
+  --color-warning-text: #85570a;
+  --color-danger-accent: #f4516c;
+  --color-danger-soft: #feecef;
+  --color-danger-text: #b3213c;
+  --color-danger-hover: #8f1830;
+  --color-info-accent: #36a3f7;
+  --color-info-soft: #e8f4fe;
+  --color-info-text: #11609f;
+  --color-neutral-accent: #929292;
+  --color-neutral-soft: #f0f1f4;
+  --color-neutral-text: #52565f;
+
+  // ----- Typography
+  --font-family: 'Cairo Variable', 'Cairo', Tahoma, Arial, sans-serif;
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-md: 0.875rem;
+  --text-lg: 1rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+
+  // ----- Spacing (4px grid)
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+
+  // ----- Shape
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.6875rem;
+  --radius-xl: 1rem;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 3px rgb(33 43 65 / 14%);
+  --shadow-md: 0 2px 14px rgb(33 43 65 / 12%);
+  --shadow-lg: 0 12px 36px rgb(33 43 65 / 22%);
+  --focus-ring: 0 0 0 3px rgb(163 37 124 / 24%);
+
+  // ----- Sizes
+  --control-height: 2.5rem;
+  --control-height-sm: 2rem;
+  --control-height-lg: 3rem;
+  --header-height: 4.375rem;
+  --sidebar-width: 16rem;
+  --sidebar-width-collapsed: 4.75rem;
+
+  // ----- Motion and layers
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --z-header: 100;
+  --z-sidebar: 110;
+  --z-overlay: 1000;
+  --z-toast: 1100;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+  }
+}

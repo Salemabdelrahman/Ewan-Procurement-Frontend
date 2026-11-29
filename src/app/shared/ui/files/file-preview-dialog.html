@@ -1,0 +1,95 @@
+<app-dialog-shell flush [heading]="file().name" [icon]="icon()">
+  <ng-container dialogTools>
+    @if (kind() === 'image' && blob.hasValue()) {
+      <button
+        appIconButton
+        icon="zoom-out"
+        [label]="'ui.files.zoomOut' | transloco"
+        (click)="zoomBy(-1)"
+      ></button>
+      <span class="zoom u-numeric u-ltr" aria-live="polite">{{ zoomPercent() }}%</span>
+      <button
+        appIconButton
+        icon="zoom-in"
+        [label]="'ui.files.zoomIn' | transloco"
+        (click)="zoomBy(1)"
+      ></button>
+      <button
+        appIconButton
+        icon="rotate"
+        [label]="'ui.files.rotate' | transloco"
+        (click)="rotate()"
+      ></button>
+    }
+    <button
+      appIconButton
+      icon="download"
+      [label]="'common.download' | transloco"
+      [disabled]="!blob.hasValue()"
+      (click)="download()"
+    ></button>
+  </ng-container>
+
+  <div class="stage">
+    @if (blob.isLoading()) {
+      <app-spinner [size]="36" />
+    } @else if (blob.error()) {
+      <app-error-state
+        [heading]="'ui.files.loadFailed' | transloco"
+        [message]="'ui.files.loadFailedHint' | transloco"
+        (retry)="blob.reload()"
+      />
+    } @else {
+      @switch (kind()) {
+        @case ('image') {
+          @if (imageUrl(); as url) {
+            <img [src]="url" [alt]="file().name" [style.transform]="transform()" />
+          }
+        }
+        @case ('pdf') {
+          @if (pdfUrl(); as url) {
+            <iframe [src]="url" [title]="file().name"></iframe>
+          }
+        }
+        @case ('text') {
+          <pre dir="auto">{{ text() }}</pre>
+        }
+        @default {
+          <app-empty-state
+            [icon]="icon()"
+            [heading]="'ui.files.unsupported' | transloco"
+            [message]="'ui.files.unsupportedHint' | transloco"
+          >
+            <button appButton type="button" variant="primary" icon="download" (click)="download()">
+              {{ 'common.download' | transloco }}
+            </button>
+          </app-empty-state>
+        }
+      }
+    }
+  </div>
+
+  @if (data.files.length > 1) {
+    <ng-container dialogActions>
+      <button
+        appIconButton
+        icon="chevron-left"
+        flipRtl
+        [label]="'ui.files.previous' | transloco"
+        [disabled]="index() === 0"
+        (click)="step(null, -1)"
+      ></button>
+      <span class="position u-numeric">
+        {{ 'ui.files.position' | transloco: { index: index() + 1, count: data.files.length } }}
+      </span>
+      <button
+        appIconButton
+        icon="chevron-right"
+        flipRtl
+        [label]="'ui.files.next' | transloco"
+        [disabled]="index() === data.files.length - 1"
+        (click)="step(null, 1)"
+      ></button>
+    </ng-container>
+  }
+</app-dialog-shell>
