@@ -1,0 +1,72 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.skip {
+  position: fixed;
+  z-index: calc(var(--z-overlay) + 1);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  inset-block-start: -4rem;
+  inset-inline-start: var(--space-4);
+
+  &:focus {
+    inset-block-start: var(--space-2);
+  }
+}
+
+app-header {
+  position: sticky;
+  z-index: var(--z-header);
+  inset-block-start: 0;
+}
+
+.progress {
+  position: fixed;
+  z-index: calc(var(--z-header) + 1);
+  inset-block-start: calc(var(--header-height) - 2px);
+  inset-inline: 0;
+  height: 3px;
+  border-radius: 0;
+}
+
+.body {
+  display: flex;
+  align-items: flex-start;
+}
+
+.sidebar {
+  position: sticky;
+  flex: none;
+  inset-block-start: var(--header-height);
+  height: calc(100vh - var(--header-height));
+
+  &--drawer {
+    position: fixed;
+    z-index: var(--z-sidebar);
+    inset-block-start: var(--header-height);
+    inset-inline-start: 0;
+    box-shadow: var(--shadow-lg);
+  }
+}
+
+.scrim {
+  position: fixed;
+  z-index: calc(var(--z-sidebar) - 1);
+  background: var(--color-backdrop);
+  inset: var(--header-height) 0 0;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+  min-height: calc(100vh - var(--header-height));
+  padding: var(--space-5);
+
+  &:focus {
+    outline: none;
+  }
+}

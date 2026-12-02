@@ -1,0 +1,127 @@
+@use 'motion';
+
+// Card used for companies and units, matching the HR settings screens.
+:host {
+  display: block;
+}
+
+.card {
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-md);
+
+  @include motion.lift-on-hover;
+
+  &.inactive {
+    opacity: 0.65;
+  }
+}
+
+.head {
+  padding: var(--space-4) var(--space-5);
+  border-block-end: 1px solid var(--color-divider);
+  background: var(--color-surface-alt);
+}
+
+.top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-block-end: var(--space-3);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+// Primary square buttons, as in the HR system.
+.tool {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-md);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+
+  @include motion.pop-on-hover;
+
+  &:hover {
+    background: var(--color-primary-hover);
+  }
+}
+
+.name {
+  font-size: var(--text-xl);
+  font-weight: 700;
+}
+
+.sub {
+  color: var(--color-text-muted);
+}
+
+.body {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+}
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-inline-start: 4px solid var(--color-warning-accent);
+  border-radius: var(--radius-md);
+  background: var(--color-warning-soft);
+  color: var(--color-warning-text);
+
+  // HR manager row: slides toward the line end, the accent grows from 4px to 5px.
+  @include motion.nudge-on-hover;
+
+  &:hover {
+    border-inline-start-width: 5px;
+    box-shadow: 0 6px 16px rgb(245 158 11 / 20%);
+  }
+
+  strong {
+    color: var(--color-text-strong);
+  }
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-md);
+  transition: border-color var(--motion-duration) var(--motion-ease);
+
+  &:hover {
+    border-color: var(--color-primary-border);
+  }
+}
+
+// Links styled like the square tool buttons.
+.link-tool {
+  display: inline-grid;
+  place-items: center;
+}

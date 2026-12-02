@@ -1,0 +1,48 @@
+<header class="head">
+  <div class="who">
+    <span class="number u-numeric"
+      ><app-icon name="requisition" [size]="16" />{{ task().number }}</span
+    >
+    <h3 class="title">{{ task().title }}</h3>
+    @if (task().subtitle) {
+      <p class="subtitle">{{ task().subtitle }}</p>
+    }
+  </div>
+  <button
+    appIconButton
+    class="view"
+    icon="eye"
+    [label]="'workflow.task.view' | transloco"
+    (click)="viewed.emit()"
+  ></button>
+</header>
+
+<p class="step">
+  <app-icon name="approvals" [size]="18" />
+  <span class="step-label">{{ 'workflow.task.step' | transloco }}:</span>
+  <strong>{{ task().step }}</strong>
+  <span class="state">({{ 'workflow.task.pending' | transloco }})</span>
+</p>
+
+<dl class="dates">
+  <div>
+    <dt>{{ 'workflow.task.created' | transloco }}</dt>
+    <dd class="u-numeric u-ltr">{{ task().createdOn }}</dd>
+  </div>
+  @if (task().dueOn) {
+    <div>
+      <dt>{{ 'workflow.task.due' | transloco }}</dt>
+      <dd class="u-numeric u-ltr">{{ task().dueOn }}</dd>
+    </div>
+  }
+</dl>
+
+<div class="actions">
+  <app-workflow-action-bar
+    [actions]="task().actions"
+    [busy]="busy()"
+    (triggered)="triggered.emit($event)"
+  />
+  <!-- Extra actions of the page, for example "reassign" for managers. -->
+  <ng-content select="[taskActions]" />
+</div>

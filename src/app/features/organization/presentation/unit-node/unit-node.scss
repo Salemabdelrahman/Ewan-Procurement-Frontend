@@ -1,0 +1,46 @@
+:host {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.name {
+  font-size: var(--text-lg);
+}
+
+.type {
+  color: var(--color-text-muted);
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.account {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-info-text);
+  font-size: var(--text-sm);
+}
+
+// Children sit under their parent, joined by the brand line used in the HR screens.
+.children {
+  display: grid;
+  gap: var(--space-4);
+  margin-inline-start: var(--space-8);
+  padding-inline-start: var(--space-5);
+  border-inline-start: 3px solid var(--color-primary-border);
+}
+
+@media (max-width: 40rem) {
+  .children {
+    margin-inline-start: var(--space-3);
+    padding-inline-start: var(--space-3);
+  }
+}

@@ -1,0 +1,56 @@
+:host {
+  display: block;
+}
+
+.bar {
+  display: flex;
+  height: 0.5rem;
+  margin-block-end: var(--space-3);
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-hover);
+}
+
+dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  gap: var(--space-3);
+}
+
+dt {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+dd {
+  font-weight: 700;
+}
+
+.dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--color-border);
+}
+
+.bar .issued,
+.dot.issued {
+  background: var(--color-success-accent);
+}
+
+.bar .reserved,
+.dot.reserved {
+  background: var(--color-info-accent);
+}
+
+.bar .cancelled,
+.dot.cancelled {
+  background: var(--color-neutral-accent);
+}
+
+.dot.outstanding {
+  background: var(--color-primary);
+}

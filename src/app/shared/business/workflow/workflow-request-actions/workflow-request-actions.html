@@ -1,0 +1,26 @@
+<button
+  appIconButton
+  icon="history"
+  [label]="'workflow.request.history' | transloco"
+  (click)="openHistory()"
+></button>
+@if (canSubmit()) {
+  <button
+    appIconButton
+    icon="send"
+    flipRtl
+    [label]="'workflow.request.submit' | transloco"
+    [disabled]="busy()"
+    (click)="submit()"
+  ></button>
+}
+@if (canCancel()) {
+  <button
+    appIconButton
+    icon="error"
+    danger
+    [label]="'workflow.request.cancel' | transloco"
+    [disabled]="busy()"
+    (click)="cancel()"
+  ></button>
+}

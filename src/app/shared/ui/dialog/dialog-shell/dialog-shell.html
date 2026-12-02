@@ -1,0 +1,17 @@
+<header class="header">
+  @if (icon(); as name) {
+    <app-icon class="header-icon" [class]="tone()" [name]="name" [size]="22" />
+  }
+  <h2 class="title" [id]="titleId">{{ heading() }}</h2>
+  <ng-content select="[dialogTools]" />
+  @if (closable()) {
+    <button
+      appIconButton
+      icon="close"
+      [label]="'common.close' | transloco"
+      (click)="ref.close()"
+    ></button>
+  }
+</header>
+<div class="body" [class.body--flush]="flush()"><ng-content /></div>
+<footer class="footer"><ng-content select="[dialogActions]" /></footer>

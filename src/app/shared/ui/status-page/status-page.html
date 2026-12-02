@@ -1,0 +1,7 @@
+<app-empty-state
+  [icon]="icon()"
+  [heading]="titleKey() | transloco"
+  [message]="messageKey() | transloco"
+>
+  <a appButton variant="primary" icon="home" routerLink="/">{{ 'common.home' | transloco }}</a>
+</app-empty-state>

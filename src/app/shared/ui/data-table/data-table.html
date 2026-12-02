@@ -1,0 +1,101 @@
+<div class="scroll" tabindex="0" role="region" [attr.aria-label]="caption()">
+  <table [attr.aria-busy]="loading()">
+    <caption class="u-visually-hidden">
+      {{
+        caption()
+      }}
+    </caption>
+    <thead>
+      <tr>
+        @if (selectable()) {
+          <th class="select" scope="col">
+            <app-checkbox
+              [ariaLabel]="'ui.table.selectAll' | transloco"
+              [checked]="allSelected()"
+              [indeterminate]="selectedOnPage() > 0 && !allSelected()"
+              [disabled]="rows().length === 0"
+              (checkedChange)="togglePage($event)"
+            />
+          </th>
+        }
+        @for (column of columns(); track column.key) {
+          <th
+            scope="col"
+            [style.inline-size]="column.width"
+            [style.text-align]="column.align"
+            [attr.aria-sort]="ariaSort(column)"
+          >
+            @if (column.sortable) {
+              <button
+                class="sort"
+                type="button"
+                [class.sort--active]="sort()?.key === column.key"
+                (click)="toggleSort(column)"
+              >
+                {{ column.header }}
+                <app-icon [name]="sortIcon(column)" [size]="14" />
+              </button>
+            } @else {
+              {{ column.header }}
+            }
+          </th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @if (loading()) {
+        @for (row of skeletonRows; track row) {
+          <tr>
+            @if (selectable()) {
+              <td><app-skeleton width="1.125rem" /></td>
+            }
+            @for (column of columns(); track column.key) {
+              <td><app-skeleton /></td>
+            }
+          </tr>
+        }
+      } @else if (failed()) {
+        <tr class="state">
+          <td [attr.colspan]="columnCount()"><app-error-state (retry)="retry.emit()" /></td>
+        </tr>
+      } @else {
+        @for (row of rows(); track rowKey()(row)) {
+          <tr [class.selected]="selection().has(rowKey()(row))">
+            @if (selectable()) {
+              <td class="select">
+                <app-checkbox
+                  [ariaLabel]="'ui.table.selectRow' | transloco"
+                  [checked]="selection().has(rowKey()(row))"
+                  (checkedChange)="toggleRow(row)"
+                />
+              </td>
+            }
+            @for (column of columns(); track column.key) {
+              <td [style.text-align]="column.align" [class.wrap]="column.wrap">
+                @if (template(column.key); as cell) {
+                  <ng-container
+                    [ngTemplateOutlet]="cell"
+                    [ngTemplateOutletContext]="{ $implicit: row }"
+                  />
+                } @else {
+                  {{ column.value?.(row) ?? '—' }}
+                }
+              </td>
+            }
+          </tr>
+        } @empty {
+          <tr class="state">
+            <td [attr.colspan]="columnCount()">
+              <app-empty-state
+                [heading]="emptyHeading() || ('ui.table.emptyTitle' | transloco)"
+                [message]="emptyMessage() || ('ui.table.emptyMessage' | transloco)"
+              >
+                <ng-content select="[emptyAction]" />
+              </app-empty-state>
+            </td>
+          </tr>
+        }
+      }
+    </tbody>
+  </table>
+</div>

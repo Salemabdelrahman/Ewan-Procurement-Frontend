@@ -1,0 +1,3 @@
+@for (toast of service.toasts(); track toast.id) {
+  <app-toast-card [toast]="toast" (dismissed)="service.dismiss(toast.id)" />
+}

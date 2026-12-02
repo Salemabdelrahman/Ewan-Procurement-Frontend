@@ -1,0 +1,18 @@
+:host {
+  display: block;
+}
+
+.boxes {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.box {
+  width: 3.25rem;
+  height: 3.5rem;
+  padding: 0;
+  font-size: var(--text-xl);
+  font-weight: 700;
+  text-align: center;
+}

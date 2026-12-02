@@ -1,0 +1,40 @@
+{
+  "fields": {
+    "userName": "Username",
+    "password": "Password",
+    "rememberMe": "Remember me",
+    "code": "Verification code",
+    "newPassword": "New password",
+    "confirmPassword": "Confirm password"
+  },
+  "backToLogin": "Back to sign in",
+  "login": {
+    "title": "Sign in",
+    "intro": "Enter your account details to continue",
+    "forgot": "Forgot your password?",
+    "submit": "Sign in"
+  },
+  "verify": {
+    "title": "Verification code",
+    "intro": "Enter the code sent to",
+    "resend": "Send the code again",
+    "resendIn": "Send again in {{ seconds }} seconds",
+    "resent": "A new code was sent"
+  },
+  "newPassword": {
+    "title": "New password",
+    "intro": "You must change your password before the first use"
+  },
+  "rules": {
+    "length": "At least 8 characters",
+    "upper": "One capital letter",
+    "lower": "One small letter",
+    "digit": "At least one digit"
+  },
+  "forgot": {
+    "title": "Forgot password",
+    "intro": "Enter your username to receive reset instructions",
+    "submit": "Send instructions",
+    "sent": "If the account exists, you will receive password reset instructions."
+  }
+}

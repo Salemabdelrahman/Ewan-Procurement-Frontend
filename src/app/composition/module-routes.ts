@@ -1,0 +1,49 @@
+import { Route, Routes } from '@angular/router';
+import { Release, releaseGuard } from '@core/config/releases';
+
+interface ModulePlan {
+  readonly path: string;
+  readonly titleKey: string;
+  readonly release: Release;
+  /** Set when the module has its own routes; until then a "coming soon" page is shown. */
+  readonly load?: () => Promise<Routes>;
+}
+
+/** Frontend modules mirror the backend modules (README section 3.2). */
+const MODULES: readonly ModulePlan[] = [
+  { path: 'requisitions', titleKey: 'nav.requisitions', release: 'R1' },
+  {
+    path: 'approvals',
+    titleKey: 'nav.pendingRequests',
+    release: 'R1',
+    load: () => import('@features/workflow/workflow.routes').then((m) => m.WORKFLOW_ROUTES),
+  },
+  { path: 'inventory', titleKey: 'nav.inventory', release: 'R1' },
+  { path: 'suppliers', titleKey: 'nav.suppliers', release: 'R1' },
+  { path: 'catalog', titleKey: 'nav.catalog', release: 'R1' },
+  {
+    path: 'organization',
+    titleKey: 'nav.organization',
+    release: 'R1',
+    load: () =>
+      import('@features/organization/organization.routes').then((m) => m.ORGANIZATION_ROUTES),
+  },
+  { path: 'procurement', titleKey: 'nav.procurement', release: 'R2' },
+  { path: 'receiving', titleKey: 'nav.receiving', release: 'R2' },
+  { path: 'finance', titleKey: 'nav.finance', release: 'R3' },
+  { path: 'custody-assets', titleKey: 'nav.custodyAssets', release: 'R3' },
+  { path: 'reports', titleKey: 'nav.reporting', release: 'R3' },
+];
+
+export const MODULE_ROUTES: Routes = MODULES.map(toRoute);
+
+function toRoute({ path, titleKey, release, load }: ModulePlan): Route {
+  const base: Route = { path, title: titleKey, canMatch: [releaseGuard(release)] };
+  return load
+    ? { ...base, loadChildren: load }
+    : {
+        ...base,
+        loadComponent: () => import('@shared/ui/status-page/status-page').then((m) => m.StatusPage),
+        data: { icon: 'construction', titleKey, messageKey: 'pages.comingSoon' },
+      };
+}

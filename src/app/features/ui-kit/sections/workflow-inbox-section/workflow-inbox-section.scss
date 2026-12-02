@@ -1,0 +1,13 @@
+:host {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.page-title {
+  padding: var(--space-5) var(--space-6);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  font-size: var(--text-2xl);
+  font-weight: 700;
+}

@@ -1,0 +1,68 @@
+<app-dialog-shell
+  icon="organization"
+  [heading]="(isEdit ? 'organization.units.edit' : 'organization.units.add') | transloco"
+>
+  <form class="form" [id]="formId" [formRoot]="form">
+    @if (data.parent; as parent) {
+      <app-alert tone="info">{{
+        'organization.units.under' | transloco: { name: parent.name }
+      }}</app-alert>
+    }
+    @if (failure(); as message) {
+      <app-alert tone="danger">{{ message | transloco }}</app-alert>
+    }
+    <div class="row">
+      <app-text-input
+        [label]="'organization.fields.nameAr' | transloco"
+        [formField]="form.nameAr"
+      />
+      <app-text-input
+        ltr
+        [label]="'organization.fields.nameEn' | transloco"
+        [formField]="form.nameEn"
+      />
+      <app-text-input
+        ltr
+        [label]="'organization.fields.code' | transloco"
+        [formField]="form.code"
+      />
+      <app-text-input
+        ltr
+        [label]="'organization.fields.accountCode' | transloco"
+        [hint]="isEdit ? ('organization.fields.accountCodeLocked' | transloco) : ''"
+        [formField]="form.accountCode"
+      />
+      <app-select
+        [label]="'organization.fields.unitType' | transloco"
+        [options]="types()"
+        [loading]="typeSource.isLoading()"
+        [formField]="form.typeId"
+      />
+      <app-select
+        clearable
+        [label]="'organization.fields.manager' | transloco"
+        [options]="people()"
+        [loading]="peopleSource.isLoading()"
+        [formField]="form.managerId"
+      />
+    </div>
+    @if (isEdit) {
+      <app-checkbox [label]="'organization.active' | transloco" [formField]="form.isActive" />
+    }
+  </form>
+  <ng-container dialogActions>
+    <button appButton type="button" (click)="ref.close(false)">
+      {{ 'common.cancel' | transloco }}
+    </button>
+    <button
+      appButton
+      type="submit"
+      variant="primary"
+      icon="check"
+      [attr.form]="formId"
+      [loading]="saving()"
+    >
+      {{ 'common.save' | transloco }}
+    </button>
+  </ng-container>
+</app-dialog-shell>

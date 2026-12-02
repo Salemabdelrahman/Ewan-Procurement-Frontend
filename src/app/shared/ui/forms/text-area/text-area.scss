@@ -1,0 +1,17 @@
+:host {
+  display: block;
+}
+
+textarea {
+  display: block;
+  resize: vertical;
+}
+
+.counter {
+  display: block;
+  margin-block-start: 0.125rem;
+  color: var(--color-text-muted);
+  direction: ltr;
+  font-size: var(--text-xs);
+  text-align: end;
+}

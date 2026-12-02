@@ -1,0 +1,20 @@
+import { Provider } from '@angular/core';
+import { AuthGateway } from '@core/auth/auth-gateway';
+import { OrganizationGateway } from '@features/organization/application/organization-gateway';
+import { ApprovalInboxGateway } from '@features/workflow/application/approval-inbox-gateway';
+import { WorkflowAdminGateway } from '@features/workflow/application/workflow-admin-gateway';
+import { WorkflowGateway } from '@shared/business/workflow/workflow-gateway';
+import { MockApprovalInboxGateway } from './mock/mock-approval-inbox-gateway';
+import { MockOrganizationGateway } from './mock/mock-organization-gateway';
+import { MockWorkflowAdminGateway } from './mock/mock-workflow-admin-gateway';
+import { MockAuthGateway } from './mock/mock-auth-gateway';
+import { MockWorkflowGateway } from './mock/mock-workflow-gateway';
+
+/** In-memory adapters, so the app can be developed before the backend exists. */
+export const GATEWAY_PROVIDERS: Provider[] = [
+  { provide: AuthGateway, useClass: MockAuthGateway },
+  { provide: WorkflowGateway, useClass: MockWorkflowGateway },
+  { provide: ApprovalInboxGateway, useClass: MockApprovalInboxGateway },
+  { provide: WorkflowAdminGateway, useClass: MockWorkflowAdminGateway },
+  { provide: OrganizationGateway, useClass: MockOrganizationGateway },
+];

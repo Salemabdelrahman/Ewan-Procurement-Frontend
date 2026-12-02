@@ -1,0 +1,32 @@
+<h1>{{ 'auth.verify.title' | transloco }}</h1>
+<p class="intro">
+  {{ 'auth.verify.intro' | transloco }} <bdi class="u-ltr">{{ phone() }}</bdi>
+</p>
+
+<form [formRoot]="form">
+  <app-auth-error />
+  <app-otp-input
+    [label]="'auth.fields.code' | transloco"
+    [length]="length()"
+    [formField]="form.code"
+    (completed)="submitCode()"
+  />
+  <button appButton type="submit" variant="primary" size="lg" block [loading]="flow.busy()">
+    {{ 'common.confirm' | transloco }}
+  </button>
+  <button
+    appButton
+    type="button"
+    variant="ghost"
+    block
+    [disabled]="wait() > 0 || flow.busy()"
+    (click)="resend()"
+  >
+    {{
+      wait() > 0
+        ? ('auth.verify.resendIn' | transloco: { seconds: wait() })
+        : ('auth.verify.resend' | transloco)
+    }}
+  </button>
+</form>
+<a class="back" routerLink="/login">{{ 'auth.backToLogin' | transloco }}</a>

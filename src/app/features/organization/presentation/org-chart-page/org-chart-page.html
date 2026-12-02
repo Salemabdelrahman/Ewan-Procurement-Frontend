@@ -1,0 +1,91 @@
+<app-page-header
+  [heading]="'organization.chart.heading' | transloco: { company: companyName() }"
+  [crumbs]="crumbs()"
+>
+  <a appButton variant="primary" icon="edit" [routerLink]="['..', 'units']">
+    {{ 'organization.chart.manage' | transloco }}
+  </a>
+</app-page-header>
+
+@if (chart.isLoading()) {
+  <div class="center"><app-spinner [size]="36" /></div>
+} @else if (chart.error()) {
+  <app-error-state (retry)="chart.reload()" />
+} @else if (chart.value(); as data) {
+  <div class="toolbar">
+    <app-search-input
+      class="search"
+      [placeholder]="'organization.chart.search' | transloco"
+      [(value)]="query"
+    />
+    <div class="tools">
+      <button appButton type="button" size="sm" icon="expand-all" (click)="expandAll()">
+        {{ 'organization.chart.expandAll' | transloco }}
+      </button>
+      <button appButton type="button" size="sm" icon="collapse-all" (click)="collapseAll()">
+        {{ 'organization.chart.collapseAll' | transloco }}
+      </button>
+      <span class="divider" aria-hidden="true"></span>
+      <button
+        appIconButton
+        icon="zoom-out"
+        [label]="'organization.chart.zoomOut' | transloco"
+        (click)="zoomBy(-1)"
+      ></button>
+      <button
+        class="zoom u-numeric"
+        type="button"
+        [attr.aria-label]="'organization.chart.zoomReset' | transloco"
+        (click)="zoom.set(1)"
+      >
+        {{ zoomPercent() }}%
+      </button>
+      <button
+        appIconButton
+        icon="zoom-in"
+        [label]="'organization.chart.zoomIn' | transloco"
+        (click)="zoomBy(1)"
+      ></button>
+    </div>
+  </div>
+
+  <div class="canvas">
+    <div class="scale" [style.zoom]="zoom()">
+      <div class="root">
+        <app-icon name="building" [size]="24" />
+        <div>
+          <p class="root-name">{{ companyName() }}</p>
+          <p class="root-managers">
+            @if (data.company.generalManager; as manager) {
+              <span
+                >{{ 'organization.companies.generalManager' | transloco }}: {{ manager.name }}</span
+              >
+            }
+            @if (data.company.executiveManager; as manager) {
+              <span
+                >{{ 'organization.companies.executiveManager' | transloco }}:
+                {{ manager.name }}</span
+              >
+            }
+          </p>
+        </div>
+      </div>
+      @for (unit of data.units; track unit.id) {
+        <app-chart-node
+          [unit]="unit"
+          [index]="index()"
+          [expanded]="expanded()"
+          [search]="search()"
+          [selectedId]="selectedId()"
+          (selected)="select($event)"
+          (toggled)="toggle($event)"
+        />
+      }
+    </div>
+    @if (search() && search()!.matched.size === 0) {
+      <app-empty-state icon="not-found" [heading]="'organization.chart.noResults' | transloco" />
+    } @else if (!data.units.length) {
+      <app-empty-state icon="organization" [heading]="'organization.units.empty' | transloco" />
+    }
+  </div>
+}

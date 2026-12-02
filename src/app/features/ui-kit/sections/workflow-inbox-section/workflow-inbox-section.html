@@ -1,0 +1,23 @@
+<h2 class="page-title">{{ 'workflow.inbox.title' | transloco }}</h2>
+@if (flow.outcomes(); as outcomes) {
+  <app-workflow-decision-result [outcomes]="outcomes" (dismissed)="flow.clearOutcomes()" />
+}
+@for (group of groups(); track group.id) {
+  <app-workflow-task-group
+    [heading]="group.heading"
+    [count]="group.tasks.length"
+    [expanded]="openGroup() === group.id"
+    (expandedChange)="openGroup.set($event ? group.id : null)"
+  >
+    @for (item of group.tasks; track item.id) {
+      <app-workflow-task-card
+        [task]="item"
+        [busy]="flow.busy()"
+        (viewed)="flow.openHistory({ id: item.id, code: item.number }, 'requisition-flow')"
+        (triggered)="decide(group.id, item, $event)"
+      />
+    } @empty {
+      <app-empty-state icon="empty" [heading]="'workflow.inbox.empty' | transloco" />
+    }
+  </app-workflow-task-group>
+}
