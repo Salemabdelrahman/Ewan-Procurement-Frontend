@@ -12,11 +12,22 @@ interface ModulePlan {
 /** Frontend modules mirror the backend modules (README section 3.2). */
 const MODULES: readonly ModulePlan[] = [
   { path: 'requisitions', titleKey: 'nav.requisitions', release: 'R1' },
-  { path: 'approvals', titleKey: 'nav.workflow', release: 'R1' },
+  {
+    path: 'approvals',
+    titleKey: 'nav.pendingRequests',
+    release: 'R1',
+    load: () => import('@features/workflow/workflow.routes').then((m) => m.WORKFLOW_ROUTES),
+  },
   { path: 'inventory', titleKey: 'nav.inventory', release: 'R1' },
   { path: 'suppliers', titleKey: 'nav.suppliers', release: 'R1' },
   { path: 'catalog', titleKey: 'nav.catalog', release: 'R1' },
-  { path: 'organization', titleKey: 'nav.organization', release: 'R1' },
+  {
+    path: 'organization',
+    titleKey: 'nav.organization',
+    release: 'R1',
+    load: () =>
+      import('@features/organization/organization.routes').then((m) => m.ORGANIZATION_ROUTES),
+  },
   { path: 'procurement', titleKey: 'nav.procurement', release: 'R2' },
   { path: 'receiving', titleKey: 'nav.receiving', release: 'R2' },
   { path: 'finance', titleKey: 'nav.finance', release: 'R3' },

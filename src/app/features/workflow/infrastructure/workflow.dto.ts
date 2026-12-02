@@ -22,6 +22,18 @@ export interface WorkflowTaskDto {
   readonly allowedDecisions?: readonly TaskDecisionDto[] | null;
   /** TODO: confirm whether a reason is required for approve as well. */
   readonly commentRequiredFor?: readonly TaskDecisionDto[] | null;
+  // TODO: fields used by the pending requests screen; confirm names with the backend.
+  readonly documentTypeName?: string | null;
+  readonly requesterName?: string | null;
+  readonly unitId?: string | null;
+  readonly unitName?: string | null;
+  readonly stepStatusName?: string | null;
+  readonly createdAtUtc?: string | null;
+  readonly dueAtUtc?: string | null;
+  /** True for managers, who may hand the task to someone else in their unit. */
+  readonly canDelegate?: boolean | null;
+  /** False when the step may only be approved. Missing means it can be rejected. */
+  readonly canReject?: boolean | null;
 }
 
 /** TODO: confirm whether `tasks/my` is paged (`{ items }`) or a plain array. Both are accepted. */

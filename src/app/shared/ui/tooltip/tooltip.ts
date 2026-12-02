@@ -5,7 +5,7 @@ import { uniqueId } from '@shared/utils/uuid';
 
 @Component({
   selector: 'app-tooltip-content',
-  template: `{{ text() }}`,
+  templateUrl: './tooltip.html',
   host: { class: 'app-tooltip', role: 'tooltip', '[id]': 'id()' },
 })
 export class TooltipContent {

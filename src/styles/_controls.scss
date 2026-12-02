@@ -10,8 +10,8 @@
   font-size: var(--text-md);
   text-align: start;
   transition:
-    border-color var(--duration-fast),
-    box-shadow var(--duration-fast);
+    border-color var(--motion-duration) var(--motion-ease),
+    box-shadow var(--motion-duration) var(--motion-ease);
 
   &::placeholder {
     color: var(--color-text-muted);
@@ -19,7 +19,7 @@
   }
 
   &:hover:not(:disabled, [readonly]) {
-    border-color: var(--color-border-strong);
+    border-color: var(--color-primary-border);
   }
 
   &:focus,

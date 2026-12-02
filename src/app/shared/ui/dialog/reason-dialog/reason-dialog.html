@@ -1,0 +1,25 @@
+<app-dialog-shell [heading]="data.titleKey | transloco: data.params" [tone]="tone" icon="comment">
+  <form class="form" [id]="formId" [formRoot]="form">
+    @if (data.messageKey; as key) {
+      <p>{{ key | transloco: data.params }}</p>
+    }
+    <app-text-area
+      [label]="data.labelKey ?? 'ui.reason.label' | transloco"
+      [rows]="4"
+      [formField]="form.reason"
+    />
+  </form>
+  <ng-container dialogActions>
+    <button appButton type="button" (click)="ref.close()">
+      {{ 'common.cancel' | transloco }}
+    </button>
+    <button
+      appButton
+      type="submit"
+      [attr.form]="formId"
+      [variant]="tone === 'danger' ? 'danger' : 'primary'"
+    >
+      {{ data.confirmKey ?? 'common.confirm' | transloco }}
+    </button>
+  </ng-container>
+</app-dialog-shell>

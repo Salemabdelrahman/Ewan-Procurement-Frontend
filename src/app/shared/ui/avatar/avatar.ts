@@ -2,21 +2,8 @@ import { Component, computed, input } from '@angular/core';
 
 @Component({
   selector: 'app-avatar',
-  template: `{{ initials() }}`,
-  styles: `
-    :host {
-      display: inline-grid;
-      width: 2.25rem;
-      height: 2.25rem;
-      flex: none;
-      place-items: center;
-      border-radius: 50%;
-      background: var(--color-primary-soft-strong);
-      color: var(--color-primary);
-      font-size: var(--text-sm);
-      font-weight: 700;
-    }
-  `,
+  templateUrl: './avatar.html',
+  styleUrl: './avatar.scss',
   host: { 'aria-hidden': 'true' },
 })
 export class Avatar {

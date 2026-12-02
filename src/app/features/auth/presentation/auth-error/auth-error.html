@@ -1,0 +1,3 @@
+@if (flow.error(); as error) {
+  <app-alert tone="danger">{{ error.detail ?? (error.messageKey | transloco) }}</app-alert>
+}

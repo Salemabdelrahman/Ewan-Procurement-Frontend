@@ -35,10 +35,23 @@ td {
 }
 
 tbody tr:not(.state) {
-  transition: background-color var(--duration-fast);
+  transition: background-color var(--motion-duration) var(--motion-ease);
+
+  > td:first-child {
+    transition: box-shadow var(--motion-duration) var(--motion-ease);
+  }
+
+  &:nth-child(even) {
+    background: color-mix(in srgb, var(--color-primary) 3%, transparent);
+  }
 
   &:hover {
-    background: var(--color-surface-hover);
+    background: var(--color-primary-soft);
+
+    // Inline-start accent: the x offset follows the direction (left in LTR, right in RTL).
+    > td:first-child {
+      box-shadow: inset calc(3px * var(--dir)) 0 0 var(--color-primary);
+    }
   }
 
   &.selected {

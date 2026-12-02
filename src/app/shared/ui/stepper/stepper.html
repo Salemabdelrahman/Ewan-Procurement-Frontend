@@ -1,0 +1,26 @@
+<ol>
+  @for (step of steps(); track $index) {
+    <li [class]="step.state" [attr.aria-current]="step.state === 'current' ? 'step' : null">
+      <span class="marker">
+        @switch (step.state) {
+          @case ('done') {
+            <app-icon name="check" [size]="16" />
+          }
+          @case ('error') {
+            <app-icon name="close" [size]="16" />
+          }
+          @default {
+            {{ $index + 1 }}
+          }
+        }
+      </span>
+      <span class="texts">
+        <span class="label">{{ step.label }}</span>
+        <span class="u-visually-hidden">{{ 'ui.stepper.' + step.state | transloco }}</span>
+        @if (step.description) {
+          <small>{{ step.description }}</small>
+        }
+      </span>
+    </li>
+  }
+</ol>

@@ -1,6 +1,6 @@
 import { inject, Injectable } from '@angular/core';
 import { DialogService } from '../dialog/dialog-service';
-import { FilePreviewData, FilePreviewDialog } from './file-preview-dialog';
+import { FilePreviewData, FilePreviewDialog } from './file-preview-dialog/file-preview-dialog';
 import { FileItem } from './file.model';
 
 /** Opens the file viewer for one file or a set the user can step through. */

@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { Router } from '@angular/router';
 import { provideTesting } from '../../../../testing/provide-testing';
 import { DialogService } from './dialog-service';
 
@@ -13,7 +14,14 @@ describe('DialogService', () => {
   let service: DialogService;
 
   // The dialogs are lazy chunks; load them first so the tests measure behaviour only.
-  beforeAll(() => Promise.all([import('./confirm-dialog'), import('./reason-dialog')]), 30_000);
+  beforeAll(
+    () =>
+      Promise.all([
+        import('./confirm-dialog/confirm-dialog'),
+        import('./reason-dialog/reason-dialog'),
+      ]),
+    30_000,
+  );
 
   beforeEach(() => {
     TestBed.configureTestingModule({ providers: provideTesting() });
@@ -55,5 +63,13 @@ describe('DialogService', () => {
     expect(dialog()).not.toBeNull();
     await send('  Wrong price ');
     expect(await result).toBe('Wrong price');
+  });
+
+  it('closes its popups once the user moves to another page', async () => {
+    const result = service.confirm({ titleKey: 'ui.unsaved.title', messageKey: 'ui.idle.title' });
+    await shown();
+    await TestBed.inject(Router).navigateByUrl('/elsewhere');
+    expect(await result).toBe(false);
+    await vi.waitFor(() => expect(dialog()).toBeNull());
   });
 });

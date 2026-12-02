@@ -8,8 +8,8 @@ import { IdleTimeoutService } from '@core/auth/idle-timeout-service';
 import { LoadingService } from '@core/http/loading-service';
 import { ProgressBar } from '@shared/ui/progress-bar/progress-bar';
 import { filter, map } from 'rxjs';
-import { AppHeader } from './app-header';
-import { Sidebar } from './sidebar';
+import { AppHeader } from './app-header/app-header';
+import { Sidebar } from './sidebar/sidebar';
 
 const COLLAPSED_KEY = 'ewan.sidebar.collapsed';
 

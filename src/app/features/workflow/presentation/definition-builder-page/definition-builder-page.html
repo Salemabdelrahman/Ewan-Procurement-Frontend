@@ -1,0 +1,151 @@
+<app-page-header
+  [heading]="'approvals.builder.title' | transloco"
+  [subheading]="'approvals.builder.subtitle' | transloco"
+/>
+
+<app-card>
+  <div class="header-form">
+    <app-text-input
+      ltr
+      [label]="'approvals.builder.code' | transloco"
+      placeholder="WF-001"
+      [formField]="header.code"
+    />
+    <app-text-input [label]="'approvals.builder.name' | transloco" [formField]="header.name" />
+    <app-text-input
+      [label]="'approvals.builder.description' | transloco"
+      [formField]="header.description"
+    />
+  </div>
+</app-card>
+
+<div class="columns">
+  <app-card [heading]="'approvals.builder.available' | transloco">
+    <span cardActions class="count u-numeric">
+      {{ 'approvals.builder.stepCount' | transloco: { count: templates.value()?.length ?? 0 } }}
+    </span>
+    <ul class="available">
+      @for (template of templates.value(); track template.id) {
+        <li [class.disabled]="!canAdd(template)">
+          <span class="dot" aria-hidden="true"></span>
+          <span class="template-name">{{ template.name }}</span>
+          @if (template.executionMode === 'units') {
+            <span class="mode">{{ 'approvals.builder.unitsMode' | transloco }}</span>
+          }
+          <button
+            appIconButton
+            class="add"
+            icon="plus"
+            [label]="'approvals.builder.add' | transloco: { name: template.name }"
+            [disabled]="!canAdd(template)"
+            (click)="add(template)"
+          ></button>
+        </li>
+      } @empty {
+        <li class="loading">{{ 'common.loading' | transloco }}</li>
+      }
+    </ul>
+  </app-card>
+
+  <app-card [heading]="'approvals.builder.selected' | transloco">
+    @if (blocked(); as key) {
+      <app-alert tone="warning">{{ key | transloco }}</app-alert>
+    }
+    @if (!steps().length) {
+      <app-empty-state
+        icon="info"
+        [heading]="'approvals.builder.problems.noSteps' | transloco"
+        [message]="'approvals.builder.emptyHint' | transloco"
+      />
+    }
+    <ol
+      class="selected"
+      cdkDropList
+      [cdkDropListData]="steps()"
+      (cdkDropListDropped)="drop($event)"
+    >
+      @for (step of steps(); track step.key; let index = $index) {
+        <li class="step" cdkDrag cdkDragLockAxis="y">
+          <div class="step-head">
+            <button
+              class="handle"
+              type="button"
+              cdkDragHandle
+              [attr.aria-label]="'approvals.builder.drag' | transloco: { name: step.name }"
+            >
+              <app-icon name="grip" />
+            </button>
+            <span class="order u-numeric">{{ index + 1 }}</span>
+            <span class="step-name">{{ step.name }}</span>
+            <button
+              appIconButton
+              icon="delete"
+              danger
+              [label]="'approvals.builder.remove' | transloco: { name: step.name }"
+              (click)="remove(index)"
+            ></button>
+          </div>
+          <div class="step-fields">
+            <app-number-input
+              [label]="'approvals.builder.sla' | transloco"
+              [decimals]="0"
+              [suffix]="'approvals.builder.hoursSuffix' | transloco"
+              [value]="step.slaHours"
+              [touched]="true"
+              [errors]="slaErrors(step)"
+              (valueChange)="patch(index, { slaHours: $event })"
+            />
+            <app-select
+              [label]="'approvals.builder.skipCondition' | transloco"
+              [options]="conditionOptions()"
+              [value]="step.skipConditionId"
+              (valueChange)="patch(index, { skipConditionId: $event ?? '0' })"
+            />
+            <app-checkbox
+              class="mandatory"
+              [label]="
+                (step.mandatory ? 'approvals.builder.mandatory' : 'approvals.builder.optional')
+                  | transloco
+              "
+              [checked]="step.mandatory"
+              (checkedChange)="patch(index, { mandatory: $event })"
+            />
+          </div>
+          @if (step.executionMode === 'units') {
+            <fieldset class="units">
+              <legend>{{ 'approvals.builder.units' | transloco }}</legend>
+              @for (unit of units.value(); track unit.id) {
+                <app-checkbox
+                  [style.padding-inline-start.rem]="unit.depth * 1.25"
+                  [label]="unit.name"
+                  [checked]="step.targetUnitIds.includes(unit.id)"
+                  (checkedChange)="toggleUnit(index, unit.id, $event)"
+                />
+              }
+            </fieldset>
+          }
+        </li>
+      }
+    </ol>
+  </app-card>
+</div>
+
+<div class="footer">
+  @if (problem(); as problem) {
+    @if (steps().length) {
+      <p class="problem">{{ 'approvals.builder.problems.' + problem | transloco }}</p>
+    }
+  }
+  <button
+    appButton
+    type="button"
+    variant="primary"
+    size="lg"
+    icon="check"
+    [loading]="saving()"
+    [disabled]="header().invalid() || !!problem()"
+    (click)="save()"
+  >
+    {{ 'approvals.builder.save' | transloco }}
+  </button>
+</div>

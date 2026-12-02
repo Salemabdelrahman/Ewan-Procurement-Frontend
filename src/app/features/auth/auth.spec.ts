@@ -50,9 +50,9 @@ describe('Login', () => {
   beforeAll(
     () =>
       Promise.all([
-        import('./presentation/login-page'),
-        import('./presentation/verify-page'),
-        import('./presentation/new-password-page'),
+        import('./presentation/login-page/login-page'),
+        import('./presentation/verify-page/verify-page'),
+        import('./presentation/new-password-page/new-password-page'),
       ]),
     60_000,
   );

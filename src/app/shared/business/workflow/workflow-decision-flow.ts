@@ -4,7 +4,10 @@ import { DialogService } from '@shared/ui/dialog/dialog-service';
 import { uuid } from '@shared/utils/uuid';
 import { firstValueFrom } from 'rxjs';
 import { WorkflowGateway } from './workflow-gateway';
-import { WorkflowHistoryData, WorkflowHistoryDialog } from './workflow-history-dialog';
+import {
+  WorkflowHistoryData,
+  WorkflowHistoryDialog,
+} from './workflow-history-dialog/workflow-history-dialog';
 import {
   localName,
   WorkflowAction,

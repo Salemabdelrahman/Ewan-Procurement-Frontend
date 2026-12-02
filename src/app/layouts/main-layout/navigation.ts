@@ -7,6 +7,8 @@ export interface NavItem {
   readonly path: string;
   readonly release?: Release;
   readonly permission?: string;
+  /** Active only on this exact path, not on the pages below it. */
+  readonly exact?: boolean;
 }
 
 export interface NavGroup {
@@ -21,7 +23,13 @@ export const NAVIGATION: readonly NavGroup[] = [
     items: [
       { labelKey: 'nav.dashboard', icon: 'home', path: '/dashboard' },
       { labelKey: 'nav.requisitions', icon: 'requisition', path: '/requisitions', release: 'R1' },
-      { labelKey: 'nav.workflow', icon: 'approvals', path: '/approvals', release: 'R1' },
+      {
+        labelKey: 'nav.pendingRequests',
+        icon: 'approvals',
+        path: '/approvals',
+        release: 'R1',
+        exact: true,
+      },
     ],
   },
   {
@@ -50,7 +58,20 @@ export const NAVIGATION: readonly NavGroup[] = [
     labelKey: 'nav.groups.setup',
     items: [
       { labelKey: 'nav.catalog', icon: 'product', path: '/catalog', release: 'R1' },
-      { labelKey: 'nav.organization', icon: 'organization', path: '/organization', release: 'R1' },
+      {
+        labelKey: 'nav.organization',
+        icon: 'organization',
+        path: '/organization',
+        release: 'R1',
+        permission: 'admin.organization',
+      },
+      {
+        labelKey: 'nav.workflowDefinitions',
+        icon: 'network',
+        path: '/approvals/definitions',
+        release: 'R1',
+        permission: 'admin.workflows',
+      },
     ],
   },
 ];

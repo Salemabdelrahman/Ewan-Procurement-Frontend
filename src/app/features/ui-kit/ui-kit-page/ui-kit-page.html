@@ -1,0 +1,26 @@
+<header class="top">
+  <h1>Ewan UI Kit</h1>
+  <button appButton type="button" icon="language" (click)="language.toggle()">
+    {{ language.other().toUpperCase() }}
+  </button>
+</header>
+<main>
+  <app-tabs label="Component groups">
+    <ng-template appTab="forms" label="Forms"><app-forms-section /></ng-template>
+    <ng-template appTab="popups" label="Popups"><app-popups-section /></ng-template>
+    <ng-template appTab="files" label="Files"><app-files-section /></ng-template>
+    <ng-template appTab="data" label="Data"><app-data-section /></ng-template>
+    <ng-template appTab="feedback" label="Feedback"><app-feedback-section /></ng-template>
+    <ng-template appTab="navigation" label="Navigation">
+      <app-navigation-section />
+    </ng-template>
+    <ng-template appTab="business" label="Business"><app-business-section /></ng-template>
+    <ng-template appTab="workflow" label="Workflow"><app-workflow-section /></ng-template>
+    <ng-template appTab="requests" label="Requests list">
+      <app-workflow-requests-section />
+    </ng-template>
+    <ng-template appTab="inbox" label="Pending requests">
+      <app-workflow-inbox-section />
+    </ng-template>
+  </app-tabs>
+</main>

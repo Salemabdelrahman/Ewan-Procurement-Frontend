@@ -1,0 +1,12 @@
+:host {
+  display: block;
+  min-width: min(18rem, 100%);
+}
+
+.input {
+  padding-inline: 2.5rem;
+}
+
+.input::-webkit-search-cancel-button {
+  display: none;
+}

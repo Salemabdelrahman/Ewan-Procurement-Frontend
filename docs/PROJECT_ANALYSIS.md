@@ -98,6 +98,24 @@ translations; styles use semantic tokens and logical properties; every control h
 
 File preview never renders HTML or SVG and never trusts the content type from the server.
 
+## 5a. Workflow cycle (same as the HR system)
+
+The manager asked for the complete approval cycle of the HR system, in this order:
+
+| Step                   | Screen (route)                                              | What it does                                                                                                                                                                                                                         |
+| ---------------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1. Organization        | `/organization` → `/:companyId/units` → `/:companyId/chart` | Companies with their managers; organization unit tree (add root, add child, edit, unique code, account code locked after creation); read-only chart with search, expand / collapse, zoom and the employees of a unit (manager first) |
+| 2. Workflow management | `/approvals/definitions`                                    | Workflow cards; assign a request type from a searchable list; steps dialog (order, time limit, units, skip condition)                                                                                                                |
+| 3. Workflow builder    | `/approvals/definitions/new`                                | Code, name, description; add steps; drag to reorder; time limit, skip condition, mandatory, units for "chosen units" steps; the same step can never follow itself; leaving with unsaved input asks first                             |
+| 4. Pending requests    | `/approvals?requestCode=`                                   | Requests waiting for the user, grouped by type; details and workflow history; approve (optional comment), reject (reason required), reassign for managers                                                                            |
+| 5. History             | `<app-workflow-request-actions>` on request lists           | History of every step (done, current, waiting, rejected, skipped, parallel tasks); submit for drafts, cancel for drafts and waiting requests                                                                                         |
+
+Code: `features/organization`, `features/workflow` (pages, gateways, mocks in `composition/mock`) and the
+shared pieces in `shared/business/workflow` (progress timeline, request actions, task card and group).
+Admin pages need `admin.organization` / `admin.workflows`; the demo user has both.
+The HR "step component" dialogs (a form opened by a step instead of approve) are not built: they are
+specific to each HR request type.
+
 ## 6. Design
 
 - Tokens in `src/styles/_tokens.scss`: primitives (raw values) and semantic names. Components use
@@ -108,15 +126,17 @@ File preview never renders HTML or SVG and never trusts the content type from th
 
 ## 7. Decisions
 
-| Date       | Decision                                   | Reason                                                                                |
-| ---------- | ------------------------------------------ | ------------------------------------------------------------------------------------- |
-| 2026-11-24 | Angular CDK + own UI kit, PrimeNG removed  | PrimeNG 22 needs a paid licence; the manager asked for a free solution                |
-| 2026-11-24 | Stay on Angular 22                         | Going below 22 was only needed for PrimeNG 21                                         |
-| 2026-11-24 | Signal Forms, `httpResource` for reads     | Public API since Angular 22                                                           |
-| 2026-11-24 | No NgRx and no microfrontend now           | One team and a modular-monolith backend; module borders allow Native Federation later |
-| 2026-11-24 | Transloco with one scope per module        | One file for everything reached 186 KB in the Core system                             |
-| 2026-11-24 | `lucide` data instead of `@lucide/angular` | The Angular package added 282 KB for 62 icons                                         |
-| 2026-11-24 | Native date input                          | Enough for now; a Hijri calendar is not in scope                                      |
+| Date       | Decision                                       | Reason                                                                                |
+| ---------- | ---------------------------------------------- | ------------------------------------------------------------------------------------- |
+| 2026-11-24 | Angular CDK + own UI kit, PrimeNG removed      | PrimeNG 22 needs a paid licence; the manager asked for a free solution                |
+| 2026-11-24 | Stay on Angular 22                             | Going below 22 was only needed for PrimeNG 21                                         |
+| 2026-11-24 | Signal Forms, `httpResource` for reads         | Public API since Angular 22                                                           |
+| 2026-11-24 | No NgRx and no microfrontend now               | One team and a modular-monolith backend; module borders allow Native Federation later |
+| 2026-11-24 | Transloco with one scope per module            | One file for everything reached 186 KB in the Core system                             |
+| 2026-11-24 | `lucide` data instead of `@lucide/angular`     | The Angular package added 282 KB for 62 icons                                         |
+| 2026-11-24 | Native date input                              | Enough for now; a Hijri calendar is not in scope                                      |
+| 2026-12-02 | Separate .ts/.html/.scss, folder per component | Same layout in every area; inline templates had been used for some components only    |
+| 2026-12-02 | Shared hover motion with the HR timings        | One mixin file and tokens instead of values copied into each component                |
 
 ## 8. Open questions
 
@@ -124,6 +144,7 @@ File preview never renders HTML or SVG and never trusts the content type from th
 | --------------------------------------------------------------------------------- | ----------------- |
 | Which identity API: OIDC/JWT (README) or the existing `Security/Auth/Login` + OTP | Manager / backend |
 | Does this system replace the `purchasing` module of EwanHRFront?                  | Manager           |
+| Endpoints for organization, workflow set-up, request details and delegation       | Backend           |
 | Logo: HR company or holding? An SVG version is needed                             | Manager / design  |
 | Document status names (Phase 0 may rename some)                                   | Business          |
 | Permission codes                                                                  | Backend           |
@@ -141,3 +162,4 @@ File preview never renders HTML or SVG and never trusts the content type from th
 | ---------- | ------------------------------------------------------------------------------------------------------------------------------------- |
 | 2026-11-22 | Project created: login page and auth layout                                                                                           |
 | 2026-11-24 | Renamed to `ewan-procurement`; restructured to match the backend modules; core, UI kit, login flow, layouts, tests, lint and CI added |
+| 2026-11-30 | Workflow cycle as in the HR system: organization, workflow management and builder, pending requests, step history and request actions |

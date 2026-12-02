@@ -1,0 +1,66 @@
+<app-dialog-shell
+  icon="file-text"
+  [heading]="'approvals.details.title' | transloco: { code: data.request.requestCode }"
+>
+  <app-tabs
+    [label]="'approvals.details.title' | transloco: { code: data.request.requestCode }"
+    [(selected)]="tab"
+  >
+    <ng-template appTab="details" [label]="'approvals.details.fields' | transloco">
+      @if (details.isLoading()) {
+        <div class="center"><app-spinner [size]="32" /></div>
+      } @else if (details.error()) {
+        <app-error-state (retry)="details.reload()" />
+      } @else {
+        <div class="fields">
+          @for (field of details.value(); track field.key) {
+            @let value = field.value;
+            @if (isTable(value)) {
+              <section class="field field--wide">
+                <h3>{{ field.label }}</h3>
+                <div class="table-scroll">
+                  <table>
+                    <thead>
+                      <tr>
+                        @for (column of columns(value); track column) {
+                          <th scope="col">{{ column }}</th>
+                        }
+                      </tr>
+                    </thead>
+                    <tbody>
+                      @for (row of value; track $index) {
+                        <tr>
+                          @for (column of columns(value); track column) {
+                            <td>{{ row[column] }}</td>
+                          }
+                        </tr>
+                      }
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            } @else {
+              <section class="field">
+                <h3>{{ field.label }}</h3>
+                <p>
+                  <app-icon name="organization" [size]="16" /><strong>{{ text(value) }}</strong>
+                </p>
+              </section>
+            }
+          } @empty {
+            <app-empty-state icon="file-text" [heading]="'approvals.details.empty' | transloco" />
+          }
+        </div>
+      }
+    </ng-template>
+    <ng-template appTab="history" [label]="'approvals.details.history' | transloco">
+      @if (progress.isLoading()) {
+        <div class="center"><app-spinner [size]="32" /></div>
+      } @else if (progress.error()) {
+        <app-error-state (retry)="progress.reload()" />
+      } @else {
+        <app-workflow-progress-timeline [steps]="progress.value() ?? []" />
+      }
+    </ng-template>
+  </app-tabs>
+</app-dialog-shell>

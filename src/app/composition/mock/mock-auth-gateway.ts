@@ -69,7 +69,13 @@ export class MockAuthGateway extends AuthGateway {
         userName: 'demo',
         nameAr: 'مستخدم تجريبي',
         nameEn: 'Demo User',
-        permissions: ['requisitions.create', 'requisitions.approve'],
+        permissions: [
+          'requisitions.create',
+          'requisitions.approve',
+          'admin.workflows',
+          'admin.organization',
+          'admin.companyAccess',
+        ],
       },
     };
   }

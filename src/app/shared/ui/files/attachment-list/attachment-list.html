@@ -1,0 +1,34 @@
+<ul>
+  @for (file of files(); track file.id) {
+    <li>
+      <app-icon [name]="icon(file.name)" [size]="22" />
+      <button class="name" type="button" (click)="preview.open(files(), $index)">
+        <bdi>{{ file.name }}</bdi>
+      </button>
+      @if (file.size !== undefined) {
+        <span class="size u-ltr">{{ bytes(file.size) }}</span>
+      }
+      @if (busyId() === file.id) {
+        <app-spinner />
+      } @else {
+        <button
+          appIconButton
+          icon="download"
+          [label]="'common.download' | transloco"
+          (click)="download(file)"
+        ></button>
+      }
+      @if (removable()) {
+        <button
+          appIconButton
+          icon="delete"
+          danger
+          [label]="'common.remove' | transloco"
+          (click)="removed.emit(file)"
+        ></button>
+      }
+    </li>
+  } @empty {
+    <li class="none">{{ 'ui.files.none' | transloco }}</li>
+  }
+</ul>

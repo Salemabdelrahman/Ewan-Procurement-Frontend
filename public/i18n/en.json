@@ -44,7 +44,12 @@
     "custodyAssets": "Custody & assets",
     "reporting": "Reports",
     "catalog": "Products",
-    "organization": "Organization & warehouses"
+    "organization": "Companies & organization",
+    "pendingRequests": "Pending requests",
+    "workflowDefinitions": "Workflow management",
+    "workflowBuilder": "Workflow builder",
+    "orgUnits": "Organization units",
+    "orgChart": "Organization chart"
   },
   "dashboard": {
     "welcome": "Welcome, {{ name }}",
@@ -211,6 +216,9 @@
         "empty": "The file is empty",
         "content": "The file content does not match its type"
       }
+    },
+    "multiSelect": {
+      "selectAll": "Select all results"
     }
   },
   "status": {
@@ -312,6 +320,32 @@
     "inbox": {
       "title": "Pending requests",
       "empty": "No pending requests"
+    },
+    "progress": {
+      "title": "Workflow history – {{ code }}",
+      "current": "Current step",
+      "openTasks": "{{ count }} tasks not done yet",
+      "empty": "No steps",
+      "approved": "Approved",
+      "pending": "Pending",
+      "rejected": "Rejected",
+      "skipped": "Skipped",
+      "task": {
+        "completed": "Completed",
+        "pending": "Pending",
+        "rejected": "Rejected"
+      }
+    },
+    "request": {
+      "history": "Workflow history",
+      "submit": "Submit request",
+      "cancel": "Cancel request",
+      "submitTitle": "Submit the request",
+      "submitMessage": "Request {{ code }} will enter its approval workflow and can no longer be edited.",
+      "submitted": "The request was submitted",
+      "cancelTitle": "Cancel the request",
+      "cancelMessage": "Request {{ code }} will be cancelled and its workflow stops.",
+      "cancelled": "The request was cancelled"
     }
   }
 }

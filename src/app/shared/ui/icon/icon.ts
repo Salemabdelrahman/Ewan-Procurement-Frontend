@@ -6,26 +6,8 @@ const SVG_NAMESPACE = 'http://www.w3.org/2000/svg';
 /** Decorative icon. Put the accessible name on the button or link around it. */
 @Component({
   selector: 'app-icon',
-  template: `
-    <svg
-      #svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="1.75"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      [attr.width]="size()"
-      [attr.height]="size()"
-    ></svg>
-  `,
-  styles: `
-    :host {
-      display: inline-grid;
-      flex: none;
-      place-items: center;
-    }
-  `,
+  templateUrl: './icon.html',
+  styleUrl: './icon.scss',
   host: { 'aria-hidden': 'true' },
 })
 export class Icon {

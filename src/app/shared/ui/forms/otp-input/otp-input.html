@@ -1,0 +1,28 @@
+<app-form-field [control]="this">
+  <div
+    class="boxes"
+    dir="ltr"
+    role="group"
+    [attr.aria-label]="label()"
+    [attr.aria-describedby]="describedBy()"
+  >
+    @for (digit of digits(); track $index) {
+      <input
+        #box
+        class="app-control box"
+        type="text"
+        inputmode="numeric"
+        [id]="$first ? inputId() : inputId() + '-' + $index"
+        [attr.autocomplete]="$first ? 'one-time-code' : 'off'"
+        [value]="digit"
+        [disabled]="disabled()"
+        [attr.aria-label]="'ui.otp.digit' | transloco: { index: $index + 1, count: length() }"
+        [attr.aria-invalid]="showErrors() || null"
+        (input)="onInput($index, box)"
+        (keydown)="onKeydown($index, $event)"
+        (focus)="box.select()"
+        (blur)="touch.emit()"
+      />
+    }
+  </div>
+</app-form-field>

@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { LanguageSwitcher } from '../components/language-switcher';
+import { LanguageSwitcher } from '../components/language-switcher/language-switcher';
 
 @Component({
   selector: 'app-auth-layout',

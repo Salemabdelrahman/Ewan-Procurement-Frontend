@@ -1,0 +1,22 @@
+<app-form-field [control]="this">
+  <textarea
+    #input
+    class="app-control"
+    [id]="inputId()"
+    [name]="name()"
+    [rows]="rows()"
+    [attr.maxlength]="maxLength() ?? null"
+    [placeholder]="placeholder()"
+    [value]="value()"
+    [disabled]="disabled()"
+    [readonly]="readonly()"
+    [attr.aria-required]="required() || null"
+    [attr.aria-invalid]="showErrors() || null"
+    [attr.aria-describedby]="describedBy()"
+    (input)="value.set(input.value)"
+    (blur)="touch.emit()"
+  ></textarea>
+  @if (maxLength(); as max) {
+    <span class="counter u-numeric" aria-hidden="true">{{ value().length }} / {{ max }}</span>
+  }
+</app-form-field>

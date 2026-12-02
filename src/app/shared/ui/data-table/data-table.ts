@@ -11,12 +11,12 @@ import {
 } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { SortState } from '@shared/models/paged-result';
-import { Checkbox } from '../forms/checkbox';
+import { Checkbox } from '../forms/checkbox/checkbox';
 import { Icon } from '../icon/icon';
 import { IconName } from '../icon/icon-registry';
 import { Skeleton } from '../skeleton/skeleton';
-import { EmptyState } from '../state/empty-state';
-import { ErrorState } from '../state/error-state';
+import { EmptyState } from '../state/empty-state/empty-state';
+import { ErrorState } from '../state/error-state/error-state';
 import { CellContext, DataTableCell } from './data-table-cell';
 import { ColumnDef } from './data-table.model';
 

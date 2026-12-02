@@ -54,4 +54,25 @@ src/
 Dependencies go one way: `shared <- core <- layouts / features`. Features never import each other.
 ESLint fails the build when this is broken.
 
+### Component files
+
+Every component has its own folder with its own files, and never an inline `template` or `styles`:
+
+```text
+workflow/
+  workflow-task-card/
+    workflow-task-card.ts      templateUrl / styleUrl
+    workflow-task-card.html
+    workflow-task-card.scss
+    workflow-task-card.spec.ts (when the component has its own test)
+  workflow.model.ts            models, services, gateways and routes stay beside the folders
+```
+
+- A component already alone in a folder of the same name (`shared/ui/card/card.ts`) stays there.
+- Styles shared by several components of an area go in `styles/` inside that area.
+- Hover motion uses `@use 'motion'` (`src/styles/_motion.scss`: `lift-on-hover`, `nudge-on-hover`,
+  `pop-on-hover`) and the `--motion-*` tokens, so timings stay the HR values (0.3s,
+  `cubic-bezier(0.4, 0, 0.2, 1)`). Horizontal moves are multiplied by `--dir` (1 in LTR, -1 in RTL),
+  and `prefers-reduced-motion` turns them off.
+
 Read [docs/PROJECT_ANALYSIS.md](docs/PROJECT_ANALYSIS.md) for the details and the decisions.

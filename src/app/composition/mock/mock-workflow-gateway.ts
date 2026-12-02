@@ -8,6 +8,7 @@ import {
   WorkflowHistoryEntry,
   WorkflowStage,
 } from '@shared/business/workflow/workflow.model';
+import { WorkflowStepProgress } from '@shared/business/workflow/workflow-progress.model';
 import { delay, Observable, of, throwError } from 'rxjs';
 
 const DEFINITION_ID = 'requisition-flow';
@@ -161,6 +162,77 @@ export class MockWorkflowGateway extends WorkflowGateway {
       return { entityId: entity.id, code: entity.code, changed };
     });
     return this.reply(outcomes);
+  }
+
+  override progress(entityId: string): Observable<readonly WorkflowStepProgress[]> {
+    const decided = (this.history$.get(entityId) ?? []).at(-1);
+    return this.reply([
+      {
+        id: 's1',
+        name: 'إنشاء الطلب',
+        state: 'approved',
+        statusLabel: 'تم الإنشاء',
+        actor: 'أحمد علي',
+        actedAt: '2026-11-20T08:30:00Z',
+        parallel: false,
+        tasks: [],
+      },
+      {
+        id: 's2',
+        name: 'إرسال الطلب',
+        state: 'approved',
+        statusLabel: 'تم الإرسال',
+        actor: 'أحمد علي',
+        actedAt: '2026-11-20T08:34:00Z',
+        parallel: false,
+        tasks: [],
+      },
+      {
+        id: 's3',
+        name: 'مراجعة المستودع',
+        state: 'skipped',
+        statusLabel: 'تم التخطي',
+        parallel: false,
+        tasks: [],
+      },
+      {
+        id: 's4',
+        name: 'اعتماد المدير المباشر',
+        state: decided ? (decided.kind === 'reject' ? 'rejected' : 'approved') : 'approved',
+        statusLabel: decided?.actionLabel ?? 'تمت الموافقة',
+        actor: decided?.actor ?? 'سارة محمد',
+        actedAt: decided?.occurredAt ?? '2026-11-21T10:05:00Z',
+        comment: decided?.comment ?? 'تمت مراجعة المواصفات الفنية.',
+        parallel: false,
+        tasks: [],
+      },
+      {
+        id: 's5',
+        name: 'اعتماد لجنة المشتريات',
+        state: 'pending',
+        parallel: true,
+        tasks: [
+          {
+            id: 't1',
+            assignee: 'خالد عمر',
+            state: 'completed',
+            actedAt: '2026-11-22T09:00:00Z',
+            comment: 'موافق',
+          },
+          { id: 't2', assignee: 'منى سالم', state: 'pending' },
+          { id: 't3', assignee: 'فهد العتيبي', state: 'pending' },
+        ],
+      },
+      { id: 's6', name: 'الإدارة المالية', state: 'pending', parallel: false, tasks: [] },
+    ]);
+  }
+
+  override submit(): Observable<void> {
+    return this.reply(undefined);
+  }
+
+  override cancel(): Observable<void> {
+    return this.reply(undefined);
   }
 
   private reply<T>(value: T): Observable<T> {

@@ -3,9 +3,9 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { PermissionChecker } from '@shared/utils/permission-checker';
 import { Observable, of, throwError } from 'rxjs';
 import { provideTesting } from '../../../../testing/provide-testing';
-import { DocumentWorkflow } from './document-workflow';
+import { DocumentWorkflow } from './document-workflow/document-workflow';
 import { WorkflowGateway } from './workflow-gateway';
-import { WorkflowPanel } from './workflow-panel';
+import { WorkflowPanel } from './workflow-panel/workflow-panel';
 import {
   toStageFilter,
   WorkflowDecisionCommand,
@@ -69,6 +69,15 @@ class FakeGateway extends WorkflowGateway {
       },
     ]);
   }
+  progress() {
+    return of([]);
+  }
+  submit(): Observable<void> {
+    return of(undefined);
+  }
+  cancel(): Observable<void> {
+    return of(undefined);
+  }
   decide(command: WorkflowDecisionCommand): Observable<readonly WorkflowDecisionOutcome[]> {
     this.decided.push(command);
     return of(this.outcomes);
@@ -98,7 +107,10 @@ describe('Workflow components', () => {
 
   beforeAll(
     () =>
-      Promise.all([import('@shared/ui/dialog/reason-dialog'), import('./workflow-history-dialog')]),
+      Promise.all([
+        import('@shared/ui/dialog/reason-dialog/reason-dialog'),
+        import('./workflow-history-dialog/workflow-history-dialog'),
+      ]),
     60_000,
   );
 

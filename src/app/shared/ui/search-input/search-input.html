@@ -1,0 +1,25 @@
+<span class="app-control-wrap">
+  <span class="app-control-affix app-control-affix--start"><app-icon name="search" /></span>
+  <input
+    #input
+    class="app-control input"
+    type="search"
+    autocomplete="off"
+    [attr.aria-label]="label() || ('common.search' | transloco)"
+    [placeholder]="placeholder() || ('common.search' | transloco)"
+    [value]="value()"
+    (input)="schedule(input.value)"
+    (keydown.enter)="commit(input.value)"
+  />
+  @if (value()) {
+    <span class="app-control-affix app-control-affix--end">
+      <button
+        appIconButton
+        icon="close"
+        [iconSize]="14"
+        [label]="'common.clear' | transloco"
+        (click)="commit(''); input.focus()"
+      ></button>
+    </span>
+  }
+</span>

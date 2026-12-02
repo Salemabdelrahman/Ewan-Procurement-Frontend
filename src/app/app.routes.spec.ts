@@ -29,8 +29,8 @@ describe('Application routes', () => {
       Promise.all([
         import('@layouts/auth-layout/auth-layout'),
         import('@layouts/main-layout/main-layout'),
-        import('@features/auth/presentation/login-page'),
-        import('@features/dashboard/presentation/dashboard-page'),
+        import('@features/auth/presentation/login-page/login-page'),
+        import('@features/dashboard/presentation/dashboard-page/dashboard-page'),
       ]),
     60_000,
   );

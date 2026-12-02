@@ -1,0 +1,19 @@
+<app-form-field [control]="this">
+  <input
+    #input
+    class="app-control u-numeric"
+    type="date"
+    [id]="inputId()"
+    [name]="name()"
+    [attr.min]="earliest() || null"
+    [attr.max]="latest() || null"
+    [value]="value()"
+    [disabled]="disabled()"
+    [readonly]="readonly()"
+    [attr.aria-required]="required() || null"
+    [attr.aria-invalid]="showErrors() || null"
+    [attr.aria-describedby]="describedBy()"
+    (input)="value.set(input.value)"
+    (blur)="touch.emit()"
+  />
+</app-form-field>

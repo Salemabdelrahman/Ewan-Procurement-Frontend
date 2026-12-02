@@ -15,55 +15,8 @@ const ICON: Record<AlertTone, IconName> = {
 @Component({
   selector: 'app-alert',
   imports: [Icon],
-  template: `
-    <app-icon [name]="icon()" [size]="20" />
-    <div class="content">
-      @if (heading()) {
-        <p class="heading">{{ heading() }}</p>
-      }
-      <ng-content />
-    </div>
-  `,
-  styles: `
-    :host {
-      display: flex;
-      align-items: flex-start;
-      gap: var(--space-3);
-      padding: var(--space-3) var(--space-4);
-      border: 1px solid color-mix(in srgb, currentcolor 25%, transparent);
-      border-radius: var(--radius-md);
-      background: var(--color-info-soft);
-      color: var(--color-info-text);
-    }
-
-    :host(.success) {
-      background: var(--color-success-soft);
-      color: var(--color-success-text);
-    }
-
-    :host(.warning) {
-      background: var(--color-warning-soft);
-      color: var(--color-warning-text);
-    }
-
-    :host(.danger) {
-      background: var(--color-danger-soft);
-      color: var(--color-danger-text);
-    }
-
-    app-icon {
-      margin-block-start: 0.125rem;
-    }
-
-    .content {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .heading {
-      font-weight: 700;
-    }
-  `,
+  templateUrl: './alert.html',
+  styleUrl: './alert.scss',
   host: {
     '[class]': 'tone()',
     '[attr.role]': 'tone() === "danger" ? "alert" : "status"',

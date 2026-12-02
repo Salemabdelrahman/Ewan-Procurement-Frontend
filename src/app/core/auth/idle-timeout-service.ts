@@ -2,7 +2,7 @@ import { DestroyRef, DOCUMENT, inject, Injectable, InjectionToken } from '@angul
 import { DialogRef } from '@angular/cdk/dialog';
 import { environment } from '@env/environment';
 import { DialogService } from '@shared/ui/dialog/dialog-service';
-import { IdleWarningDialog } from './idle-warning-dialog';
+import { IdleWarningDialog } from './idle-warning-dialog/idle-warning-dialog';
 import { SessionService } from './session-service';
 import { SessionStore } from './session-store';
 

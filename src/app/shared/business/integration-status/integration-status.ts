@@ -17,7 +17,7 @@ const TONE: Readonly<Record<IntegrationState, Tone>> = {
 @Component({
   selector: 'app-integration-status',
   imports: [Badge, TranslocoPipe],
-  template: `<app-badge [tone]="tone()">{{ 'integration.' + state() | transloco }}</app-badge>`,
+  templateUrl: './integration-status.html',
 })
 export class IntegrationStatus {
   readonly state = input.required<IntegrationState>();

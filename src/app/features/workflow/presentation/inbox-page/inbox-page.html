@@ -1,0 +1,62 @@
+<app-page-header
+  [heading]="'approvals.pending.title' | transloco"
+  [subheading]="'approvals.pending.subtitle' | transloco"
+>
+  <app-search-input
+    class="search"
+    [label]="'approvals.pending.search' | transloco"
+    [placeholder]="'approvals.pending.search' | transloco"
+    [value]="code()"
+    (valueChange)="search($event)"
+  />
+</app-page-header>
+
+@if (requests.isLoading() && !requests.hasValue()) {
+  <div class="center"><app-spinner [size]="36" /></div>
+} @else if (requests.error()) {
+  <app-error-state (retry)="requests.reload()" />
+} @else {
+  <!-- One group open at a time, as the HR accordion. -->
+  @for (group of groups(); track group.name) {
+    <app-workflow-task-group
+      [heading]="group.name"
+      [count]="group.items.length"
+      [expanded]="openGroup() === group.name"
+      (expandedChange)="openGroup.set($event ? group.name : null)"
+    >
+      @for (entry of group.views; track entry.item.id) {
+        <app-workflow-task-card
+          [task]="entry.view"
+          [busy]="busyId() === entry.item.id"
+          (viewed)="openDetails(entry.item)"
+          (triggered)="decide(entry.item, $event)"
+        >
+          @if (entry.item.canReassign) {
+            <button
+              taskActions
+              appButton
+              type="button"
+              icon="reassign"
+              [disabled]="busyId() === entry.item.id"
+              (click)="reassign(entry.item)"
+            >
+              {{ 'approvals.reassign.action' | transloco }}
+            </button>
+          }
+        </app-workflow-task-card>
+      }
+    </app-workflow-task-group>
+  } @empty {
+    <app-empty-state
+      icon="approvals"
+      [heading]="(code() ? 'approvals.pending.noMatch' : 'approvals.pending.empty') | transloco"
+      [message]="code() ? '' : ('approvals.pending.emptyHint' | transloco)"
+    >
+      @if (code()) {
+        <button appButton type="button" (click)="search('')">
+          {{ 'common.clear' | transloco }}
+        </button>
+      }
+    </app-empty-state>
+  }
+}

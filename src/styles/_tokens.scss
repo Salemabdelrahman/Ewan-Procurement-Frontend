@@ -114,6 +114,16 @@
   --duration-fast: 120ms;
   --duration-base: 200ms;
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  // Hover motion, with the HR values: 0.3s, Material standard easing, a 3px lift, a 4px nudge.
+  --motion-duration: 300ms;
+  --motion-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --motion-lift: -3px;
+  --motion-nudge: 4px;
+  --shadow-hover: 0 8px 22px rgb(33 43 65 / 12%);
+  --shadow-brand-hover: 0 8px 20px rgb(141 49 127 / 45%);
+  --shadow-brand-soft: 0 6px 16px rgb(141 49 127 / 35%);
+  // 1 in LTR, -1 in RTL: multiply a horizontal translate by it to move toward the line end.
+  --dir: 1;
   --z-header: 100;
   --z-sidebar: 110;
   --z-overlay: 1000;
@@ -124,5 +134,12 @@
   :root {
     --duration-fast: 0ms;
     --duration-base: 0ms;
+    --motion-duration: 0ms;
+    --motion-lift: 0px;
+    --motion-nudge: 0px;
   }
+}
+
+[dir='rtl'] {
+  --dir: -1;
 }

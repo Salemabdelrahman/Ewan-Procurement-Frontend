@@ -1,10 +1,11 @@
 import { ComponentType, GlobalPositionStrategy, Overlay } from '@angular/cdk/overlay';
 import { Dialog, DialogConfig, DialogRef } from '@angular/cdk/dialog';
-import { inject, Injectable } from '@angular/core';
-import { firstValueFrom } from 'rxjs';
-import type { ConfirmOptions } from './confirm-dialog';
-import type { ConflictChoice } from './conflict-dialog';
-import type { ReasonOptions } from './reason-dialog';
+import { DestroyRef, inject, Injectable } from '@angular/core';
+import { NavigationEnd, Router } from '@angular/router';
+import { filter, firstValueFrom } from 'rxjs';
+import type { ConfirmOptions } from './confirm-dialog/confirm-dialog';
+import type { ConflictChoice } from './conflict-dialog/conflict-dialog';
+import type { ReasonOptions } from './reason-dialog/reason-dialog';
 
 export type DialogSize = 'sm' | 'md' | 'lg' | 'full';
 
@@ -30,6 +31,15 @@ export class DialogService {
   private readonly dialog = inject(Dialog);
   private readonly overlay = inject(Overlay);
 
+  constructor() {
+    // The CDK closes dialogs on Back / Forward only. A popup that belongs to one page must not
+    // stay open over the next one, so close them once a router navigation has completed.
+    const subscription = inject(Router, { optional: true })
+      ?.events.pipe(filter((event) => event instanceof NavigationEnd))
+      .subscribe(() => this.closeAll());
+    inject(DestroyRef).onDestroy(() => subscription?.unsubscribe());
+  }
+
   open<R = unknown, D = unknown, C = unknown>(
     component: ComponentType<C>,
     options: OpenOptions<D> = {},
@@ -53,7 +63,7 @@ export class DialogService {
   }
 
   async confirm(options: ConfirmOptions): Promise<boolean> {
-    const { ConfirmDialog } = await import('./confirm-dialog');
+    const { ConfirmDialog } = await import('./confirm-dialog/confirm-dialog');
     const ref = this.open<boolean>(ConfirmDialog, {
       data: options,
       size: 'sm',
@@ -65,7 +75,7 @@ export class DialogService {
 
   /** Resolves with the written reason, or `null` when the user cancels. */
   async askReason(options: ReasonOptions): Promise<string | null> {
-    const { ReasonDialog } = await import('./reason-dialog');
+    const { ReasonDialog } = await import('./reason-dialog/reason-dialog');
     const ref = this.open<string>(ReasonDialog, {
       data: options,
       size: 'sm',
@@ -75,7 +85,7 @@ export class DialogService {
   }
 
   async resolveConflict(): Promise<ConflictChoice> {
-    const { ConflictDialog } = await import('./conflict-dialog');
+    const { ConflictDialog } = await import('./conflict-dialog/conflict-dialog');
     const ref = this.open<ConflictChoice>(ConflictDialog, { size: 'sm', role: 'alertdialog' });
     return (await firstValueFrom(ref.closed)) ?? 'stay';
   }

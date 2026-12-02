@@ -1,0 +1,26 @@
+<app-dialog-shell
+  [heading]="data.titleKey | transloco: data.params"
+  [icon]="tone === 'brand' ? 'info' : 'warning'"
+  [tone]="tone"
+>
+  <p>{{ data.messageKey | transloco: data.params }}</p>
+  <ng-container dialogActions>
+    <button
+      appButton
+      type="button"
+      [attr.cdkFocusInitial]="tone === 'danger' ? '' : null"
+      (click)="ref.close(false)"
+    >
+      {{ data.cancelKey ?? 'common.cancel' | transloco }}
+    </button>
+    <button
+      appButton
+      type="button"
+      [variant]="tone === 'danger' ? 'danger' : 'primary'"
+      [attr.cdkFocusInitial]="tone === 'danger' ? null : ''"
+      (click)="ref.close(true)"
+    >
+      {{ data.confirmKey ?? 'common.confirm' | transloco }}
+    </button>
+  </ng-container>
+</app-dialog-shell>

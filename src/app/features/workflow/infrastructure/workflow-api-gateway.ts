@@ -29,6 +29,7 @@ import {
   TaskDecisionRequestDto,
   WorkflowTaskDto,
 } from './workflow.dto';
+import { WorkflowStepProgress } from '@shared/business/workflow/workflow-progress.model';
 import { emptyStage, isTaskDecision, toHistoryEntry, toStage, toTasks } from './workflow.mapper';
 
 /**
@@ -77,6 +78,39 @@ export class WorkflowApiGateway extends WorkflowGateway {
         entries.map((entry) => toHistoryEntry(entry, this.language.getActiveLang())),
       ),
     );
+  }
+
+  /**
+   * TODO: the roadmap has no "progress" endpoint (every step with its state, including the
+   * waiting and skipped ones). Until it exists, the decided steps are built from the history.
+   */
+  override progress(entityId: string): Observable<readonly WorkflowStepProgress[]> {
+    return this.history(entityId).pipe(
+      map((entries) =>
+        entries.map((entry): WorkflowStepProgress => ({
+          id: entry.id,
+          name: entry.stage,
+          state: entry.kind === 'reject' ? 'rejected' : 'approved',
+          statusLabel: entry.actionLabel,
+          actor: entry.actor,
+          actedAt: entry.occurredAt,
+          comment: entry.comment,
+          parallel: false,
+          tasks: [],
+        })),
+      ),
+    );
+  }
+
+  // TODO: submit and cancel belong to each document module in the roadmap
+  // (for example POST /requisitions/{id}/submit and /cancel). Route them there once a module
+  // exists; a generic workflow endpoint is not planned.
+  override submit(): Observable<void> {
+    return throwError(() => new AppError({ kind: 'unavailable', code: 'DEPENDENCY_UNAVAILABLE' }));
+  }
+
+  override cancel(): Observable<void> {
+    return throwError(() => new AppError({ kind: 'unavailable', code: 'DEPENDENCY_UNAVAILABLE' }));
   }
 
   /**

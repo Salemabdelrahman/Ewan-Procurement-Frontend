@@ -1,4 +1,5 @@
 import { Observable } from 'rxjs';
+import { WorkflowStepProgress } from './workflow-progress.model';
 import {
   WorkflowDecisionCommand,
   WorkflowDecisionOutcome,
@@ -21,6 +22,12 @@ export abstract class WorkflowGateway {
     entityId: string,
     definitionId: string,
   ): Observable<readonly WorkflowHistoryEntry[]>;
+  /** Every step of one request with its state (the "workflow history" screen). */
+  abstract progress(entityId: string): Observable<readonly WorkflowStepProgress[]>;
+  /** Sends a draft request into its workflow. */
+  abstract submit(entityId: string): Observable<void>;
+  /** Withdraws a draft or waiting request. */
+  abstract cancel(entityId: string, reason: string): Observable<void>;
   /** Applies one action to one or several documents. */
   abstract decide(command: WorkflowDecisionCommand): Observable<readonly WorkflowDecisionOutcome[]>;
 }

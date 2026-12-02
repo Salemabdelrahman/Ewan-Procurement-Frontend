@@ -1,0 +1,144 @@
+<app-form-field [control]="this">
+  <span class="app-control-wrap" cdkOverlayOrigin #origin="cdkOverlayOrigin">
+    <button
+      #trigger
+      class="app-control trigger"
+      type="button"
+      role="combobox"
+      aria-haspopup="listbox"
+      [id]="inputId()"
+      [disabled]="disabled() || loading()"
+      [attr.aria-controls]="inputId() + '-list'"
+      [attr.aria-expanded]="open()"
+      [attr.aria-required]="required() || null"
+      [attr.aria-invalid]="showErrors() || null"
+      [attr.aria-describedby]="describedBy()"
+      [attr.aria-labelledby]="label() ? inputId() + '-label' : null"
+      (click)="show()"
+      (keydown)="onTriggerKeydown($event)"
+    >
+      @if (chips().length) {
+        <span class="chips">
+          @for (chip of chips(); track chip.value) {
+            <span class="chip">{{ chip.label }}</span>
+          }
+          @if (hiddenCount()) {
+            <span class="chip chip--more u-numeric">+{{ hiddenCount() }}</span>
+          }
+        </span>
+      } @else {
+        <span class="placeholder">{{
+          placeholder() || ('ui.select.placeholder' | transloco)
+        }}</span>
+      }
+    </button>
+    <span class="app-control-affix app-control-affix--end icons">
+      @if (clearable() && value().length && !disabled()) {
+        <button
+          class="clear"
+          type="button"
+          [attr.aria-label]="'common.clear' | transloco"
+          (click)="clear()"
+        >
+          <app-icon name="close" [size]="14" />
+        </button>
+      }
+      @if (loading()) {
+        <app-spinner [size]="16" />
+      } @else {
+        <span class="chevron"><app-icon name="chevron-down" [size]="16" /></span>
+      }
+    </span>
+  </span>
+</app-form-field>
+
+<ng-template
+  cdkConnectedOverlay
+  cdkConnectedOverlayBackdropClass="cdk-overlay-transparent-backdrop"
+  [cdkConnectedOverlayOrigin]="origin"
+  [cdkConnectedOverlayOpen]="open()"
+  [cdkConnectedOverlayPositions]="positions"
+  [cdkConnectedOverlayMinWidth]="panelWidth()"
+  [cdkConnectedOverlayHasBackdrop]="true"
+  (attach)="onAttached()"
+  (backdropClick)="hide()"
+  (detach)="hide(false)"
+>
+  <div class="panel">
+    <div class="head">
+      <input
+        class="all"
+        type="checkbox"
+        [checked]="allSelected()"
+        [indeterminate]="someSelected()"
+        [disabled]="!filtered().length"
+        [attr.aria-label]="'ui.multiSelect.selectAll' | transloco"
+        (change)="toggleAll()"
+      />
+      <span class="search">
+        <app-icon name="search" [size]="16" />
+        <input
+          #search
+          type="text"
+          role="combobox"
+          aria-expanded="true"
+          aria-autocomplete="list"
+          autocomplete="off"
+          [attr.aria-label]="'common.search' | transloco"
+          [attr.aria-controls]="inputId() + '-list'"
+          [attr.aria-activedescendant]="activeId()"
+          [placeholder]="'common.search' | transloco"
+          [value]="query()"
+          (input)="query.set(search.value)"
+          (keydown)="onPanelKeydown($event)"
+        />
+      </span>
+      <button
+        class="close"
+        type="button"
+        [attr.aria-label]="'common.close' | transloco"
+        (click)="hide()"
+      >
+        <app-icon name="close" [size]="16" />
+      </button>
+    </div>
+    <ul
+      #list
+      class="list"
+      role="listbox"
+      aria-multiselectable="true"
+      tabindex="-1"
+      [id]="inputId() + '-list'"
+      [attr.aria-label]="label() || null"
+    >
+      @for (option of filtered(); track option.value) {
+        <!-- Keyboard is handled on the search box through aria-activedescendant. -->
+        <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
+        <li
+          class="option"
+          role="option"
+          [id]="optionId($index)"
+          [class.active]="$index === activeIndex()"
+          [attr.aria-selected]="selectedSet().has(option.value)"
+          [attr.aria-disabled]="option.disabled || null"
+          (click)="toggle(option)"
+          (mouseenter)="activeIndex.set($index)"
+        >
+          <span class="box" aria-hidden="true">
+            @if (selectedSet().has(option.value)) {
+              <app-icon name="check" [size]="14" />
+            }
+          </span>
+          <span class="option-text">
+            {{ option.label }}
+            @if (option.description) {
+              <small>{{ option.description }}</small>
+            }
+          </span>
+        </li>
+      } @empty {
+        <li class="none">{{ 'ui.select.empty' | transloco }}</li>
+      }
+    </ul>
+  </div>
+</ng-template>

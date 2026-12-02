@@ -1,0 +1,49 @@
+<app-dialog-shell
+  icon="network"
+  [heading]="'approvals.definitions.stepsOf' | transloco: { name: data.definition.name }"
+>
+  @if (steps.isLoading()) {
+    <div class="center"><app-spinner [size]="32" /></div>
+  } @else if (steps.error()) {
+    <app-error-state (retry)="steps.reload()" />
+  } @else {
+    <ol>
+      @for (step of steps.value(); track step.order) {
+        <li>
+          <span class="marker u-numeric">{{ step.order }}</span>
+          <article class="card">
+            <h3>
+              {{ step.name }}
+              @if (!step.mandatory) {
+                <span class="optional">{{ 'approvals.builder.optional' | transloco }}</span>
+              }
+            </h3>
+            <p class="meta">
+              <app-icon name="clock" [size]="15" />
+              {{ 'approvals.builder.sla' | transloco }}:
+              <strong class="u-numeric">{{
+                'approvals.definitions.hours' | transloco: { count: step.slaHours }
+              }}</strong>
+            </p>
+            @if (step.targetUnits.length) {
+              <p class="meta">
+                <app-icon name="building" [size]="15" />
+                {{ 'approvals.builder.units' | transloco }}:
+                @for (unit of step.targetUnits; track unit) {
+                  <span class="chip">{{ unit }}</span>
+                }
+              </p>
+            }
+            <p class="meta">
+              <app-icon name="skip" [size]="15" />
+              {{ 'approvals.builder.skipCondition' | transloco }}:
+              <span>{{ step.skipCondition ?? ('approvals.builder.noCondition' | transloco) }}</span>
+            </p>
+          </article>
+        </li>
+      } @empty {
+        <app-empty-state icon="network" [heading]="'approvals.definitions.noSteps' | transloco" />
+      }
+    </ol>
+  }
+</app-dialog-shell>

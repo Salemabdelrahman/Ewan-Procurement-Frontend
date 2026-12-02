@@ -44,7 +44,12 @@
     "custodyAssets": "العهد والأصول",
     "reporting": "التقارير",
     "catalog": "الأصناف",
-    "organization": "الهيكل والمستودعات"
+    "organization": "الشركات والهيكل التنظيمي",
+    "pendingRequests": "الطلبات المعلقة",
+    "workflowDefinitions": "مخطط دورة العمل",
+    "workflowBuilder": "منشئ دورة العمل",
+    "orgUnits": "الوحدات التنظيمية",
+    "orgChart": "الهيكل التنظيمي"
   },
   "dashboard": {
     "welcome": "مرحبًا، {{ name }}",
@@ -211,6 +216,9 @@
         "empty": "الملف فارغ",
         "content": "محتوى الملف لا يطابق نوعه"
       }
+    },
+    "multiSelect": {
+      "selectAll": "تحديد كل النتائج"
     }
   },
   "status": {
@@ -312,6 +320,32 @@
     "inbox": {
       "title": "الطلبات المعلقة",
       "empty": "لا توجد طلبات معلقة"
+    },
+    "progress": {
+      "title": "سجل سير العمل – {{ code }}",
+      "current": "الخطوة الحالية",
+      "openTasks": "{{ count }} مهام لم تنته بعد",
+      "empty": "لا توجد خطوات",
+      "approved": "تمت الموافقة",
+      "pending": "قيد الانتظار",
+      "rejected": "مرفوض",
+      "skipped": "تم التخطي",
+      "task": {
+        "completed": "مكتملة",
+        "pending": "قيد الانتظار",
+        "rejected": "مرفوضة"
+      }
+    },
+    "request": {
+      "history": "سجل سير العمل",
+      "submit": "إرسال الطلب",
+      "cancel": "إلغاء الطلب",
+      "submitTitle": "إرسال الطلب",
+      "submitMessage": "سيُرسل الطلب {{ code }} إلى دورة الموافقة ولن يمكن تعديله بعد ذلك.",
+      "submitted": "تم إرسال الطلب",
+      "cancelTitle": "إلغاء الطلب",
+      "cancelMessage": "سيُلغى الطلب {{ code }} ويتوقف سير العمل الخاص به.",
+      "cancelled": "تم إلغاء الطلب"
     }
   }
 }

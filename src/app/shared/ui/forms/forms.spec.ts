@@ -2,17 +2,19 @@ import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { form, FormField, required } from '@angular/forms/signals';
 import { provideTesting } from '../../../../testing/provide-testing';
-import { NumberInput } from './number-input';
+import { MultiSelect } from './multi-select/multi-select';
+import { NumberInput } from './number-input/number-input';
 import { Option } from './option';
-import { OtpInput } from './otp-input';
-import { Select } from './select';
+import { OtpInput } from './otp-input/otp-input';
+import { Select } from './select/select';
 
 @Component({
-  imports: [FormField, NumberInput, OtpInput, Select],
+  imports: [FormField, MultiSelect, NumberInput, OtpInput, Select],
   template: `
     <app-number-input label="Quantity" [decimals]="2" [formField]="form.quantity" />
     <app-otp-input label="Code" [formField]="form.code" />
     <app-select label="City" [options]="options" [formField]="form.city" />
+    <app-multi-select label="Cities" [options]="options" [formField]="form.cities" />
   `,
 })
 class Host {
@@ -31,6 +33,7 @@ class Host {
     quantity: null as number | null,
     code: '',
     city: null as string | null,
+    cities: [] as readonly string[],
   });
   readonly form = form(this.model, (path) => {
     required(path.quantity);
@@ -131,6 +134,52 @@ describe('Form components', () => {
       await press('Escape');
       expect(panel()).toBeNull();
       expect(fixture.componentInstance.model().city).toBeNull();
+    });
+  });
+
+  describe('multi-select', () => {
+    const panel = () => document.querySelector<HTMLElement>('.cdk-overlay-container .panel')!;
+    const options = () => [...panel().querySelectorAll<HTMLElement>('[role=option]')];
+    const open = async () => {
+      query<HTMLButtonElement>('app-multi-select [role=combobox]').click();
+      await fixture.whenStable();
+    };
+    const chips = () =>
+      [...query('app-multi-select').querySelectorAll('.chip')].map((chip) =>
+        chip.textContent?.trim(),
+      );
+
+    it('toggles several options and keeps the list order', async () => {
+      await open();
+      options()[2].click();
+      options()[0].click();
+      await fixture.whenStable();
+      expect(fixture.componentInstance.model().cities).toEqual(['أبها', 'جدة']);
+      options()[0].click();
+      await fixture.whenStable();
+      expect(fixture.componentInstance.model().cities).toEqual(['جدة']);
+    });
+
+    it('selects all the options that match the search', async () => {
+      await open();
+      await type(panel().querySelector<HTMLInputElement>('.search input')!, 'ال');
+      panel().querySelector<HTMLInputElement>('.all')!.click();
+      await fixture.whenStable();
+      expect(fixture.componentInstance.model().cities).toEqual([
+        'الإحساء',
+        'الرياض',
+        'الدمام',
+        'الخبر',
+      ]);
+    });
+
+    it('shows three chips and counts the rest', async () => {
+      fixture.componentInstance.model.update((model) => ({
+        ...model,
+        cities: ['أبها', 'جدة', 'حائل', 'تبوك', 'نجران'],
+      }));
+      await fixture.whenStable();
+      expect(chips()).toEqual(['أبها', 'جدة', 'حائل', '+2']);
     });
   });
 });

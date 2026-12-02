@@ -1,0 +1,64 @@
+{
+  "notSet": "Not set",
+  "status": "Status",
+  "active": "Active",
+  "inactive": "Inactive",
+  "companies": {
+    "title": "Companies",
+    "subtitle": "Companies and their managers, with their units and chart",
+    "add": "Add company",
+    "edit": "Edit company",
+    "empty": "No companies",
+    "generalManager": "General manager",
+    "executiveManager": "Executive manager"
+  },
+  "fields": {
+    "nameAr": "Arabic name",
+    "nameEn": "English name",
+    "code": "Code",
+    "accountCode": "Chart of accounts code",
+    "accountCodeLocked": "Cannot change after creation",
+    "unitType": "Unit type",
+    "manager": "Manager"
+  },
+  "units": {
+    "title": "Organization units",
+    "heading": "Organization units of {{ company }}",
+    "add": "Add unit",
+    "addRoot": "Add main unit",
+    "addChild": "Add sub-unit",
+    "edit": "Edit organization unit",
+    "under": "It will be added under: {{ name }}",
+    "empty": "No organization units",
+    "codeDuplicate": "This code is used by another unit"
+  },
+  "chart": {
+    "title": "Organization chart",
+    "heading": "Organization chart: {{ company }}",
+    "manage": "Manage units",
+    "search": "Search a unit or an employee…",
+    "searchEmployees": "Search an employee…",
+    "expandAll": "Expand all",
+    "collapseAll": "Collapse all",
+    "expand": "Expand",
+    "collapse": "Collapse",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "zoomReset": "Original size",
+    "ownCount": "Employees of the unit",
+    "totalCount": "Total with sub-units",
+    "employees": "Employees",
+    "noEmployees": "No employees in this unit",
+    "noResults": "No results"
+  },
+  "access": {
+    "button": "Users with access",
+    "title": "Users with access to:",
+    "hint": "Employees of this company already have access and are not listed here. Pick employees from other companies who can also switch to it.",
+    "employees": "Employees",
+    "search": "Search employees by name or number",
+    "count": "{{ count }} employees selected",
+    "loadFailed": "The company users could not be loaded",
+    "saved": "Company users saved"
+  }
+}

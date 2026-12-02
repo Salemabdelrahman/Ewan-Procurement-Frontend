@@ -17,28 +17,7 @@ export const MenuTrigger = CdkMenuTrigger;
 @Component({
   selector: 'app-menu',
   imports: [CdkMenu, CdkMenuItem, Icon],
-  template: `
-    <ng-template #template>
-      <div class="app-menu-panel" cdkMenu>
-        <ng-content />
-        @for (item of items(); track item.id) {
-          <button
-            class="app-menu-item"
-            type="button"
-            cdkMenuItem
-            [class.app-menu-item--danger]="item.danger"
-            [cdkMenuItemDisabled]="item.disabled ?? false"
-            (cdkMenuItemTriggered)="selected.emit(item.id)"
-          >
-            @if (item.icon; as icon) {
-              <app-icon [name]="icon" [size]="16" />
-            }
-            {{ item.label }}
-          </button>
-        }
-      </div>
-    </ng-template>
-  `,
+  templateUrl: './menu.html',
 })
 export class Menu {
   readonly items = input.required<readonly MenuItem[]>();
