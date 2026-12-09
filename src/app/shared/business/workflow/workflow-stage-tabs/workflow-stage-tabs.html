@@ -1,0 +1,35 @@
+@if (layout() === 'grouped') {
+  <div class="row row--groups" role="tablist" [attr.aria-label]="'workflow.groups' | transloco">
+    @for (tab of groupTabs(); track tab.id) {
+      <button
+        #groupButton
+        class="tab tab--group"
+        type="button"
+        role="tab"
+        [attr.aria-selected]="tab.id === groupId()"
+        [tabindex]="tab.id === groupId() ? 0 : -1"
+        (click)="groupId.set(tab.id)"
+        (keydown)="onKeydown($event, groupTabs(), groupId(), 'group')"
+      >
+        {{ tab.label }}
+      </button>
+    }
+  </div>
+}
+<div class="row" role="tablist" [attr.aria-label]="'workflow.stages' | transloco">
+  @for (tab of stageTabs(); track tab.id) {
+    <button
+      #stageButton
+      class="tab"
+      type="button"
+      role="tab"
+      [attr.aria-selected]="tab.id === stageId()"
+      [attr.aria-controls]="controls() || null"
+      [tabindex]="tab.id === stageId() ? 0 : -1"
+      (click)="stageId.set(tab.id)"
+      (keydown)="onKeydown($event, stageTabs(), stageId(), 'stage')"
+    >
+      {{ tab.label }}
+    </button>
+  }
+</div>

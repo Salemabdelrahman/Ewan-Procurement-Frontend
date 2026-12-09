@@ -1,0 +1,29 @@
+<app-form-field [control]="this">
+  <span class="app-control-wrap">
+    @if (icon(); as name) {
+      <span class="app-control-affix app-control-affix--start">
+        <app-icon [name]="name" />
+      </span>
+    }
+    <input
+      #input
+      class="app-control"
+      [class.with-icon]="icon()"
+      [class.ltr]="ltr()"
+      [id]="inputId()"
+      [type]="type()"
+      [name]="name()"
+      [attr.autocomplete]="autocomplete() || null"
+      [attr.maxlength]="maxLength() ?? null"
+      [placeholder]="placeholder()"
+      [value]="value()"
+      [disabled]="disabled()"
+      [readonly]="readonly()"
+      [attr.aria-required]="required() || null"
+      [attr.aria-invalid]="showErrors() || null"
+      [attr.aria-describedby]="describedBy()"
+      (input)="value.set(input.value)"
+      (blur)="touch.emit()"
+    />
+  </span>
+</app-form-field>

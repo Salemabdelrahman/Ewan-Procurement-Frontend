@@ -1,0 +1,12 @@
+<app-dialog-shell
+  icon="history"
+  [heading]="'workflow.progress.title' | transloco: { code: data.code }"
+>
+  @if (steps.isLoading()) {
+    <div class="center"><app-spinner [size]="32" /></div>
+  } @else if (steps.error()) {
+    <app-error-state (retry)="steps.reload()" />
+  } @else {
+    <app-workflow-progress-timeline [steps]="steps.value() ?? []" />
+  }
+</app-dialog-shell>

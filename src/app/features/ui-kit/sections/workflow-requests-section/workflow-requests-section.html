@@ -1,0 +1,14 @@
+<app-card heading="My requests: <app-workflow-request-actions>" flush>
+  <app-data-table caption="My requests" [columns]="columns" [rows]="rows()" [rowKey]="rowKey">
+    <ng-template appCell="status" [appCellOf]="rows()" let-row>
+      <app-badge [tone]="tone[row.status]">{{ label[row.status] }}</app-badge>
+    </ng-template>
+    <ng-template appCell="actions" [appCellOf]="rows()" let-row>
+      <app-workflow-request-actions
+        [request]="{ id: row.id, code: row.code }"
+        [status]="row.status"
+        (changed)="update(row, $event)"
+      />
+    </ng-template>
+  </app-data-table>
+</app-card>

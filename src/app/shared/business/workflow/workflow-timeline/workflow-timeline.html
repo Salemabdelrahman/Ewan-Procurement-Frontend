@@ -1,0 +1,39 @@
+@if (items().length) {
+  <ol>
+    @for (item of items(); track item.id) {
+      <li [class]="item.tone">
+        <span class="marker">
+          @if (item.marker; as icon) {
+            <app-icon [name]="icon" [size]="20" />
+          } @else {
+            <span class="u-numeric">{{ $index + 1 }}</span>
+          }
+        </span>
+        <article class="card">
+          <header class="card-head">
+            <h3 class="title">{{ item.stage }}</h3>
+            <span class="pill">{{ item.actionLabel || (item.actionKey | transloco) }}</span>
+          </header>
+          <p class="meta">
+            <app-icon name="user" [size]="15" />
+            {{ item.actor }}
+            @if (item.onBehalfOf) {
+              <span class="behalf">
+                ({{ 'workflow.onBehalfOf' | transloco: { name: item.onBehalfOf } }})
+              </span>
+            }
+          </p>
+          <p class="meta">
+            <app-icon name="calendar" [size]="15" />
+            <time class="u-numeric u-ltr" [attr.datetime]="item.occurredAt">{{ item.date }}</time>
+          </p>
+          @if (item.comment) {
+            <p class="comment">{{ item.comment }}</p>
+          }
+        </article>
+      </li>
+    }
+  </ol>
+} @else {
+  <app-empty-state icon="clock" [heading]="'workflow.empty' | transloco" />
+}

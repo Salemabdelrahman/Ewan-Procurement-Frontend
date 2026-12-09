@@ -1,0 +1,44 @@
+@if (definition.isLoading()) {
+  <app-skeleton height="2.75rem" />
+} @else if (definition.error()) {
+  <app-alert tone="danger" [heading]="'workflow.loadFailed' | transloco">
+    <button appButton type="button" size="sm" icon="refresh" (click)="definition.reload()">
+      {{ 'common.retry' | transloco }}
+    </button>
+  </app-alert>
+} @else {
+  <app-workflow-stage-tabs
+    [groups]="groups()"
+    [layout]="definition.value()?.layout ?? 'flat'"
+    [controls]="listId()"
+    [(groupId)]="groupId"
+    [(stageId)]="stageId"
+  />
+
+  @if (flow.outcomes(); as outcomes) {
+    <app-workflow-decision-result [outcomes]="outcomes" (dismissed)="flow.clearOutcomes()" />
+  }
+
+  @if (actions().length || selection().length === 1) {
+    <div class="toolbar">
+      <app-workflow-action-bar
+        [actions]="actions()"
+        [disabled]="selection().length === 0"
+        [busy]="flow.busy()"
+        (triggered)="decide($event)"
+      />
+      @if (selection().length === 1) {
+        <button appButton type="button" variant="ghost" icon="comment" (click)="openHistory()">
+          {{ 'workflow.showHistory' | transloco }}
+        </button>
+      }
+      @if (actions().length && selection().length === 0) {
+        <p class="hint">{{ 'workflow.selectFirst' | transloco }}</p>
+      } @else if (selection().length > 1) {
+        <p class="hint u-numeric">
+          {{ 'workflow.selectedCount' | transloco: { count: selection().length } }}
+        </p>
+      }
+    </div>
+  }
+}

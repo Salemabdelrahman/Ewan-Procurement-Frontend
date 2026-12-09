@@ -1,0 +1,36 @@
+import { EnvironmentProviders, importProvidersFrom, Provider } from '@angular/core';
+import { provideRouter, Routes, withComponentInputBinding } from '@angular/router';
+import { TranslocoTestingModule } from '@jsverse/transloco';
+import { PermissionChecker } from '@shared/utils/permission-checker';
+import ar from '../../public/i18n/ar.json';
+import authAr from '../../public/i18n/auth/ar.json';
+import authEn from '../../public/i18n/auth/en.json';
+import en from '../../public/i18n/en.json';
+import approvalsAr from '../../public/i18n/approvals/ar.json';
+import approvalsEn from '../../public/i18n/approvals/en.json';
+import organizationAr from '../../public/i18n/organization/ar.json';
+import organizationEn from '../../public/i18n/organization/en.json';
+
+/**
+ * Real translations (so missing keys show up in tests), a router that accepts any URL
+ * and every permission granted.
+ */
+export function provideTesting(
+  lang: 'ar' | 'en' = 'en',
+  routes: Routes = [{ path: '**', children: [] }],
+): (EnvironmentProviders | Provider)[] {
+  return [
+    provideRouter(routes, withComponentInputBinding()),
+    { provide: PermissionChecker, useValue: { has: () => true } },
+    importProvidersFrom(
+      TranslocoTestingModule.forRoot({
+        langs: {
+          ar: { ...ar, auth: authAr, approvals: approvalsAr, organization: organizationAr },
+          en: { ...en, auth: authEn, approvals: approvalsEn, organization: organizationEn },
+        },
+        translocoConfig: { availableLangs: ['ar', 'en'], defaultLang: lang },
+        preloadLangs: true,
+      }),
+    ),
+  ];
+}

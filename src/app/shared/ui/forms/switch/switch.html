@@ -1,0 +1,16 @@
+<label class="row">
+  <input
+    #input
+    class="u-visually-hidden"
+    type="checkbox"
+    role="switch"
+    [id]="inputId()"
+    [name]="name()"
+    [checked]="checked()"
+    [disabled]="disabled()"
+    (change)="checked.set(input.checked)"
+    (blur)="touch.emit()"
+  />
+  <span class="track" aria-hidden="true"></span>
+  <span>{{ label() }}</span>
+</label>

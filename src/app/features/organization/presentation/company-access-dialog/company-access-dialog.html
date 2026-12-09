@@ -1,0 +1,40 @@
+<app-dialog-shell
+  icon="users"
+  [heading]="('organization.access.title' | transloco) + ' ' + data.companyName"
+>
+  <div class="body">
+    @if (access.error()) {
+      <app-alert tone="danger">{{ 'organization.access.loadFailed' | transloco }}</app-alert>
+    }
+    @if (failure(); as message) {
+      <app-alert tone="danger">{{ message | transloco }}</app-alert>
+    }
+    <p class="hint">{{ 'organization.access.hint' | transloco }}</p>
+    <app-multi-select
+      [label]="'organization.access.employees' | transloco"
+      [placeholder]="
+        (access.isLoading() ? 'common.loading' : 'organization.access.search') | transloco
+      "
+      [options]="options()"
+      [loading]="access.isLoading()"
+      [(value)]="selected"
+    />
+    <p class="count">{{ 'organization.access.count' | transloco: { count: selected().length } }}</p>
+  </div>
+  <ng-container dialogActions>
+    <button appButton type="button" (click)="ref.close(false)">
+      {{ 'common.cancel' | transloco }}
+    </button>
+    <button
+      appButton
+      type="button"
+      variant="primary"
+      icon="check"
+      [disabled]="access.isLoading() || !!access.error()"
+      [loading]="saving()"
+      (click)="save()"
+    >
+      {{ 'common.save' | transloco }}
+    </button>
+  </ng-container>
+</app-dialog-shell>

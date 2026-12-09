@@ -1,0 +1,12 @@
+@for (item of items(); track item.action.id) {
+  <button
+    appButton
+    type="button"
+    [variant]="item.variant"
+    [icon]="item.icon"
+    [disabled]="disabled() || busy()"
+    (click)="triggered.emit(item.action)"
+  >
+    {{ item.label }}
+  </button>
+}

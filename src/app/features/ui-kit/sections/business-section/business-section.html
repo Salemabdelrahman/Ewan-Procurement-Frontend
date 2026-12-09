@@ -1,0 +1,28 @@
+<app-card heading="Document status">
+  <div class="row">
+    @for (status of statuses; track status) {
+      <app-document-status-badge [status]="status" />
+    }
+  </div>
+</app-card>
+<app-card heading="Integration status">
+  <div class="row">
+    @for (state of integration; track state) {
+      <app-integration-status [state]="state" />
+    }
+  </div>
+</app-card>
+<app-card heading="Quantities of one line (README: requested 10, available 4)">
+  <app-quantity-breakdown unit="PCS" [line]="line" />
+</app-card>
+<app-card heading="Amounts and masked IBAN">
+  <div class="row">
+    <app-money [amount]="12500.5" />
+    <app-quantity [value]="12.25" unit="KG" />
+    <app-masked-value value="SA03 8000 0000 6080 1016 7519" revealable />
+  </div>
+</app-card>
+<app-card heading="Approval">
+  <app-approval-actions [allowed]="['approve', 'return', 'reject']" (decided)="add($event)" />
+  <div class="timeline"><app-workflow-timeline [entries]="history()" /></div>
+</app-card>

@@ -1,0 +1,351 @@
+{
+  "common": {
+    "appName": "مشتريات إيوان",
+    "companyName": "شركة إيوان للموارد البشرية",
+    "systemName": "نظام المشتريات والمخزون",
+    "titles": {
+      "login": "تسجيل الدخول",
+      "forgotPassword": "نسيت كلمة المرور"
+    },
+    "loading": "جارٍ التحميل",
+    "close": "إغلاق",
+    "cancel": "إلغاء",
+    "confirm": "تأكيد",
+    "save": "حفظ",
+    "clear": "مسح",
+    "search": "بحث",
+    "retry": "إعادة المحاولة",
+    "download": "تنزيل",
+    "remove": "حذف",
+    "home": "الصفحة الرئيسية",
+    "skipToContent": "الانتقال إلى المحتوى",
+    "switchLanguage": "تغيير اللغة إلى الإنجليزية"
+  },
+  "nav": {
+    "label": "القائمة الرئيسية",
+    "toggle": "إظهار أو إخفاء القائمة",
+    "userMenu": "قائمة المستخدم {{ name }}",
+    "logout": "تسجيل الخروج",
+    "groups": {
+      "general": "عام",
+      "warehouse": "المستودعات",
+      "purchasing": "الشراء",
+      "finance": "المالية والتقارير",
+      "setup": "البيانات الأساسية"
+    },
+    "dashboard": "لوحة المعلومات",
+    "requisitions": "طلبات الاحتياج",
+    "workflow": "الموافقات",
+    "inventory": "المخزون",
+    "receiving": "الاستلام والفحص",
+    "procurement": "المشتريات",
+    "suppliers": "الموردون",
+    "finance": "الفواتير والمدفوعات",
+    "custodyAssets": "العهد والأصول",
+    "reporting": "التقارير",
+    "catalog": "الأصناف",
+    "organization": "الشركات والهيكل التنظيمي",
+    "pendingRequests": "الطلبات المعلقة",
+    "workflowDefinitions": "مخطط دورة العمل",
+    "workflowBuilder": "منشئ دورة العمل",
+    "orgUnits": "الوحدات التنظيمية",
+    "orgChart": "الهيكل التنظيمي"
+  },
+  "dashboard": {
+    "welcome": "مرحبًا، {{ name }}",
+    "subtitle": "متابعة طلبات الاحتياج والشراء والمخزون",
+    "emptyTitle": "لا توجد مؤشرات بعد",
+    "emptyMessage": "ستظهر هنا الطلبات المعلقة وأوامر الشراء والفواتير المستحقة عند ربط الخدمات."
+  },
+  "pages": {
+    "comingSoon": "هذا القسم قيد التطوير وسيكون متاحًا في إصدار قادم.",
+    "forbidden": {
+      "title": "ليست لديك صلاحية",
+      "message": "لا تملك صلاحية فتح هذه الصفحة. تواصل مع مدير النظام إذا كنت تحتاج إليها."
+    },
+    "notFound": {
+      "title": "الصفحة غير موجودة",
+      "message": "قد يكون الرابط غير صحيح أو تم نقل الصفحة."
+    },
+    "error": {
+      "title": "حدث خطأ غير متوقع",
+      "message": "تعذر إكمال العملية. حاول مرة أخرى بعد قليل."
+    }
+  },
+  "errors": {
+    "unexpected": "حدث خطأ غير متوقع. أعد المحاولة.",
+    "newVersion": "يوجد إصدار جديد من النظام. حدّث الصفحة للمتابعة.",
+    "sessionExpired": "انتهت الجلسة. سجّل الدخول مرة أخرى.",
+    "kinds": {
+      "network": "تعذر الاتصال بالخادم. تحقق من الإنترنت.",
+      "unauthenticated": "انتهت الجلسة. سجّل الدخول مرة أخرى.",
+      "forbidden": "ليست لديك صلاحية لتنفيذ هذا الإجراء.",
+      "not-found": "العنصر المطلوب غير موجود.",
+      "validation": "بعض البيانات غير صحيحة. راجع الحقول.",
+      "conflict": "تغيّرت حالة المستند. حدّث الصفحة وأعد المحاولة.",
+      "business": "تعذر تنفيذ الإجراء وفق قواعد العمل.",
+      "unavailable": "الخدمة غير متاحة الآن. حاول بعد قليل.",
+      "server": "حدث خطأ في الخادم. حاول بعد قليل.",
+      "unknown": "حدث خطأ غير متوقع. أعد المحاولة."
+    },
+    "codes": {
+      "VALIDATION_FAILED": "بعض البيانات غير صحيحة. راجع الحقول.",
+      "FORBIDDEN_SCOPE": "هذا المستند خارج نطاق صلاحياتك.",
+      "DOCUMENT_NOT_FOUND": "المستند غير موجود.",
+      "INVALID_DOCUMENT_STATE": "لا يمكن تنفيذ الإجراء في حالة المستند الحالية.",
+      "INVALID_TRANSITION": "لا يمكن نقل المستند إلى هذه الحالة.",
+      "CONCURRENCY_CONFLICT": "عدّل مستخدم آخر هذا المستند قبلك.",
+      "STALE_DOCUMENT_VERSION": "عدّل مستخدم آخر هذا المستند قبلك.",
+      "IDEMPOTENCY_KEY_REUSE": "تم إرسال هذا الطلب من قبل ببيانات مختلفة.",
+      "INSUFFICIENT_STOCK": "الكمية المتاحة في المخزون غير كافية.",
+      "POLICY_VIOLATION": "لم تتحقق شروط سياسة الشراء المطلوبة.",
+      "APPROVAL_CONFLICT": "لا يمكنك اعتماد هذا المستند.",
+      "INVOICE_MISMATCH": "الفاتورة لا تطابق أمر الشراء أو الاستلام.",
+      "DEPENDENCY_UNAVAILABLE": "خدمة خارجية غير متاحة الآن. حاول بعد قليل.",
+      "INVALID_CREDENTIALS": "اسم المستخدم أو كلمة المرور غير صحيحة.",
+      "INVALID_OTP": "رمز التحقق غير صحيح.",
+      "AUTH_NOT_CONFIGURED": "خدمة تسجيل الدخول غير مرتبطة بعد."
+    }
+  },
+  "validation": {
+    "required": "هذا الحقل مطلوب",
+    "invalid": "القيمة غير صحيحة",
+    "email": "البريد الإلكتروني غير صحيح",
+    "pattern": "الصيغة غير صحيحة",
+    "min": "أقل قيمة هي {{ min }}",
+    "max": "أكبر قيمة هي {{ max }}",
+    "minLength": "أقل عدد حروف هو {{ minLength }}",
+    "maxLength": "أكبر عدد حروف هو {{ maxLength }}",
+    "minDate": "التاريخ أقدم من المسموح",
+    "maxDate": "التاريخ أحدث من المسموح",
+    "otpIncomplete": "أدخل الرمز كاملًا",
+    "passwordPolicy": "كلمة المرور لا تستوفي الشروط",
+    "passwordMismatch": "كلمتا المرور غير متطابقتين"
+  },
+  "ui": {
+    "breadcrumb": "مسار الصفحة",
+    "password": {
+      "show": "إظهار كلمة المرور",
+      "hide": "إخفاء كلمة المرور"
+    },
+    "otp": {
+      "digit": "الرقم {{ index }} من {{ count }}"
+    },
+    "select": {
+      "placeholder": "اختر",
+      "empty": "لا توجد نتائج"
+    },
+    "reason": {
+      "label": "السبب"
+    },
+    "conflict": {
+      "title": "تم تعديل المستند",
+      "message": "حفظ مستخدم آخر تعديلًا على هذا المستند بعد أن فتحته. حدّث البيانات لترى آخر نسخة، وستحتاج إلى إعادة إدخال تعديلاتك.",
+      "reload": "تحديث البيانات",
+      "stay": "البقاء هنا"
+    },
+    "unsaved": {
+      "title": "تعديلات غير محفوظة",
+      "message": "لديك تعديلات لم تُحفظ. إذا غادرت الصفحة ستفقدها.",
+      "leave": "مغادرة دون حفظ",
+      "stay": "البقاء في الصفحة"
+    },
+    "idle": {
+      "title": "هل ما زلت هنا؟",
+      "message": "ستنتهي الجلسة خلال {{ seconds }} ثانية لعدم وجود نشاط.",
+      "stay": "متابعة العمل",
+      "logout": "تسجيل الخروج"
+    },
+    "error": {
+      "title": "تعذر تحميل البيانات",
+      "message": "تحقق من الاتصال ثم أعد المحاولة."
+    },
+    "table": {
+      "selectAll": "تحديد كل الصفوف",
+      "selectRow": "تحديد الصف",
+      "emptyTitle": "لا توجد بيانات",
+      "emptyMessage": "جرّب تغيير البحث أو عوامل التصفية."
+    },
+    "paginator": {
+      "label": "التنقل بين الصفحات",
+      "pageSize": "عدد الصفوف",
+      "range": "{{ from }} - {{ to }} من {{ total }}",
+      "page": "صفحة {{ page }} من {{ pages }}",
+      "previous": "الصفحة السابقة",
+      "next": "الصفحة التالية"
+    },
+    "filter": {
+      "title": "تصفية",
+      "apply": "تطبيق",
+      "reset": "إعادة ضبط"
+    },
+    "stepper": {
+      "done": "مكتملة",
+      "current": "الحالية",
+      "upcoming": "قادمة",
+      "error": "متوقفة"
+    },
+    "masked": {
+      "show": "إظهار القيمة",
+      "hide": "إخفاء القيمة"
+    },
+    "files": {
+      "none": "لا توجد مرفقات",
+      "preview": "معاينة الملف",
+      "zoomIn": "تكبير",
+      "zoomOut": "تصغير",
+      "rotate": "تدوير",
+      "previous": "الملف السابق",
+      "next": "الملف التالي",
+      "position": "{{ index }} من {{ count }}",
+      "loadFailed": "تعذر تحميل الملف",
+      "loadFailedHint": "قد يكون الملف محذوفًا أو الاتصال ضعيفًا.",
+      "unsupported": "لا يمكن معاينة هذا النوع",
+      "unsupportedHint": "نزّل الملف لفتحه على جهازك."
+    },
+    "upload": {
+      "drop": "اسحب الملفات هنا أو",
+      "browse": "اختر من جهازك",
+      "rules": "{{ types }} - حتى {{ size }} ميجابايت للملف",
+      "tooMany": "الحد الأقصى {{ max }} ملفات",
+      "uploading": "جارٍ الرفع",
+      "failed": "فشل رفع الملف",
+      "problem": {
+        "type": "نوع الملف غير مسموح",
+        "size": "حجم الملف أكبر من {{ size }} ميجابايت",
+        "empty": "الملف فارغ",
+        "content": "محتوى الملف لا يطابق نوعه"
+      }
+    },
+    "multiSelect": {
+      "selectAll": "تحديد كل النتائج"
+    }
+  },
+  "status": {
+    "Draft": "مسودة",
+    "PendingApproval": "بانتظار الموافقة",
+    "Approved": "معتمد",
+    "UnderInventoryReview": "قيد مراجعة المخزون",
+    "InFulfillment": "قيد التلبية",
+    "PartiallyFulfilled": "مُلبّى جزئيًا",
+    "Fulfilled": "تمت التلبية",
+    "ReturnedForCorrection": "معاد للتصحيح",
+    "Rejected": "مرفوض",
+    "Cancelled": "ملغى",
+    "Published": "منشور",
+    "QuotationsReceived": "وردت العروض",
+    "Evaluated": "تم التقييم",
+    "Closed": "مغلق",
+    "Sent": "مُرسل للمورد",
+    "PartiallyReceived": "مستلم جزئيًا",
+    "FullyReceived": "مستلم بالكامل",
+    "UnderInspection": "قيد الفحص",
+    "Accepted": "مقبول",
+    "PartiallyAccepted": "مقبول جزئيًا",
+    "Posted": "مُرحّل",
+    "PartiallyIssued": "مصروف جزئيًا",
+    "Issued": "مصروف",
+    "Acknowledged": "أقر المستفيد بالاستلام",
+    "UnderMatching": "قيد المطابقة",
+    "MatchingException": "فرق في المطابقة",
+    "PartiallyPaid": "مدفوع جزئيًا",
+    "Paid": "مدفوع",
+    "Processing": "قيد التنفيذ",
+    "Failed": "فشل"
+  },
+  "integration": {
+    "committed": "محفوظ",
+    "queued": "بانتظار الإرسال",
+    "acknowledged": "استلمه النظام الخارجي",
+    "reconciled": "تمت المطابقة",
+    "failed": "فشل الإرسال"
+  },
+  "quantity": {
+    "requested": "مطلوب",
+    "reserved": "محجوز",
+    "issued": "مصروف",
+    "purchaseDemand": "احتياج شراء",
+    "onOrder": "في أوامر الشراء",
+    "received": "مستلم",
+    "cancelled": "ملغى",
+    "outstanding": "متبقٍ"
+  },
+  "workflow": {
+    "approve": "اعتماد",
+    "return": "إرجاع للتصحيح",
+    "reject": "رفض",
+    "reason": "السبب",
+    "commentOptional": "تعليق (اختياري)",
+    "onBehalfOf": "نيابة عن {{ name }}",
+    "empty": "لا توجد إجراءات بعد",
+    "dialog": {
+      "approve": "اعتماد المستند",
+      "return": "إرجاع المستند للتصحيح",
+      "reject": "رفض المستند",
+      "action": "تأكيد إجراء: {{ action }}",
+      "count": "سيُطبق الإجراء على {{ count }} مستند."
+    },
+    "history": {
+      "submit": "أرسل للموافقة",
+      "approve": "اعتمد",
+      "reject": "رفض",
+      "return": "أعاد للتصحيح",
+      "resubmit": "أعاد الإرسال",
+      "cancel": "ألغى",
+      "delegate": "فوّض",
+      "escalate": "صعّد",
+      "unknown": "نفذ إجراء"
+    },
+    "groups": "مجموعات المراحل",
+    "stages": "مراحل سير العمل",
+    "comment": "التعليق",
+    "selectFirst": "اختر مستندًا أو أكثر من الجدول لتنفيذ إجراء.",
+    "selectedCount": "تم اختيار {{ count }} مستندات",
+    "showHistory": "التعليقات والسجل",
+    "historyTitle": "سجل المستند {{ code }}",
+    "currentStage": "المرحلة الحالية",
+    "loadFailed": "تعذر تحميل مراحل سير العمل",
+    "result": {
+      "changed": "تم تغيير حالة المستندات التالية",
+      "unchanged": "لم تتغير حالة المستندات التالية",
+      "dismiss": "إخفاء النتيجة"
+    },
+    "task": {
+      "step": "الخطوة",
+      "pending": "قيد الانتظار",
+      "created": "تاريخ الإنشاء",
+      "due": "ينتهي في",
+      "view": "عرض السجل"
+    },
+    "inbox": {
+      "title": "الطلبات المعلقة",
+      "empty": "لا توجد طلبات معلقة"
+    },
+    "progress": {
+      "title": "سجل سير العمل – {{ code }}",
+      "current": "الخطوة الحالية",
+      "openTasks": "{{ count }} مهام لم تنته بعد",
+      "empty": "لا توجد خطوات",
+      "approved": "تمت الموافقة",
+      "pending": "قيد الانتظار",
+      "rejected": "مرفوض",
+      "skipped": "تم التخطي",
+      "task": {
+        "completed": "مكتملة",
+        "pending": "قيد الانتظار",
+        "rejected": "مرفوضة"
+      }
+    },
+    "request": {
+      "history": "سجل سير العمل",
+      "submit": "إرسال الطلب",
+      "cancel": "إلغاء الطلب",
+      "submitTitle": "إرسال الطلب",
+      "submitMessage": "سيُرسل الطلب {{ code }} إلى دورة الموافقة ولن يمكن تعديله بعد ذلك.",
+      "submitted": "تم إرسال الطلب",
+      "cancelTitle": "إلغاء الطلب",
+      "cancelMessage": "سيُلغى الطلب {{ code }} ويتوقف سير العمل الخاص به.",
+      "cancelled": "تم إلغاء الطلب"
+    }
+  }
+}

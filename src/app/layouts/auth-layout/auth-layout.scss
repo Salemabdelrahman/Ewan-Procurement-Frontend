@@ -1,68 +1,84 @@
 :host {
-  display: block;
-  min-height: 100vh;
-}
-
-.auth-layout {
   position: relative;
   display: grid;
   min-height: 100vh;
   min-height: 100svh;
   place-items: center;
-  padding: 2rem;
+  padding: var(--space-8) var(--space-4);
   isolation: isolate;
 }
 
-.auth-background {
+.backdrop {
   position: fixed;
   z-index: -1;
-  overflow: hidden;
   inset: 0;
-  background: #596878;
+  background: var(--color-primary-active);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &::after {
+    position: absolute;
+    background: linear-gradient(135deg, rgb(101 36 91 / 62%), rgb(16 33 108 / 42%));
+    content: '';
+    inset: 0;
+  }
 }
 
-.auth-background img,
-.auth-background__overlay {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  inset: 0;
+.card {
+  width: min(100%, 28rem);
+  padding: var(--space-8);
+  border-radius: 1.5rem;
+  background: var(--color-surface);
+  box-shadow: 0 1.25rem 3.75rem rgb(0 0 0 / 30%);
+  animation: auth-in 0.5s var(--ease-out) both;
 }
 
-.auth-background img {
-  object-fit: cover;
-  object-position: center;
+.header {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  margin-block-end: var(--space-5);
+  padding-block-end: var(--space-5);
+  border-block-end: 1px solid var(--color-divider);
+  text-align: center;
 }
 
-.auth-background__overlay {
-  background: rgb(0 0 0 / 20%);
+.logo {
+  width: min(16.5rem, 100%);
+  height: auto;
 }
 
-.auth-content {
-  width: min(100%, 31.25rem);
-  animation: auth-content-enter 0.6s ease-out both;
+.system {
+  color: var(--color-title);
+  font-size: var(--text-lg);
+  font-weight: 700;
 }
 
-@keyframes auth-content-enter {
+.footer {
+  display: grid;
+  justify-items: center;
+  margin-block-start: var(--space-4);
+}
+
+@keyframes auth-in {
   from {
     opacity: 0;
-    transform: translateY(1.875rem);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
+    transform: translateY(1.5rem);
   }
 }
 
-@media (max-width: 36rem) {
-  .auth-layout {
-    padding: 1rem;
+@media (max-width: 30rem) {
+  .card {
+    padding: var(--space-6) var(--space-5);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .auth-content {
+  .card {
     animation: none;
   }
 }

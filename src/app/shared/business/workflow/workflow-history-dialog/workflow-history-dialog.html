@@ -1,0 +1,12 @@
+<app-dialog-shell
+  icon="comment"
+  [heading]="'workflow.historyTitle' | transloco: { code: data.code }"
+>
+  @if (history.isLoading()) {
+    <div class="center"><app-spinner [size]="32" /></div>
+  } @else if (history.error()) {
+    <app-error-state (retry)="history.reload()" />
+  } @else {
+    <app-workflow-timeline [entries]="history.value() ?? []" />
+  }
+</app-dialog-shell>

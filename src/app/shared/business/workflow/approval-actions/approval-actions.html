@@ -1,0 +1,29 @@
+@if (allowed().includes('approve')) {
+  <button
+    appButton
+    type="button"
+    variant="success"
+    icon="check"
+    [loading]="busy()"
+    (click)="decide('approve')"
+  >
+    {{ 'workflow.approve' | transloco }}
+  </button>
+}
+@if (allowed().includes('return')) {
+  <button appButton type="button" icon="return" [disabled]="busy()" (click)="decide('return')">
+    {{ 'workflow.return' | transloco }}
+  </button>
+}
+@if (allowed().includes('reject')) {
+  <button
+    appButton
+    type="button"
+    variant="danger"
+    icon="close"
+    [disabled]="busy()"
+    (click)="decide('reject')"
+  >
+    {{ 'workflow.reject' | transloco }}
+  </button>
+}

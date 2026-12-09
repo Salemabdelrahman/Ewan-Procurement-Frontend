@@ -1,0 +1,18 @@
+@let field = control();
+@if (field.label()) {
+  <label class="label" [for]="field.inputId()" [id]="field.inputId() + '-label'">
+    {{ field.label() }}
+    @if (field.required()) {
+      <span class="required" aria-hidden="true">*</span>
+    }
+  </label>
+}
+<ng-content />
+@if (field.showErrors()) {
+  <p class="error" role="alert" [id]="field.inputId() + '-error'">
+    <app-icon name="alert" [size]="14" />
+    {{ error().text ?? (error().key | transloco: error().params) }}
+  </p>
+} @else if (field.hint()) {
+  <p class="hint" [id]="field.inputId() + '-hint'">{{ field.hint() }}</p>
+}

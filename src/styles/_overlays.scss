@@ -1,0 +1,145 @@
+@use 'motion';
+
+@use '@angular/cdk' as cdk;
+
+@include cdk.overlay();
+@include cdk.a11y-visually-hidden();
+
+.cdk-overlay-container {
+  z-index: var(--z-overlay);
+}
+
+.app-backdrop {
+  background: var(--color-backdrop);
+}
+
+// ----- Dialogs (panel classes are set by DialogService)
+// The extra class wins over the `.cdk-overlay-pane` rules that the CDK adds at runtime.
+.cdk-overlay-pane.app-dialog-panel {
+  width: calc(100vw - 2rem);
+  max-height: calc(100vh - 2rem);
+
+  &--sm {
+    max-width: 28rem;
+  }
+
+  &--md {
+    max-width: 40rem;
+  }
+
+  &--lg {
+    max-width: 60rem;
+  }
+
+  &--full {
+    max-width: 96rem;
+    height: calc(100vh - 2rem);
+
+    .cdk-dialog-container {
+      height: 100%;
+    }
+  }
+
+  .cdk-dialog-container {
+    border-radius: var(--radius-xl);
+    animation: app-dialog-in var(--duration-base) var(--ease-out);
+  }
+}
+
+.cdk-overlay-pane.app-drawer-panel {
+  width: min(32rem, 100vw);
+  height: 100vh;
+
+  .cdk-dialog-container {
+    height: 100%;
+    animation: app-drawer-in var(--duration-base) var(--ease-out);
+  }
+}
+
+.cdk-overlay-pane .cdk-dialog-container {
+  display: flex;
+  width: 100%;
+  max-height: inherit;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-lg);
+
+  &:focus {
+    outline: none;
+  }
+
+  > * {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+  }
+}
+
+@keyframes app-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem) scale(0.98);
+  }
+}
+
+@keyframes app-drawer-in {
+  from {
+    opacity: 0;
+  }
+}
+
+// ----- Menus
+.app-menu-panel {
+  display: block;
+  min-width: 12rem;
+  padding: var(--space-1);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-lg);
+}
+
+.app-menu-item {
+  @include motion.nudge-on-hover;
+
+  display: flex;
+  width: 100%;
+  min-height: 2.25rem;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+  text-align: start;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+    outline: none;
+  }
+
+  &--danger {
+    color: var(--color-danger-text);
+  }
+
+  &[aria-disabled='true'] {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
+// ----- Tooltip
+.app-tooltip {
+  max-width: 18rem;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-inverse);
+  color: var(--color-text-inverse);
+  font-size: var(--text-xs);
+}

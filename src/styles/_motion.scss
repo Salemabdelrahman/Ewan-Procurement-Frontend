@@ -1,0 +1,44 @@
+// Hover motion shared by every component, with the timing of the HR system
+// (0.3s for cards and rows, 0.2s for small controls). `--dir` is 1 in LTR and -1 in RTL,
+// so a "nudge" always moves toward the end of the line, as in the HR screens.
+
+@mixin lift-on-hover {
+  transition:
+    transform var(--motion-duration) var(--motion-ease),
+    box-shadow var(--motion-duration) var(--motion-ease),
+    border-color var(--motion-duration) var(--motion-ease);
+
+  &:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(var(--motion-lift));
+  }
+}
+
+@mixin nudge-on-hover($distance: var(--motion-nudge)) {
+  transition:
+    transform var(--motion-duration) var(--motion-ease),
+    box-shadow var(--motion-duration) var(--motion-ease),
+    background-color var(--motion-duration) var(--motion-ease),
+    border-color var(--motion-duration) var(--motion-ease);
+
+  &:hover {
+    transform: translateX(calc(#{$distance} * var(--dir)));
+  }
+}
+
+// Square brand tool buttons (edit, units, chart...) as in the HR cards.
+@mixin pop-on-hover {
+  transition:
+    transform var(--motion-duration) var(--motion-ease),
+    box-shadow var(--motion-duration) var(--motion-ease),
+    background-color var(--motion-duration) var(--motion-ease);
+
+  &:hover {
+    box-shadow: var(--shadow-brand-hover);
+    transform: translateY(var(--motion-lift)) scale(1.08);
+  }
+
+  &:active {
+    transform: translateY(0) scale(1);
+  }
+}

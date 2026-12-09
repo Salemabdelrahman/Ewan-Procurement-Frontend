@@ -1,0 +1,27 @@
+<a class="skip" href="#main" (click)="$event.preventDefault(); main.focus()">
+  {{ 'common.skipToContent' | transloco }}
+</a>
+
+<app-header [expanded]="expanded()" (toggled)="toggle()" />
+
+@if (loading()) {
+  <app-progress-bar class="progress" [label]="'common.loading' | transloco" />
+}
+
+<div class="body">
+  @if (isSmall()) {
+    @if (drawerOpen()) {
+      <div class="scrim" aria-hidden="true" (click)="drawerOpen.set(false)"></div>
+      <app-sidebar
+        id="app-sidebar"
+        class="sidebar sidebar--drawer"
+        cdkTrapFocus
+        [cdkTrapFocusAutoCapture]="true"
+      />
+    }
+  } @else {
+    <app-sidebar id="app-sidebar" class="sidebar" [collapsed]="collapsed()" />
+  }
+
+  <main #main id="main" class="content" tabindex="-1"><router-outlet /></main>
+</div>

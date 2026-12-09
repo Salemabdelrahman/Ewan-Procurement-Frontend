@@ -1,0 +1,40 @@
+<app-card heading="Buttons">
+  <div class="row">
+    <button appButton type="button" variant="primary" icon="plus">Primary</button>
+    <button appButton type="button">Secondary</button>
+    <button appButton type="button" variant="ghost">Ghost</button>
+    <button appButton type="button" variant="success" icon="check">Success</button>
+    <button appButton type="button" variant="danger" icon="delete">Danger</button>
+    <button appButton type="button" variant="primary" loading>Loading</button>
+    <button appButton type="button" disabled>Disabled</button>
+    <button appButton type="button" size="sm">Small</button>
+    <button appButton type="button" size="lg">Large</button>
+    <button appIconButton icon="edit" label="Edit"></button>
+    <button appIconButton icon="delete" label="Delete" danger></button>
+  </div>
+</app-card>
+
+<app-card heading="Signal form">
+  <form [formRoot]="form">
+    <div class="grid">
+      <app-text-input label="Text" hint="Helper text" [formField]="form.text" />
+      <app-text-input label="Email" type="email" icon="user" ltr [formField]="form.email" />
+      <app-password-input label="Password" [formField]="form.password" />
+      <app-number-input label="Quantity" suffix="PCS" [formField]="form.quantity" />
+      <app-date-input label="Date" [formField]="form.date" />
+      <app-select label="Select (search)" clearable [options]="cities" [formField]="form.city" />
+      <app-select label="Select (short)" [options]="priorities" [formField]="form.priority" />
+      <app-radio-group label="Radio group" [options]="priorities" [formField]="form.priority" />
+      <app-text-area label="Text area" [formField]="form.notes" />
+      <app-otp-input label="OTP" [formField]="form.otp" />
+      <div class="row">
+        <app-checkbox label="Checkbox" [formField]="form.agree" />
+        <app-switch label="Switch" [formField]="form.active" />
+      </div>
+    </div>
+    <div class="row actions">
+      <button appButton type="submit" variant="primary">Submit</button>
+    </div>
+  </form>
+  <pre dir="ltr">{{ form().value() | json }}</pre>
+</app-card>

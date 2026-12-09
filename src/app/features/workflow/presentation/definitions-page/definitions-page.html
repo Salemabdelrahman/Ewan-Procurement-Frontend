@@ -1,0 +1,115 @@
+<app-page-header
+  [heading]="'approvals.definitions.title' | transloco"
+  [subheading]="'approvals.definitions.subtitle' | transloco"
+>
+  <a appButton variant="primary" icon="plus" routerLink="new">{{
+    'approvals.definitions.create' | transloco
+  }}</a>
+</app-page-header>
+
+@if (definitions.isLoading()) {
+  <div class="center"><app-spinner [size]="36" /></div>
+} @else if (definitions.error()) {
+  <app-error-state (retry)="definitions.reload()" />
+} @else {
+  <div class="cards">
+    @for (definition of definitions.value(); track definition.id) {
+      <article class="card" [class.inactive]="!definition.isActive">
+        <header class="head">
+          <div class="top">
+            <span class="badge u-ltr"
+              ><app-icon name="code" [size]="16" />{{ definition.code }}</span
+            >
+            <app-badge [tone]="definition.isActive ? 'success' : 'neutral'">
+              {{
+                (definition.isActive
+                  ? 'approvals.definitions.active'
+                  : 'approvals.definitions.inactive'
+                ) | transloco
+              }}
+            </app-badge>
+          </div>
+          <h2 class="name">{{ definition.name }}</h2>
+          <p class="sub">
+            {{ definition.description || ('approvals.definitions.noDescription' | transloco) }}
+          </p>
+        </header>
+        <div class="actions">
+          <button
+            appButton
+            type="button"
+            variant="primary"
+            icon="link"
+            cdkOverlayOrigin
+            #origin="cdkOverlayOrigin"
+            [attr.aria-expanded]="assigningId() === definition.id"
+            (click)="toggleAssign(definition)"
+          >
+            {{ 'approvals.definitions.assign' | transloco }}
+          </button>
+          <button
+            appButton
+            type="button"
+            variant="primary"
+            icon="network"
+            (click)="openSteps(definition)"
+          >
+            {{ 'approvals.definitions.steps' | transloco }}
+          </button>
+
+          <ng-template
+            cdkConnectedOverlay
+            cdkConnectedOverlayBackdropClass="cdk-overlay-transparent-backdrop"
+            [cdkConnectedOverlayOrigin]="origin"
+            [cdkConnectedOverlayOpen]="assigningId() === definition.id"
+            [cdkConnectedOverlayPositions]="positions"
+            [cdkConnectedOverlayHasBackdrop]="true"
+            (backdropClick)="assigningId.set(null)"
+            (detach)="assigningId.set(null)"
+            (overlayKeydown)="$event.key === 'Escape' && assigningId.set(null)"
+          >
+            <div
+              class="popover"
+              role="dialog"
+              [attr.aria-label]="'approvals.definitions.assign' | transloco"
+            >
+              <label class="popover-search">
+                <app-icon name="search" [size]="16" />
+                <input
+                  #query
+                  type="search"
+                  cdkFocusInitial
+                  [placeholder]="'approvals.definitions.searchType' | transloco"
+                  [value]="typeQuery()"
+                  (input)="typeQuery.set(query.value)"
+                />
+              </label>
+              <ul class="popover-list">
+                @if (types.isLoading()) {
+                  <li class="popover-empty">{{ 'common.loading' | transloco }}</li>
+                }
+                @for (type of filteredTypes(); track type.id) {
+                  <li>
+                    <button type="button" [disabled]="binding()" (click)="bind(definition, type)">
+                      {{ type.name }}
+                    </button>
+                  </li>
+                } @empty {
+                  @if (!types.isLoading()) {
+                    <li class="popover-empty">{{ 'approvals.definitions.noTypes' | transloco }}</li>
+                  }
+                }
+              </ul>
+            </div>
+          </ng-template>
+        </div>
+      </article>
+    } @empty {
+      <app-empty-state icon="network" [heading]="'approvals.definitions.empty' | transloco">
+        <a appButton variant="primary" icon="plus" routerLink="new">{{
+          'approvals.definitions.create' | transloco
+        }}</a>
+      </app-empty-state>
+    }
+  </div>
+}

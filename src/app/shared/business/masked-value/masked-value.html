@@ -1,0 +1,11 @@
+<span class="u-ltr u-numeric">{{ text() }}</span>
+@if (revealable()) {
+  <button
+    appIconButton
+    [icon]="revealed() ? 'eye-off' : 'eye'"
+    [iconSize]="16"
+    [label]="(revealed() ? 'ui.masked.hide' : 'ui.masked.show') | transloco"
+    [attr.aria-pressed]="revealed()"
+    (click)="revealed.set(!revealed())"
+  ></button>
+}

@@ -1,0 +1,12 @@
+:host {
+  display: block;
+}
+
+.with-suffix {
+  padding-inline-end: 4rem;
+}
+
+.suffix {
+  padding-inline-end: var(--space-2);
+  font-size: var(--text-xs);
+}

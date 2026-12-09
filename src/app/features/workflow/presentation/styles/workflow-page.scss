@@ -1,0 +1,11 @@
+:host {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.center {
+  display: grid;
+  min-height: 12rem;
+  place-items: center;
+  color: var(--color-primary);
+}

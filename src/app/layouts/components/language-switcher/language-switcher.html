@@ -1,0 +1,11 @@
+<button
+  appButton
+  type="button"
+  variant="ghost"
+  icon="language"
+  [attr.lang]="language.other()"
+  [attr.aria-label]="'common.switchLanguage' | transloco"
+  (click)="language.toggle()"
+>
+  {{ language.other() === 'ar' ? 'العربية' : 'English' }}
+</button>

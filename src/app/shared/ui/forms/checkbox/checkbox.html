@@ -1,0 +1,18 @@
+<label class="row">
+  <input
+    #input
+    type="checkbox"
+    [id]="inputId()"
+    [name]="name()"
+    [checked]="checked()"
+    [indeterminate]="indeterminate()"
+    [disabled]="disabled()"
+    [attr.aria-label]="ariaLabel() || null"
+    [attr.aria-invalid]="showErrors() || null"
+    (change)="checked.set(input.checked)"
+    (blur)="touch.emit()"
+  />
+  @if (label()) {
+    <span>{{ label() }}</span>
+  }
+</label>

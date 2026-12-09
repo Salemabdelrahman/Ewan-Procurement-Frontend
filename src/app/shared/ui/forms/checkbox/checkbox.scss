@@ -1,0 +1,23 @@
+:host {
+  display: inline-block;
+}
+
+.row {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  cursor: pointer;
+}
+
+input {
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0;
+  accent-color: var(--color-primary);
+  cursor: inherit;
+}
+
+.row:has(:disabled) {
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}

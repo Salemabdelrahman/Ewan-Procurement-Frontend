@@ -1,0 +1,17 @@
+@if (changed().length) {
+  <app-alert tone="success" [heading]="'workflow.result.changed' | transloco">
+    <bdi class="codes">{{ changed().join('، ') }}</bdi>
+  </app-alert>
+}
+@if (unchanged().length) {
+  <app-alert tone="danger" [heading]="'workflow.result.unchanged' | transloco">
+    <bdi class="codes">{{ unchanged().join('، ') }}</bdi>
+  </app-alert>
+}
+<button
+  appIconButton
+  class="dismiss"
+  icon="close"
+  [label]="'workflow.result.dismiss' | transloco"
+  (click)="dismissed.emit()"
+></button>

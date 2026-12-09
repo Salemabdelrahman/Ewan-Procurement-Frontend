@@ -1,0 +1,27 @@
+<app-page-header
+  [heading]="'organization.units.heading' | transloco: { company: companyName() }"
+  [crumbs]="crumbs()"
+>
+  <a appButton icon="network" [routerLink]="['..', 'chart']">{{
+    'organization.chart.title' | transloco
+  }}</a>
+  <button appButton type="button" variant="primary" icon="plus" (click)="open()">
+    {{ 'organization.units.addRoot' | transloco }}
+  </button>
+</app-page-header>
+
+@if (data.isLoading()) {
+  <div class="center"><app-spinner [size]="36" /></div>
+} @else if (data.error()) {
+  <app-error-state (retry)="data.reload()" />
+} @else {
+  @for (unit of data.value()?.units; track unit.id) {
+    <app-unit-node root [unit]="unit" (edit)="open($event)" (addChild)="openChild($event)" />
+  } @empty {
+    <app-empty-state icon="organization" [heading]="'organization.units.empty' | transloco">
+      <button appButton type="button" variant="primary" icon="plus" (click)="open()">
+        {{ 'organization.units.addRoot' | transloco }}
+      </button>
+    </app-empty-state>
+  }
+}

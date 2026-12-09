@@ -1,0 +1,22 @@
+@if (stage.isLoading()) {
+  <app-skeleton height="2.5rem" />
+} @else if (stage.hasValue()) {
+  <div class="row">
+    <span class="label">{{ 'workflow.currentStage' | transloco }}</span>
+    <app-badge tone="brand">{{ stageName() }}</app-badge>
+  </div>
+  <div class="row">
+    <app-workflow-action-bar
+      [actions]="actions()"
+      [busy]="flow.busy()"
+      (triggered)="decide($event)"
+    />
+    <button appButton type="button" variant="ghost" icon="comment" (click)="openHistory()">
+      {{ 'workflow.showHistory' | transloco }}
+    </button>
+  </div>
+} @else if (stage.error()) {
+  <button appButton type="button" size="sm" icon="refresh" (click)="stage.reload()">
+    {{ 'workflow.loadFailed' | transloco }}
+  </button>
+}

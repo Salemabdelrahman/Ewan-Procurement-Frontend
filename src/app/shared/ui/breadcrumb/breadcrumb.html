@@ -1,0 +1,14 @@
+<nav [attr.aria-label]="'ui.breadcrumb' | transloco">
+  <ol>
+    @for (crumb of items(); track $index) {
+      <li>
+        @if (crumb.link && !$last) {
+          <a [routerLink]="crumb.link">{{ crumb.label }}</a>
+          <app-icon class="u-flip-rtl" name="chevron-right" [size]="14" />
+        } @else {
+          <span aria-current="page">{{ crumb.label }}</span>
+        }
+      </li>
+    }
+  </ol>
+</nav>

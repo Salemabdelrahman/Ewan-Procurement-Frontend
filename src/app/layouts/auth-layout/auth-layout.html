@@ -1,10 +1,20 @@
-<div class="auth-layout">
-  <div class="auth-background" aria-hidden="true">
-    <img src="assets/images/about_ewan.jpg" alt="" />
-    <span class="auth-background__overlay"></span>
-  </div>
-
-  <main class="auth-content">
-    <router-outlet />
-  </main>
+<div class="backdrop" aria-hidden="true">
+  <img src="assets/images/about_ewan.jpg" alt="" />
 </div>
+
+<main class="card">
+  <header class="header">
+    <img
+      class="logo"
+      src="assets/images/authlogo.png"
+      width="265"
+      height="44"
+      [alt]="'common.companyName' | transloco"
+    />
+    <p class="system">{{ 'common.systemName' | transloco }}</p>
+  </header>
+
+  <router-outlet />
+
+  <footer class="footer"><app-language-switcher /></footer>
+</main>

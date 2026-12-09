@@ -1,0 +1,34 @@
+<app-dialog-shell icon="reassign" [heading]="'approvals.reassign.title' | transloco">
+  <form class="form" [id]="formId" [formRoot]="form">
+    <p>
+      {{
+        'approvals.reassign.message'
+          | transloco: { code: data.request.requestCode, step: data.request.stepName }
+      }}
+    </p>
+    @if (failure(); as message) {
+      <app-alert tone="danger">{{ message | transloco }}</app-alert>
+    }
+    <app-select
+      [label]="'approvals.reassign.employee' | transloco"
+      [options]="options()"
+      [loading]="people.isLoading()"
+      [formField]="form.assigneeId"
+    />
+  </form>
+  <ng-container dialogActions>
+    <button appButton type="button" (click)="ref.close(false)">
+      {{ 'common.cancel' | transloco }}
+    </button>
+    <button
+      appButton
+      type="submit"
+      variant="primary"
+      icon="check"
+      [attr.form]="formId"
+      [loading]="saving()"
+    >
+      {{ 'common.save' | transloco }}
+    </button>
+  </ng-container>
+</app-dialog-shell>

@@ -1,0 +1,97 @@
+:host {
+  display: block;
+}
+
+.zone {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+  padding: var(--space-5);
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-alt);
+  color: var(--color-text-muted);
+  text-align: center;
+  transition:
+    border-color var(--duration-fast),
+    background-color var(--duration-fast);
+
+  app-icon {
+    color: var(--color-primary);
+  }
+
+  &--dragging,
+  &:focus-within {
+    border-color: var(--color-primary);
+    background: var(--color-primary-soft);
+  }
+
+  &--disabled {
+    opacity: 0.6;
+  }
+}
+
+.browse {
+  color: var(--color-primary);
+  cursor: pointer;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.rules,
+.meta {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.meta {
+  text-align: start;
+}
+
+[dir='rtl'] .meta {
+  text-align: end;
+}
+
+.files {
+  display: grid;
+  gap: var(--space-2);
+  margin-block-start: var(--space-3);
+}
+
+.file {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-md);
+  color: var(--color-icon);
+
+  &--bad {
+    border-color: var(--color-danger-accent);
+    background: var(--color-danger-soft);
+  }
+}
+
+.info {
+  flex: 1;
+  min-width: 0;
+  color: var(--color-text);
+}
+
+.name {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.problem {
+  color: var(--color-danger-text);
+  font-size: var(--text-xs);
+}
+
+.done {
+  color: var(--color-success-text);
+}

@@ -1,0 +1,39 @@
+:host {
+  display: inline-grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: none;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-icon);
+  cursor: pointer;
+  transition:
+    background-color var(--motion-duration) var(--motion-ease),
+    color var(--motion-duration) var(--motion-ease),
+    box-shadow var(--motion-duration) var(--motion-ease),
+    transform var(--motion-duration) var(--motion-ease);
+}
+
+:host(:hover) {
+  background: var(--color-surface-hover);
+}
+
+:host(:active:not(:disabled)) {
+  transform: scale(0.92);
+}
+
+:host(:disabled) {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+:host(.danger) {
+  color: var(--color-danger-text);
+}
+
+:host(.danger:hover) {
+  background: var(--color-danger-soft);
+}

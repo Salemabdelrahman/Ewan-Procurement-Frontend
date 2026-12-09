@@ -1,0 +1,81 @@
+{
+  "pending": {
+    "title": "Pending requests",
+    "subtitle": "Requests waiting for your decision, grouped by request type",
+    "search": "Request number",
+    "empty": "No pending requests",
+    "emptyHint": "Requests that need your approval will appear here.",
+    "noMatch": "No pending request with this number",
+    "approveTitle": "Approve the request",
+    "rejectTitle": "Reject the request",
+    "decisionMessage": "Request number {{ code }}",
+    "approveReason": "Reason for approval (optional)",
+    "rejectReason": "Reason for rejection",
+    "approve": "Approve",
+    "reject": "Reject",
+    "approved": "The request was approved",
+    "rejected": "The request was rejected"
+  },
+  "reassign": {
+    "action": "Reassign",
+    "title": "Reassign the request",
+    "message": "Request {{ code }} – step: {{ step }}",
+    "employee": "Choose the employee",
+    "done": "The request was reassigned"
+  },
+  "details": {
+    "title": "Request {{ code }}",
+    "fields": "Details",
+    "history": "Workflow history",
+    "empty": "No details"
+  },
+  "definitions": {
+    "title": "Workflow management",
+    "subtitle": "Workflows and the request types that follow them",
+    "create": "Create workflow",
+    "active": "Active",
+    "inactive": "Inactive",
+    "noDescription": "No description",
+    "assign": "Assign request type",
+    "steps": "Workflow steps",
+    "stepsOf": "Workflow steps: {{ name }}",
+    "searchType": "Search a request type",
+    "noTypes": "No matching types",
+    "bound": "“{{ type }}” now follows “{{ workflow }}”",
+    "bindFailed": "The request type could not be assigned",
+    "empty": "No workflows",
+    "noSteps": "No steps",
+    "hours": "{{ count }} hours"
+  },
+  "builder": {
+    "title": "Workflow builder",
+    "subtitle": "Pick the steps, drag them into order, then set each time limit and condition",
+    "code": "Workflow code",
+    "name": "Workflow name",
+    "description": "Description",
+    "available": "Available steps",
+    "stepCount": "{{ count }} steps",
+    "unitsMode": "Chosen units",
+    "add": "Add {{ name }}",
+    "selected": "Workflow steps",
+    "emptyHint": "Press + next to a step to add it, then drag it into order.",
+    "drag": "Drag to move {{ name }}",
+    "remove": "Remove {{ name }}",
+    "sla": "Time limit",
+    "hoursSuffix": "hours",
+    "skipCondition": "Skip condition",
+    "noCondition": "None",
+    "mandatory": "Mandatory",
+    "optional": "Optional",
+    "units": "Units that act",
+    "save": "Save workflow",
+    "saved": "The workflow was saved",
+    "saveFailed": "The workflow could not be saved",
+    "problems": {
+      "noSteps": "Add at least one step",
+      "consecutive": "The same step cannot follow itself",
+      "sla": "Set a time limit of at least one hour for each step",
+      "units": "Choose at least one unit for steps done by chosen units"
+    }
+  }
+}

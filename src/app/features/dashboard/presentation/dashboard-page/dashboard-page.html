@@ -1,0 +1,11 @@
+<app-page-header
+  [heading]="'dashboard.welcome' | transloco: { name: name() }"
+  [subheading]="'dashboard.subtitle' | transloco"
+/>
+<app-card>
+  <app-empty-state
+    icon="reports"
+    [heading]="'dashboard.emptyTitle' | transloco"
+    [message]="'dashboard.emptyMessage' | transloco"
+  />
+</app-card>

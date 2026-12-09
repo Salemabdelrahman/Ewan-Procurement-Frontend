@@ -1,0 +1,53 @@
+<article class="card" [class.inactive]="!unit().isActive">
+  <header class="head">
+    <div class="top">
+      <span class="badge u-numeric"
+        ><app-icon name="organization" [size]="16" />{{ unit().code || unit().id }}</span
+      >
+      <div class="tools">
+        <button
+          appIconButton
+          class="tool"
+          icon="edit"
+          [label]="'organization.units.edit' | transloco"
+          (click)="edit.emit(unit())"
+        ></button>
+        <button
+          appIconButton
+          class="tool"
+          icon="plus"
+          [label]="'organization.units.addChild' | transloco"
+          (click)="addChild.emit(unit())"
+        ></button>
+      </div>
+    </div>
+    <h3 class="name">
+      {{ name() }} <span class="type">/ {{ unit().type.name }}</span>
+    </h3>
+  </header>
+  <div class="body">
+    <p class="person">
+      <app-icon name="user" />
+      {{ 'organization.fields.manager' | transloco }}:
+      <strong>{{ unit().manager?.name ?? ('organization.notSet' | transloco) }}</strong>
+    </p>
+    <div class="foot">
+      <app-badge [tone]="unit().isActive ? 'success' : 'neutral'">
+        {{ (unit().isActive ? 'organization.active' : 'organization.inactive') | transloco }}
+      </app-badge>
+      @if (unit().accountCode) {
+        <span class="account u-numeric">
+          <app-icon name="wallet" [size]="14" />
+          {{ 'organization.fields.accountCode' | transloco }}: {{ unit().accountCode }}
+        </span>
+      }
+    </div>
+  </div>
+</article>
+@if (unit().children.length) {
+  <div class="children" [class.root]="root()">
+    @for (child of unit().children; track child.id) {
+      <app-unit-node [unit]="child" (edit)="edit.emit($event)" (addChild)="addChild.emit($event)" />
+    }
+  </div>
+}

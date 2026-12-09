@@ -1,0 +1,123 @@
+@use 'motion';
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(22rem, 100%), 1fr));
+  gap: var(--space-5);
+}
+
+.card {
+  overflow: hidden;
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-md);
+
+  @include motion.lift-on-hover;
+
+  &.inactive {
+    opacity: 0.65;
+  }
+}
+
+.head {
+  padding: var(--space-4) var(--space-5);
+  border-block-end: 1px solid var(--color-divider);
+  background: var(--color-surface-alt);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-block-end: var(--space-3);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.name {
+  font-size: var(--text-xl);
+  font-weight: 700;
+}
+
+.sub {
+  color: var(--color-text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-5);
+}
+
+.popover {
+  width: min(18rem, calc(100vw - 2rem));
+  overflow: hidden;
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-lg);
+}
+
+.popover-search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-block-end: 1px solid var(--color-divider);
+  color: var(--color-text-muted);
+
+  input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: var(--color-text);
+  }
+}
+
+.popover-list {
+  max-height: 16rem;
+  padding: var(--space-1);
+  overflow: hidden auto;
+
+  button {
+    @include motion.nudge-on-hover;
+
+    width: 100%;
+    padding: var(--space-2) var(--space-3);
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--color-text);
+    cursor: pointer;
+    text-align: start;
+
+    &:hover,
+    &:focus-visible {
+      background: var(--color-primary-soft-strong);
+      color: var(--color-primary);
+      outline: none;
+    }
+  }
+}
+
+.popover-empty {
+  padding: var(--space-3);
+  color: var(--color-text-muted);
+  text-align: center;
+}
