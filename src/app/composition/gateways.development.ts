@@ -9,10 +9,11 @@ import { MockOrganizationGateway } from './mock/mock-organization-gateway';
 import { MockWorkflowAdminGateway } from './mock/mock-workflow-admin-gateway';
 import { MockAuthGateway } from './mock/mock-auth-gateway';
 import { MockWorkflowGateway } from './mock/mock-workflow-gateway';
+import { AuthApiGateway } from '@features/auth/infrastructure/auth-api-gateway';
 
 /** In-memory adapters, so the app can be developed before the backend exists. */
 export const GATEWAY_PROVIDERS: Provider[] = [
-  { provide: AuthGateway, useClass: MockAuthGateway },
+  { provide: AuthGateway, useClass: AuthApiGateway },
   { provide: WorkflowGateway, useClass: MockWorkflowGateway },
   { provide: ApprovalInboxGateway, useClass: MockApprovalInboxGateway },
   { provide: WorkflowAdminGateway, useClass: MockWorkflowAdminGateway },

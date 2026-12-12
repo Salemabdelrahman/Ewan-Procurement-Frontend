@@ -4,6 +4,7 @@ import { AppEnvironment } from './environment.model';
 export const environment: AppEnvironment = {
   production: true,
   apiBaseUrl: '/api/v1',
+  securityApiUrl: '/Security',
   releases: ['R1'],
   // Workflow module of the procurement API; keep it under apiBaseUrl so the interceptors apply.
   workflowApiUrl: '/api/v1',

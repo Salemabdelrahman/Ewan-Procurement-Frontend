@@ -39,12 +39,15 @@ export class LoginFlow {
 
   async login(credentials: Credentials, remember: boolean): Promise<void> {
     this.remember = remember;
-    await this.run(this.gateway.login(credentials), (result) => this.advance(result));
+    await this.run(
+      this.gateway.login({ ...credentials, rememberMe: remember }),
+      (result) => this.advance(result),
+    );
   }
 
   async verify(code: string): Promise<void> {
     const challenge = this.require('otp-required');
-    await this.run(this.gateway.verifyOtp(challenge.challengeId, code), (result) =>
+    await this.run(this.gateway.verifyOtp(challenge.challengeId, code, this.remember), (result) =>
       this.advance(result),
     );
   }
