@@ -9,7 +9,6 @@ import { firstValueFrom, Observable } from 'rxjs';
 
 type Challenge = Exclude<LoginResult, { kind: 'authenticated' }>;
 
-/** State of one login: credentials, then optionally a code and a new password. */
 @Injectable()
 export class LoginFlow {
   private readonly gateway = inject(AuthGateway);
@@ -39,19 +38,23 @@ export class LoginFlow {
 
   async login(credentials: Credentials, remember: boolean): Promise<void> {
     this.remember = remember;
-    await this.run(this.gateway.login(credentials), (result) => this.advance(result));
-  }
-
-  async verify(code: string): Promise<void> {
-    const challenge = this.require('otp-required');
-    await this.run(this.gateway.verifyOtp(challenge.challengeId, code), (result) =>
+    await this.run(this.gateway.login({ ...credentials, rememberMe: remember }), (result) =>
       this.advance(result),
     );
   }
 
-  /** Resolves with true when a new code was sent. */
-  resendCode(): Promise<boolean> {
-    return this.run(this.gateway.resendOtp(this.require('otp-required').challengeId));
+  async verify(code: string): Promise<void> {
+    const challenge = this.require('otp-required');
+    await this.run(this.gateway.verifyOtp(challenge.challengeId, code, this.remember), (result) =>
+      this.advance(result),
+    );
+  }
+
+  async resendCode(): Promise<boolean> {
+    const challenge = this.require('otp-required');
+    return this.run(this.gateway.resendOtp(challenge.challengeId), async (challengeId) => {
+      this.state.set({ ...challenge, challengeId });
+    });
   }
 
   async setNewPassword(password: string): Promise<void> {

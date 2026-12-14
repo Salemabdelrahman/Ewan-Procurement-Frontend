@@ -4,6 +4,7 @@ import { Session } from './session.model';
 export interface Credentials {
   readonly userName: string;
   readonly password: string;
+  readonly rememberMe?: boolean;
 }
 
 /** What the server wants next after a login step. */
@@ -23,8 +24,12 @@ export type LoginResult =
  */
 export abstract class AuthGateway {
   abstract login(credentials: Credentials): Observable<LoginResult>;
-  abstract verifyOtp(challengeId: string, code: string): Observable<LoginResult>;
-  abstract resendOtp(challengeId: string): Observable<void>;
+  abstract verifyOtp(
+    challengeId: string,
+    code: string,
+    rememberMe?: boolean,
+  ): Observable<LoginResult>;
+  abstract resendOtp(challengeId: string): Observable<string>;
   abstract changeInitialPassword(challengeId: string, newPassword: string): Observable<LoginResult>;
   abstract requestPasswordReset(userName: string): Observable<void>;
   abstract refresh(refreshToken: string): Observable<Session>;

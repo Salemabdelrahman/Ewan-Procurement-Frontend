@@ -31,9 +31,16 @@ export function mapHttpError(error: unknown): AppError {
   return new AppError({
     kind: KIND_BY_STATUS[error.status] ?? (error.status >= 500 ? 'server' : 'unknown'),
     status: error.status,
-    code: text(body['errorCode']) ?? text(body['code']) ?? text(body['FailedReason']),
+    code:
+      text(body['errorCode']) ??
+      text(body['code']) ??
+      text(body['failedReason']) ??
+      text(body['FailedReason']),
     // 5xx bodies can contain technical details, so they are never shown.
-    detail: error.status >= 500 ? undefined : (text(body['detail']) ?? text(body['Message'])),
+    detail:
+      error.status >= 500
+        ? undefined
+        : (text(body['detail']) ?? text(body['message']) ?? text(body['Message'])),
     fieldErrors: fieldErrors(body['errors']),
     traceId: text(body['traceId']) ?? error.headers.get('X-Correlation-Id') ?? undefined,
     cause: error,

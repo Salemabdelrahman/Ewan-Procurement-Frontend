@@ -3,7 +3,6 @@ import { Observable, of, throwError } from 'rxjs';
 import { AppError } from '../errors/app-error';
 import { AuthGateway } from './auth-gateway';
 
-/** Used by production builds until the real identity API is connected. Never signs anyone in. */
 @Injectable()
 export class UnavailableAuthGateway extends AuthGateway {
   override login(): Observable<never> {
@@ -14,7 +13,7 @@ export class UnavailableAuthGateway extends AuthGateway {
     return unavailable();
   }
 
-  override resendOtp(): Observable<never> {
+  override resendOtp(): Observable<string> {
     return unavailable();
   }
 

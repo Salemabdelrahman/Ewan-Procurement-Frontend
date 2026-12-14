@@ -1,25 +1,30 @@
 import { map, OperatorFunction } from 'rxjs';
 import { AppError } from '../errors/app-error';
 
-/** Envelope of the existing ERP APIs, which answer HTTP 200 even when the command failed. */
+/** Envelope returned by Ewan/Digitals APIs (supports both PascalCase and camelCase JSON). */
 export interface LegacyResult<T> {
-  readonly IsSuccess: boolean;
+  readonly IsSuccess?: boolean;
+  readonly isSuccess?: boolean;
   readonly FailedReason?: string;
+  readonly failedReason?: string;
   readonly Message?: string;
-  readonly Data: T;
+  readonly message?: string;
+  readonly Data?: T;
+  readonly data?: T;
 }
 
-/** For gateways that call an existing ERP API: returns the data or throws an AppError. */
+/** For gateways that call an Ewan/Digitals API envelope: returns the data or throws an AppError. */
 export function unwrapLegacyResult<T>(): OperatorFunction<LegacyResult<T>, T> {
   return map((result) => {
-    if (!result.IsSuccess) {
+    const succeeded = result.isSuccess ?? result.IsSuccess ?? false;
+    if (!succeeded) {
       throw new AppError({
         kind: 'business',
         status: 200,
-        code: result.FailedReason,
-        detail: result.Message,
+        code: result.failedReason ?? result.FailedReason,
+        detail: result.message ?? result.Message,
       });
     }
-    return result.Data;
+    return (result.data ?? result.Data) as T;
   });
 }
