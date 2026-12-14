@@ -7,13 +7,6 @@ import { delay, mergeMap, Observable, of, throwError } from 'rxjs';
 
 const PASSWORD = 'Demo@1234';
 const OTP = '1234';
-
-/**
- * Development only: excluded from production builds. Users (password `Demo@1234`):
- *   demo     signs in directly
- *   otp      asks for a code (1234)
- *   newuser  must change the password
- */
 @Injectable()
 export class MockAuthGateway extends AuthGateway {
   override login({ userName, password }: Credentials): Observable<LoginResult> {
@@ -40,8 +33,8 @@ export class MockAuthGateway extends AuthGateway {
       : this.fail('INVALID_OTP');
   }
 
-  override resendOtp(): Observable<void> {
-    return this.reply(undefined);
+  override resendOtp(challengeId: string): Observable<string> {
+    return this.reply(challengeId);
   }
 
   override changeInitialPassword(): Observable<LoginResult> {

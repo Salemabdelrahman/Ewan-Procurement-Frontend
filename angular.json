@@ -35,9 +35,7 @@
               "src/styles/styles.scss"
             ],
             "stylePreprocessorOptions": {
-              "includePaths": [
-                "src/styles"
-              ]
+              "includePaths": ["src/styles"]
             }
           },
           "configurations": {
@@ -81,9 +79,7 @@
         "serve": {
           "builder": "@angular/build:dev-server",
           "options": {
-            "allowedHosts": [
-              ".trycloudflare.com"
-            ],
+            "allowedHosts": [".trycloudflare.com"],
             "proxyConfig": "proxy.conf.json"
           },
           "configurations": {

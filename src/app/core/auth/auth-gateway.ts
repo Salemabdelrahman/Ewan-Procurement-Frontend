@@ -11,11 +11,11 @@ export interface Credentials {
 export type LoginResult =
   | { readonly kind: 'authenticated'; readonly session: Session }
   | {
-    readonly kind: 'otp-required';
-    readonly challengeId: string;
-    readonly maskedPhone: string;
-    readonly codeLength: number;
-  }
+      readonly kind: 'otp-required';
+      readonly challengeId: string;
+      readonly maskedPhone: string;
+      readonly codeLength: number;
+    }
   | { readonly kind: 'password-change-required'; readonly challengeId: string };
 
 /**
@@ -29,7 +29,7 @@ export abstract class AuthGateway {
     code: string,
     rememberMe?: boolean,
   ): Observable<LoginResult>;
-  abstract resendOtp(challengeId: string): Observable<void>;
+  abstract resendOtp(challengeId: string): Observable<string>;
   abstract changeInitialPassword(challengeId: string, newPassword: string): Observable<LoginResult>;
   abstract requestPasswordReset(userName: string): Observable<void>;
   abstract refresh(refreshToken: string): Observable<Session>;

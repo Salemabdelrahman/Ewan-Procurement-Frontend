@@ -80,7 +80,11 @@ describe('Login', () => {
 
   it('signs in and returns to the requested page', async () => {
     await signIn(of(AUTHENTICATED));
-    expect(gateway.login).toHaveBeenCalledWith({ userName: 'ali', password: 'secret' });
+    expect(gateway.login).toHaveBeenCalledWith({
+      userName: 'ali',
+      password: 'secret',
+      rememberMe: false,
+    });
     expect(TestBed.inject(SessionStore).isAuthenticated()).toBe(true);
     expect(TestBed.inject(Router).url).toBe('/requisitions');
   });
@@ -102,7 +106,7 @@ describe('Login', () => {
     gateway.verifyOtp.mockReturnValue(of(AUTHENTICATED));
     type('input', '1234');
     await harness.fixture.whenStable();
-    expect(gateway.verifyOtp).toHaveBeenCalledWith('c', '1234');
+    expect(gateway.verifyOtp).toHaveBeenCalledWith('c', '1234', false);
     expect(TestBed.inject(Router).url).toBe('/requisitions');
   });
 
