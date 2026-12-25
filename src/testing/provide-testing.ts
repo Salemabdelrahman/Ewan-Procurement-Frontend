@@ -8,6 +8,8 @@ import authEn from '../../public/i18n/auth/en.json';
 import en from '../../public/i18n/en.json';
 import approvalsAr from '../../public/i18n/approvals/ar.json';
 import approvalsEn from '../../public/i18n/approvals/en.json';
+import catalogAr from '../../public/i18n/catalog/ar.json';
+import catalogEn from '../../public/i18n/catalog/en.json';
 import organizationAr from '../../public/i18n/organization/ar.json';
 import organizationEn from '../../public/i18n/organization/en.json';
 
@@ -25,8 +27,20 @@ export function provideTesting(
     importProvidersFrom(
       TranslocoTestingModule.forRoot({
         langs: {
-          ar: { ...ar, auth: authAr, approvals: approvalsAr, organization: organizationAr },
-          en: { ...en, auth: authEn, approvals: approvalsEn, organization: organizationEn },
+          ar: {
+            ...ar,
+            auth: authAr,
+            approvals: approvalsAr,
+            organization: organizationAr,
+            catalog: catalogAr,
+          },
+          en: {
+            ...en,
+            auth: authEn,
+            approvals: approvalsEn,
+            organization: organizationEn,
+            catalog: catalogEn,
+          },
         },
         translocoConfig: { availableLangs: ['ar', 'en'], defaultLang: lang },
         preloadLangs: true,

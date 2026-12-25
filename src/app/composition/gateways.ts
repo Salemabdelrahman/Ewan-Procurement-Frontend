@@ -10,6 +10,9 @@ import { WorkflowAdminApiGateway } from '@features/workflow/infrastructure/workf
 import { WorkflowApiGateway } from '@features/workflow/infrastructure/workflow-api-gateway';
 import { WorkflowGateway } from '@shared/business/workflow/workflow-gateway';
 
+import { CatalogGateway } from '@features/catalog/application/catalog-gateway';
+import { CatalogApiGateway } from '@features/catalog/infrastructure/catalog-api-gateway';
+
 /** Production adapters. Development builds replace this file (see angular.json). */
 export const GATEWAY_PROVIDERS: Provider[] = [
   { provide: AuthGateway, useClass: AuthApiGateway },
@@ -17,4 +20,5 @@ export const GATEWAY_PROVIDERS: Provider[] = [
   { provide: ApprovalInboxGateway, useClass: ApprovalInboxApiGateway },
   { provide: WorkflowAdminGateway, useClass: WorkflowAdminApiGateway },
   { provide: OrganizationGateway, useClass: OrganizationApiGateway },
+  { provide: CatalogGateway, useClass: CatalogApiGateway },
 ];

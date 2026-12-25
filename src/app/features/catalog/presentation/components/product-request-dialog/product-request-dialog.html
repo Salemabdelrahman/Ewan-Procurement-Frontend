@@ -1,0 +1,54 @@
+<app-dialog-shell icon="requisition" [heading]="'catalog.requests.add' | transloco">
+  <form class="form" [id]="formId" [formRoot]="form">
+    @if (failure(); as message) {
+      <app-alert tone="danger">{{ message.text ?? (message.key | transloco) }}</app-alert>
+    }
+    @if (requestId() === null) {
+      <app-text-input [label]="'catalog.requests.name' | transloco" [formField]="form.name" />
+      <app-similar-products [name]="form.name().value()" />
+      <div class="row">
+        <app-select
+          [label]="'catalog.fields.baseUom' | transloco"
+          [options]="unitOptions()"
+          [formField]="form.unitId"
+        />
+        <app-select
+          clearable
+          [label]="'catalog.requests.category' | transloco"
+          [options]="categoryOptions"
+          [formField]="form.categoryId"
+        />
+      </div>
+      <app-text-area
+        [label]="'catalog.requests.specifications' | transloco"
+        [hint]="'catalog.requests.specificationsHint' | transloco"
+        [formField]="form.specifications"
+      />
+      <app-text-area [label]="'catalog.requests.reason' | transloco" [formField]="form.reason" />
+    } @else if (!saving()) {
+      <app-alert tone="warning">{{ 'catalog.requests.filesLeft' | transloco }}</app-alert>
+    }
+    <app-file-upload
+      [label]="'catalog.requests.files' | transloco"
+      [extensions]="['pdf', 'jpg', 'jpeg', 'png']"
+      [maxFiles]="5"
+      [disabled]="saving()"
+      [(value)]="files"
+    />
+  </form>
+  <ng-container dialogActions>
+    <button appButton type="button" (click)="ref.close(requestId() !== null)">
+      {{ (requestId() === null ? 'common.cancel' : 'common.close') | transloco }}
+    </button>
+    <button
+      appButton
+      type="submit"
+      variant="primary"
+      icon="check"
+      [attr.form]="formId"
+      [loading]="saving()"
+    >
+      {{ 'catalog.requests.send' | transloco }}
+    </button>
+  </ng-container>
+</app-dialog-shell>

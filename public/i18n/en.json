@@ -19,7 +19,10 @@
     "remove": "Remove",
     "home": "Home page",
     "skipToContent": "Skip to content",
-    "switchLanguage": "Change language to Arabic"
+    "switchLanguage": "Change language to Arabic",
+    "edit": "Edit",
+    "yes": "Yes",
+    "no": "No"
   },
   "nav": {
     "label": "Main menu",
@@ -44,12 +47,16 @@
     "custodyAssets": "Custody & assets",
     "reporting": "Reports",
     "catalog": "Products",
+    "productDetails": "Product details",
+    "productRequests": "New product requests",
+    "unitsOfMeasure": "Units of measure",
     "organization": "Companies & organization",
     "pendingRequests": "Pending requests",
     "workflowDefinitions": "Workflow management",
     "workflowBuilder": "Workflow builder",
     "orgUnits": "Organization units",
-    "orgChart": "Organization chart"
+    "orgChart": "Organization chart",
+    "productCategories": "Product categories"
   },
   "dashboard": {
     "welcome": "Welcome, {{ name }}",
@@ -120,7 +127,10 @@
     "maxDate": "The date is later than allowed",
     "otpIncomplete": "Enter the full code",
     "passwordPolicy": "The password does not meet the rules",
-    "passwordMismatch": "The passwords do not match"
+    "passwordMismatch": "The passwords do not match",
+    "reorderBelowMinimum": "The reorder point cannot be below the minimum",
+    "maximumBelowReorder": "The maximum cannot be below the reorder point",
+    "aliases": "At most 10 names, each up to 100 characters."
   },
   "ui": {
     "breadcrumb": "Breadcrumb",

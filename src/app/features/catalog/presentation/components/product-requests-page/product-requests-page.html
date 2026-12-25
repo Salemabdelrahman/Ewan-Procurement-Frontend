@@ -1,0 +1,79 @@
+@let headers =
+  {
+    name: 'catalog.requests.name' | transloco,
+    unit: 'catalog.products.columns.baseUom' | transloco,
+    reason: 'catalog.requests.reason' | transloco,
+    requestedBy: 'catalog.requests.requestedBy' | transloco,
+    requestedAt: 'catalog.requests.requestedAt' | transloco,
+    status: 'catalog.products.columns.status' | transloco,
+    actions: 'catalog.products.columns.actions' | transloco,
+  };
+@let statusLabels =
+  {
+    pending: 'catalog.requests.status.pending' | transloco,
+    approved: 'catalog.requests.status.approved' | transloco,
+    rejected: 'catalog.requests.status.rejected' | transloco,
+  };
+
+<app-page-header
+  [heading]="'catalog.requests.title' | transloco"
+  [subheading]="'catalog.requests.subtitle' | transloco"
+  [crumbs]="[
+    { label: 'catalog.products.title' | transloco, link: '/catalog/products' },
+    { label: 'catalog.requests.title' | transloco },
+  ]"
+>
+  <button
+    appButton
+    type="button"
+    variant="primary"
+    icon="plus"
+    [disabled]="!hasUnits()"
+    (click)="openCreate()"
+  >
+    {{ 'catalog.requests.add' | transloco }}
+  </button>
+</app-page-header>
+
+@if (units.hasValue() && !hasUnits()) {
+  <app-alert tone="warning">{{ 'catalog.requests.noUnits' | transloco }}</app-alert>
+}
+
+<app-select
+  class="filter"
+  clearable
+  [label]="'catalog.products.columns.status' | transloco"
+  [options]="statusOptions(statusLabels)"
+  [(value)]="status"
+/>
+
+<app-data-table
+  [caption]="'catalog.requests.title' | transloco"
+  [columns]="columns(headers)"
+  [rows]="rows()"
+  [rowKey]="rowKey"
+  [loading]="requests.isLoading()"
+  [failed]="!!requests.error()"
+  [emptyHeading]="'catalog.requests.empty' | transloco"
+  (retry)="requests.reload()"
+>
+  <ng-template appCell="status" [appCellOf]="rows()" let-row>
+    <app-badge [tone]="tones[row.status]">
+      {{ 'catalog.requests.status.' + statusKeys[row.status] | transloco }}
+    </app-badge>
+    @if (row.rejectionReason) {
+      <span class="reason">{{ row.rejectionReason }}</span>
+    }
+  </ng-template>
+  <ng-template appCell="actions" [appCellOf]="rows()" let-row>
+    @if (row.status === 1) {
+      @if (isMine(row)) {
+        <span class="mine">{{ 'catalog.requests.mine' | transloco }}</span>
+      } @else if (canManage()) {
+        <button appButton type="button" size="sm" icon="check" (click)="openReview(row)">
+          {{ 'catalog.requests.review' | transloco }}
+        </button>
+      }
+    }
+  </ng-template>
+</app-data-table>

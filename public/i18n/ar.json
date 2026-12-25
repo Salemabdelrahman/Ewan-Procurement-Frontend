@@ -19,7 +19,10 @@
     "remove": "حذف",
     "home": "الصفحة الرئيسية",
     "skipToContent": "الانتقال إلى المحتوى",
-    "switchLanguage": "تغيير اللغة إلى الإنجليزية"
+    "switchLanguage": "تغيير اللغة إلى الإنجليزية",
+    "edit": "تعديل",
+    "yes": "نعم",
+    "no": "لا"
   },
   "nav": {
     "label": "القائمة الرئيسية",
@@ -43,13 +46,17 @@
     "finance": "الفواتير والمدفوعات",
     "custodyAssets": "العهد والأصول",
     "reporting": "التقارير",
-    "catalog": "الأصناف",
+    "catalog": "المنتجات",
+    "productDetails": "تفاصيل المنتج",
+    "productRequests": "طلبات المنتجات الجديدة",
+    "unitsOfMeasure": "وحدات القياس",
     "organization": "الشركات والهيكل التنظيمي",
     "pendingRequests": "الطلبات المعلقة",
     "workflowDefinitions": "مخطط دورة العمل",
     "workflowBuilder": "منشئ دورة العمل",
     "orgUnits": "الوحدات التنظيمية",
-    "orgChart": "الهيكل التنظيمي"
+    "orgChart": "الهيكل التنظيمي",
+    "productCategories": "تصنيفات المنتجات"
   },
   "dashboard": {
     "welcome": "مرحبًا، {{ name }}",
@@ -120,7 +127,10 @@
     "maxDate": "التاريخ أحدث من المسموح",
     "otpIncomplete": "أدخل الرمز كاملًا",
     "passwordPolicy": "كلمة المرور لا تستوفي الشروط",
-    "passwordMismatch": "كلمتا المرور غير متطابقتين"
+    "passwordMismatch": "كلمتا المرور غير متطابقتين",
+    "reorderBelowMinimum": "نقطة إعادة الطلب يجب أن لا تقل عن الحد الأدنى",
+    "maximumBelowReorder": "الحد الأقصى يجب أن لا يقل عن نقطة إعادة الطلب",
+    "aliases": "بحد أقصى 10 أسماء، وكل اسم لا يزيد على 100 حرف."
   },
   "ui": {
     "breadcrumb": "مسار الصفحة",

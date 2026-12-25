@@ -1,0 +1,55 @@
+﻿@let headers =
+  {
+    name: 'catalog.categories.name' | transloco,
+    code: 'catalog.fields.code' | transloco,
+    status: 'catalog.products.columns.status' | transloco,
+    actions: 'catalog.products.columns.actions' | transloco,
+  };
+
+<app-page-header
+  [heading]="'catalog.categories.title' | transloco"
+  [subheading]="'catalog.categories.subtitle' | transloco"
+  [crumbs]="[
+    { label: 'catalog.products.title' | transloco, link: '/catalog/products' },
+    { label: 'catalog.categories.title' | transloco },
+  ]"
+>
+  @if (canManage()) {
+    <button appButton type="button" variant="primary" icon="plus" (click)="open()">
+      {{ 'catalog.categories.add' | transloco }}
+    </button>
+  }
+</app-page-header>
+
+<app-data-table
+  [caption]="'catalog.categories.title' | transloco"
+  [columns]="columns(headers)"
+  [rows]="rows()"
+  [rowKey]="rowKey"
+  [loading]="categories.isLoading()"
+  [failed]="!!categories.error()"
+  [emptyHeading]="'catalog.categories.empty' | transloco"
+  [emptyMessage]="'catalog.categories.emptyHint' | transloco"
+  (retry)="categories.reload()"
+>
+  <ng-template appCell="name" [appCellOf]="rows()" let-row>
+    <span [style.padding-inline-start.rem]="row.depth * 1.5">{{ row.category.name }}</span>
+  </ng-template>
+  <ng-template appCell="status" [appCellOf]="rows()" let-row>
+    <app-badge [tone]="row.category.isActive ? 'success' : 'neutral'">
+      {{
+        (row.category.isActive ? 'catalog.status.active' : 'catalog.status.inactive') | transloco
+      }}
+    </app-badge>
+  </ng-template>
+  <ng-template appCell="actions" [appCellOf]="rows()" let-row>
+    @if (canManage()) {
+      <button
+        appIconButton
+        icon="edit"
+        [label]="'catalog.categories.edit' | transloco"
+        (click)="open(row.category)"
+      ></button>
+    }
+  </ng-template>
+</app-data-table>

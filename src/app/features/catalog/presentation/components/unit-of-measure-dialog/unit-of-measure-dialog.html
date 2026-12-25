@@ -1,0 +1,33 @@
+<app-dialog-shell icon="product" [heading]="'catalog.units.add' | transloco">
+  <form class="form" [id]="formId" [formRoot]="form">
+    @if (failure(); as message) {
+      <app-alert tone="danger">{{ message.text ?? (message.key | transloco) }}</app-alert>
+    }
+    <div class="row">
+      <app-text-input ltr [label]="'catalog.fields.code' | transloco" [formField]="form.code" />
+      <app-number-input
+        [decimals]="0"
+        [label]="'catalog.fields.decimalPlaces' | transloco"
+        [formField]="form.decimalPlaces"
+      />
+    </div>
+    <app-text-input [label]="'catalog.fields.nameAr' | transloco" [formField]="form.nameAr" />
+    <app-text-input ltr [label]="'catalog.fields.nameEn' | transloco" [formField]="form.nameEn" />
+    <p class="hint">{{ 'catalog.units.codeHint' | transloco }}</p>
+  </form>
+  <ng-container dialogActions>
+    <button appButton type="button" (click)="ref.close(false)">
+      {{ 'common.cancel' | transloco }}
+    </button>
+    <button
+      appButton
+      type="submit"
+      variant="primary"
+      icon="check"
+      [attr.form]="formId"
+      [loading]="saving()"
+    >
+      {{ 'common.save' | transloco }}
+    </button>
+  </ng-container>
+</app-dialog-shell>

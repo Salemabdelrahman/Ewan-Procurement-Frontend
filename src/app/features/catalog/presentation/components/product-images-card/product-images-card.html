@@ -1,0 +1,33 @@
+﻿<app-card [heading]="'catalog.images.title' | transloco">
+  <div class="content">
+    @if (images.error()) {
+      <app-error-state (retry)="images.reload()" />
+    } @else if (!images.hasValue()) {
+      <app-skeleton height="7rem" />
+    } @else {
+      @if (files().length) {
+        <div class="gallery">
+          @for (file of files(); track file.id) {
+            <app-image-thumbnail [file]="file" (opened)="preview.open(files(), $index)" />
+          }
+        </div>
+      } @else if (!waiting()) {
+        <p class="empty">{{ 'catalog.images.empty' | transloco }}</p>
+      }
+      @if (waiting()) {
+        <app-alert tone="info">
+          {{ 'catalog.images.waiting' | transloco: { count: waiting() } }}
+        </app-alert>
+      }
+    }
+    @if (canManage()) {
+      <app-file-upload
+        [label]="'catalog.images.add' | transloco"
+        [extensions]="['jpg', 'jpeg', 'png']"
+        [uploader]="uploader"
+        [value]="uploads()"
+        (valueChange)="onUploads($event)"
+      />
+    }
+  </div>
+</app-card>

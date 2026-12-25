@@ -1,0 +1,124 @@
+@let headers =
+  {
+    code: 'catalog.products.columns.code' | transloco,
+    name: 'catalog.products.columns.name' | transloco,
+    type: 'catalog.products.columns.type' | transloco,
+    baseUom: 'catalog.products.columns.baseUom' | transloco,
+    status: 'catalog.products.columns.status' | transloco,
+    actions: 'catalog.products.columns.actions' | transloco,
+  };
+@let statusLabels =
+  {
+    pending: 'catalog.status.pending' | transloco,
+    active: 'catalog.status.active' | transloco,
+    inactive: 'catalog.status.inactive' | transloco,
+    rejected: 'catalog.status.rejected' | transloco,
+  };
+
+<app-page-header
+  [heading]="'catalog.products.title' | transloco"
+  [subheading]="'catalog.products.subtitle' | transloco"
+>
+  <a appButton routerLink="/catalog/requests" icon="requisition">
+    {{ 'catalog.requests.title' | transloco }}
+  </a>
+  <a appButton routerLink="/catalog/categories" icon="network">
+    {{ 'catalog.categories.title' | transloco }}
+  </a>
+  <a appButton routerLink="/catalog/units" icon="settings">
+    {{ 'catalog.units.title' | transloco }}
+  </a>
+  @if (canManage()) {
+    <button appButton type="button" icon="upload" [disabled]="!hasUnits()" (click)="openImport()">
+      {{ 'catalog.import.title' | transloco }}
+    </button>
+    <button
+      appButton
+      type="button"
+      variant="primary"
+      icon="plus"
+      [disabled]="!hasUnits()"
+      (click)="openCreate()"
+    >
+      {{ 'catalog.products.add' | transloco }}
+    </button>
+  }
+</app-page-header>
+
+@if (units.hasValue() && !hasUnits()) {
+  <app-alert tone="warning">{{ 'catalog.products.noUnits' | transloco }}</app-alert>
+}
+
+<app-filter-bar
+  [activeCount]="(status() === null ? 0 : 1) + (categoryId() === null ? 0 : 1)"
+  (applied)="applyFilters()"
+  (cleared)="clearFilters()"
+>
+  <app-search-input
+    filterSearch
+    [label]="'catalog.products.search' | transloco"
+    [placeholder]="'catalog.products.searchHint' | transloco"
+    [value]="search()"
+    (valueChange)="onSearch($event)"
+  />
+  <app-select
+    clearable
+    [label]="'catalog.products.columns.status' | transloco"
+    [options]="statusOptions(statusLabels)"
+    [(value)]="statusDraft"
+  />
+  <app-select
+    clearable
+    [label]="'catalog.fields.category' | transloco"
+    [options]="categoryOptions()"
+    [(value)]="categoryDraft"
+  />
+</app-filter-bar>
+
+<app-data-table
+  [caption]="'catalog.products.title' | transloco"
+  [columns]="columns(headers)"
+  [rows]="rows()"
+  [rowKey]="rowKey"
+  [loading]="products.isLoading()"
+  [failed]="!!products.error()"
+  [emptyHeading]="'catalog.products.empty' | transloco"
+  (retry)="products.reload()"
+>
+  <ng-template appCell="name" [appCellOf]="rows()" let-row>
+    <a class="name" [routerLink]="['/catalog/products', row.id]">{{ name(row) }}</a>
+    <span class="sub">{{ other(row) }}</span>
+  </ng-template>
+  <ng-template appCell="type" [appCellOf]="rows()" let-row>
+    {{ 'catalog.types.' + typeKey(row.type) | transloco }}
+  </ng-template>
+  <ng-template appCell="status" [appCellOf]="rows()" let-row>
+    <app-badge [tone]="statusTone(row.status)">
+      {{ 'catalog.status.' + statusKey(row.status) | transloco }}
+    </app-badge>
+  </ng-template>
+  <ng-template appCell="actions" [appCellOf]="rows()" let-row>
+    @if (!canManage()) {
+      —
+    } @else if (row.status === 2) {
+      <button
+        appIconButton
+        danger
+        icon="lock"
+        [label]="'catalog.products.deactivate' | transloco"
+        [disabled]="busyId() === row.id"
+        (click)="changeStatus(row, 3)"
+      ></button>
+    } @else {
+      <button
+        appIconButton
+        icon="check"
+        [label]="'catalog.products.activate' | transloco"
+        [disabled]="busyId() === row.id"
+        (click)="changeStatus(row, 2)"
+      ></button>
+    }
+  </ng-template>
+</app-data-table>
+
+<app-paginator [total]="total()" [(page)]="page" [(pageSize)]="pageSize" />

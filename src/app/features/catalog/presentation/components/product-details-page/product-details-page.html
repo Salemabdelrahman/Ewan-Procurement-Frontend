@@ -1,0 +1,111 @@
+@if (product.hasValue()) {
+  @let item = product.value();
+  <app-page-header
+    [heading]="name(item)"
+    [subheading]="item.code"
+    [crumbs]="[
+      { label: 'catalog.products.title' | transloco, link: '/catalog/products' },
+      { label: item.code },
+    ]"
+  >
+    @if (canManage()) {
+      <button
+        appButton
+        type="button"
+        icon="edit"
+        [disabled]="!units.hasValue() || !categories.hasValue()"
+        (click)="openEdit(item)"
+      >
+        {{ 'common.edit' | transloco }}
+      </button>
+    }
+    @if (!canManage()) {
+      <!-- Read only. -->
+    } @else if (item.status === 2) {
+      <button
+        appButton
+        type="button"
+        icon="lock"
+        [loading]="saving()"
+        (click)="changeStatus(item, 3)"
+      >
+        {{ 'catalog.products.deactivate' | transloco }}
+      </button>
+    } @else {
+      <button
+        appButton
+        type="button"
+        variant="primary"
+        icon="check"
+        [loading]="saving()"
+        (click)="changeStatus(item, 2)"
+      >
+        {{ 'catalog.products.activate' | transloco }}
+      </button>
+    }
+  </app-page-header>
+
+  <app-card [heading]="'catalog.details.basics' | transloco">
+    <app-key-value-list>
+      <app-key-value [label]="'catalog.fields.code' | transloco">{{ item.code }}</app-key-value>
+      <app-key-value [label]="'catalog.fields.nameAr' | transloco">{{ item.nameAr }}</app-key-value>
+      <app-key-value [label]="'catalog.fields.nameEn' | transloco">{{ item.nameEn }}</app-key-value>
+      <app-key-value [label]="'catalog.fields.type' | transloco">
+        {{ 'catalog.types.' + typeKeys[item.type] | transloco }}
+      </app-key-value>
+      <app-key-value [label]="'catalog.fields.baseUom' | transloco">
+        {{ unitName(item.baseUomId) }}
+      </app-key-value>
+      <app-key-value [label]="'catalog.products.columns.status' | transloco">
+        <app-badge [tone]="tones[item.status]">
+          {{ 'catalog.status.' + statusKeys[item.status] | transloco }}
+        </app-badge>
+      </app-key-value>
+      <app-key-value [label]="'catalog.fields.category' | transloco">
+        {{ categoryPath(item.categoryId) }}
+      </app-key-value>
+      <app-key-value [label]="'catalog.fields.aliases' | transloco">
+        {{ item.aliases.join('، ') || '—' }}
+      </app-key-value>
+      <app-key-value [label]="'catalog.fields.description' | transloco">
+        {{ item.description || '—' }}
+      </app-key-value>
+    </app-key-value-list>
+  </app-card>
+
+  <app-product-images-card [productId]="item.id" />
+
+  <app-product-units-card
+    [product]="item"
+    [units]="unitList()"
+    [conversions]="conversions()"
+    [loading]="configuration.isLoading()"
+    [failed]="!!configuration.error()"
+    (changed)="onConfigurationChanged()"
+  />
+  @if (isStocked(item.type)) {
+    <app-product-storage-card [product]="item" (changed)="onProductChanged()" />
+    <app-product-limits-card
+      [productId]="item.id"
+      [limits]="limits()"
+      [loading]="configuration.isLoading()"
+      [failed]="!!configuration.error()"
+      (changed)="onConfigurationChanged()"
+    />
+  }
+  <app-product-accounts-card
+    [productId]="item.id"
+    [active]="item.status === 2"
+    (changed)="refreshHistory()"
+  />
+  <app-product-history-card
+    [productId]="item.id"
+    [units]="unitList()"
+    [version]="historyVersion()"
+  />
+} @else if (product.error()) {
+  <app-error-state (retry)="product.reload()" />
+} @else {
+  <app-skeleton height="3rem" />
+  <app-skeleton height="12rem" />
+}

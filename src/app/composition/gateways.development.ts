@@ -12,10 +12,14 @@ import { MockOrganizationGateway } from './mock/mock-organization-gateway';
 import { MockWorkflowAdminGateway } from './mock/mock-workflow-admin-gateway';
 import { MockWorkflowGateway } from './mock/mock-workflow-gateway';
 
+import { CatalogGateway } from '@features/catalog/application/catalog-gateway';
+import { CatalogApiGateway } from '@features/catalog/infrastructure/catalog-api-gateway';
+
 export const GATEWAY_PROVIDERS: Provider[] = [
   { provide: AuthGateway, useClass: environment.mockAuth ? MockAuthGateway : AuthApiGateway },
   { provide: WorkflowGateway, useClass: MockWorkflowGateway },
   { provide: ApprovalInboxGateway, useClass: MockApprovalInboxGateway },
   { provide: WorkflowAdminGateway, useClass: MockWorkflowAdminGateway },
   { provide: OrganizationGateway, useClass: MockOrganizationGateway },
+  { provide: CatalogGateway, useClass: CatalogApiGateway },
 ];
