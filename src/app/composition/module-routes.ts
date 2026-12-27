@@ -20,6 +20,12 @@ const MODULES: readonly ModulePlan[] = [
   },
   { path: 'inventory', titleKey: 'nav.inventory', release: 'R1' },
   {
+    path: 'warehouses',
+    titleKey: 'nav.warehouses',
+    release: 'R1',
+    load: () => import('@features/warehouses/warehouses.routes').then((m) => m.WAREHOUSE_ROUTES),
+  },
+  {
     path: 'suppliers',
     titleKey: 'nav.suppliers',
     release: 'R1',

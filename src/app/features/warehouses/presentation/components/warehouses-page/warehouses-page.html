@@ -1,0 +1,95 @@
+@let headers =
+  {
+    code: 'warehouses.fields.code' | transloco,
+    name: 'warehouses.fields.name' | transloco,
+    manager: 'warehouses.fields.manager' | transloco,
+    types: 'warehouses.fields.productTypes' | transloco,
+    locations: 'warehouses.fields.activeLocations' | transloco,
+    products: 'warehouses.fields.stockedProducts' | transloco,
+    status: 'warehouses.fields.status' | transloco,
+    actions: 'warehouses.list.actions' | transloco,
+  };
+@let statusLabels =
+  {
+    active: 'warehouses.status.active' | transloco,
+    inactive: 'warehouses.status.inactive' | transloco,
+  };
+
+<app-page-header
+  [heading]="'warehouses.list.title' | transloco"
+  [subheading]="'warehouses.list.subtitle' | transloco"
+>
+  @if (canManage()) {
+    <button appButton type="button" variant="primary" icon="plus" (click)="openAdd()">
+      {{ 'warehouses.form.addTitle' | transloco }}
+    </button>
+  }
+</app-page-header>
+
+<app-filter-bar
+  [activeCount]="status() === null ? 0 : 1"
+  (applied)="applyFilters()"
+  (cleared)="clearFilters()"
+>
+  <app-search-input
+    filterSearch
+    [label]="'warehouses.list.search' | transloco"
+    [placeholder]="'warehouses.list.searchHint' | transloco"
+    [value]="search()"
+    (valueChange)="search.set($event)"
+  />
+  <app-select
+    clearable
+    [label]="'warehouses.fields.status' | transloco"
+    [options]="statusOptions(statusLabels)"
+    [(value)]="statusDraft"
+  />
+</app-filter-bar>
+
+<app-data-table
+  [caption]="'warehouses.list.title' | transloco"
+  [columns]="columns(headers)"
+  [rows]="rows()"
+  [rowKey]="rowKey"
+  [loading]="warehouses.isLoading()"
+  [failed]="!!warehouses.error()"
+  [emptyHeading]="'warehouses.list.empty' | transloco"
+  [emptyMessage]="'warehouses.list.emptyHint' | transloco"
+  (retry)="warehouses.reload()"
+>
+  <ng-template appCell="name" [appCellOf]="rows()" let-row>
+    <a class="name" [routerLink]="['/warehouses', row.id]">{{ row.name }}</a>
+  </ng-template>
+  <ng-template appCell="types" [appCellOf]="rows()" let-row>
+    <span class="types">
+      @for (type of row.productTypes; track type) {
+        <app-badge tone="info">
+          {{ 'warehouses.types.' + typeKeys[type] | transloco }}
+        </app-badge>
+      } @empty {
+        <app-badge tone="neutral">{{ 'warehouses.types.all' | transloco }}</app-badge>
+      }
+    </span>
+  </ng-template>
+  <ng-template appCell="status" [appCellOf]="rows()" let-row>
+    <app-badge [tone]="row.isActive ? 'success' : 'neutral'">
+      {{ 'warehouses.status.' + (row.isActive ? 'active' : 'inactive') | transloco }}
+    </app-badge>
+  </ng-template>
+  <ng-template appCell="actions" [appCellOf]="rows()" let-row>
+    @if (!canManage()) {
+      —
+    } @else {
+      <button
+        appIconButton
+        [danger]="row.isActive"
+        [icon]="row.isActive ? 'lock' : 'check'"
+        [label]="
+          (row.isActive ? 'warehouses.status.deactivate' : 'warehouses.status.activate') | transloco
+        "
+        [disabled]="busyId() === row.id"
+        (click)="toggle(row)"
+      ></button>
+    }
+  </ng-template>
+</app-data-table>
