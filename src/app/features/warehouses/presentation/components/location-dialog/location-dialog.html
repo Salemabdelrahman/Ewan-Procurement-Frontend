@@ -1,0 +1,35 @@
+<app-dialog-shell
+  icon="building"
+  [heading]="
+    (data.location ? 'warehouses.locations.renameTitle' : 'warehouses.locations.add') | transloco
+  "
+>
+  <form class="form" [id]="formId" [formRoot]="form">
+    @if (failure(); as message) {
+      <app-alert tone="danger">{{ message.text ?? (message.key | transloco) }}</app-alert>
+    }
+    @if (!data.location) {
+      <app-text-input
+        ltr
+        [label]="'warehouses.locations.code' | transloco"
+        [formField]="form.code"
+      />
+    }
+    <app-text-input [label]="'warehouses.locations.name' | transloco" [formField]="form.name" />
+  </form>
+  <ng-container dialogActions>
+    <button appButton type="button" (click)="ref.close(false)">
+      {{ 'common.cancel' | transloco }}
+    </button>
+    <button
+      appButton
+      type="submit"
+      variant="primary"
+      icon="check"
+      [attr.form]="formId"
+      [loading]="saving()"
+    >
+      {{ 'common.save' | transloco }}
+    </button>
+  </ng-container>
+</app-dialog-shell>

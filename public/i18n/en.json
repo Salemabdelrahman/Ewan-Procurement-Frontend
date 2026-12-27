@@ -48,6 +48,8 @@
     "reporting": "Reports",
     "catalog": "Products",
     "productDetails": "Product details",
+    "warehouses": "Warehouses",
+    "warehouseDetails": "Warehouse details",
     "supplierDetails": "Supplier details",
     "bankChanges": "Bank account changes",
     "supplierProducts": "Supplier products",

@@ -1,0 +1,62 @@
+{
+  "list": {
+    "title": "Warehouses",
+    "subtitle": "Branch warehouses and the storage locations inside each",
+    "search": "Search",
+    "searchHint": "Warehouse code or name",
+    "actions": "Actions",
+    "empty": "No warehouses",
+    "emptyHint": "Add the first warehouse of the branch"
+  },
+  "fields": {
+    "code": "Warehouse code",
+    "name": "Warehouse name",
+    "manager": "Warehouse keeper",
+    "productTypes": "Product types",
+    "activeLocations": "Active locations",
+    "stockedProducts": "Products in stock",
+    "status": "Status",
+    "branch": "Branch"
+  },
+  "types": {
+    "stockItem": "Stock item",
+    "fixedAsset": "Fixed asset",
+    "projectItem": "Project item",
+    "all": "All types"
+  },
+  "status": {
+    "active": "Active",
+    "inactive": "Inactive",
+    "activate": "Activate",
+    "deactivate": "Deactivate",
+    "activated": "Warehouse activated",
+    "deactivated": "Warehouse deactivated",
+    "deactivateTitle": "Deactivate warehouse",
+    "deactivateMessage": "Warehouse {{ code }} cannot be used in new operations until it is activated again."
+  },
+  "form": {
+    "addTitle": "Add warehouse",
+    "editTitle": "Edit warehouse",
+    "typesHint": "Leave empty to accept every storable type. Services and direct expenses are never stored.",
+    "created": "Warehouse added",
+    "saved": "Changes saved"
+  },
+  "details": {
+    "title": "Warehouse details",
+    "inactiveAlert": "This warehouse is inactive and accepts no new operations."
+  },
+  "locations": {
+    "title": "Storage locations",
+    "code": "Location code",
+    "name": "Location name",
+    "add": "Add location",
+    "remove": "Remove location",
+    "renameTitle": "Rename location",
+    "saved": "Location saved",
+    "activated": "Location activated",
+    "deactivated": "Location deactivated",
+    "deactivateTitle": "Deactivate location",
+    "deactivateMessage": "Nothing can be stored in location {{ code }} until it is activated again.",
+    "empty": "No locations"
+  }
+}
