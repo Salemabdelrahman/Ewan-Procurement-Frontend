@@ -1,0 +1,89 @@
+@let headers =
+  {
+    supplier: 'suppliers.fields.name' | transloco,
+    iban: 'suppliers.bank.iban' | transloco,
+    requestedBy: 'suppliers.bank.requestedBy' | transloco,
+    requestedAt: 'suppliers.bank.requestedAt' | transloco,
+    status: 'suppliers.fields.status' | transloco,
+    actions: 'suppliers.list.actions' | transloco,
+  };
+@let statusLabels =
+  {
+    pending: 'suppliers.bank.status.pending' | transloco,
+    approved: 'suppliers.bank.status.approved' | transloco,
+    rejected: 'suppliers.bank.status.rejected' | transloco,
+  };
+
+<app-page-header
+  [heading]="'suppliers.bank.queueTitle' | transloco"
+  [subheading]="'suppliers.bank.queueSubtitle' | transloco"
+  [crumbs]="[
+    { label: 'suppliers.list.title' | transloco, link: '/suppliers' },
+    { label: 'suppliers.bank.queueTitle' | transloco },
+  ]"
+/>
+
+<app-filter-bar
+  [activeCount]="status() === null ? 0 : 1"
+  (applied)="applyFilters()"
+  (cleared)="clearFilters()"
+>
+  <app-select
+    clearable
+    [label]="'suppliers.fields.status' | transloco"
+    [options]="statusOptions(statusLabels)"
+    [(value)]="statusDraft"
+  />
+</app-filter-bar>
+
+<app-data-table
+  [caption]="'suppliers.bank.queueTitle' | transloco"
+  [columns]="columns(headers)"
+  [rows]="rows()"
+  [rowKey]="rowKey"
+  [loading]="requests.isLoading()"
+  [failed]="!!requests.error()"
+  [emptyHeading]="'suppliers.bank.queueEmpty' | transloco"
+  (retry)="requests.reload()"
+>
+  <ng-template appCell="supplier" [appCellOf]="rows()" let-row>
+    <a class="name" [routerLink]="['/suppliers', row.supplierId]">{{ row.supplierName }}</a>
+    <span class="sub">{{ row.supplierCode }}</span>
+  </ng-template>
+  <ng-template appCell="iban" [appCellOf]="rows()" let-row>
+    <span dir="ltr">{{ row.maskedIban }}</span>
+    <span class="sub">{{ row.bankName }}</span>
+  </ng-template>
+  <ng-template appCell="status" [appCellOf]="rows()" let-row>
+    <app-badge [tone]="tones[row.status]">
+      {{ 'suppliers.bank.status.' + statusKeys[row.status] | transloco }}
+    </app-badge>
+    @if (row.rejectionReason) {
+      <span class="sub">{{ row.rejectionReason }}</span>
+    }
+  </ng-template>
+  <ng-template appCell="actions" [appCellOf]="rows()" let-row>
+    <button
+      appIconButton
+      icon="attachment"
+      [label]="'suppliers.bank.proof' | transloco: { count: row.proofCount }"
+      [disabled]="!row.proofCount"
+      (click)="files.open('SupplierBankChange', row.id)"
+    ></button>
+    @if (row.status === 1 && access.canManage() && !access.isMine(row.requestedBy)) {
+      <button
+        appIconButton
+        icon="check"
+        [label]="'suppliers.bank.approve' | transloco"
+        (click)="approve(row)"
+      ></button>
+      <button
+        appIconButton
+        danger
+        icon="close"
+        [label]="'suppliers.bank.reject' | transloco"
+        (click)="reject(row)"
+      ></button>
+    }
+  </ng-template>
+</app-data-table>

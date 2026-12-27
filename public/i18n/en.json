@@ -48,6 +48,9 @@
     "reporting": "Reports",
     "catalog": "Products",
     "productDetails": "Product details",
+    "supplierDetails": "Supplier details",
+    "bankChanges": "Bank account changes",
+    "supplierProducts": "Supplier products",
     "productRequests": "New product requests",
     "unitsOfMeasure": "Units of measure",
     "organization": "Companies & organization",
@@ -130,7 +133,8 @@
     "passwordMismatch": "The passwords do not match",
     "reorderBelowMinimum": "The reorder point cannot be below the minimum",
     "maximumBelowReorder": "The maximum cannot be below the reorder point",
-    "aliases": "At most 10 names, each up to 100 characters."
+    "aliases": "At most 10 names, each up to 100 characters.",
+    "iban": "Enter a Saudi IBAN: SA followed by 22 digits"
   },
   "ui": {
     "breadcrumb": "Breadcrumb",

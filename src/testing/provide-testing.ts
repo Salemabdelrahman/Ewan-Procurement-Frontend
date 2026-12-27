@@ -12,6 +12,8 @@ import catalogAr from '../../public/i18n/catalog/ar.json';
 import catalogEn from '../../public/i18n/catalog/en.json';
 import organizationAr from '../../public/i18n/organization/ar.json';
 import organizationEn from '../../public/i18n/organization/en.json';
+import suppliersAr from '../../public/i18n/suppliers/ar.json';
+import suppliersEn from '../../public/i18n/suppliers/en.json';
 
 /**
  * Real translations (so missing keys show up in tests), a router that accepts any URL
@@ -33,6 +35,7 @@ export function provideTesting(
             approvals: approvalsAr,
             organization: organizationAr,
             catalog: catalogAr,
+            suppliers: suppliersAr,
           },
           en: {
             ...en,
@@ -40,6 +43,7 @@ export function provideTesting(
             approvals: approvalsEn,
             organization: organizationEn,
             catalog: catalogEn,
+            suppliers: suppliersEn,
           },
         },
         translocoConfig: { availableLangs: ['ar', 'en'], defaultLang: lang },

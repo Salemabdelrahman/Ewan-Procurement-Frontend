@@ -14,6 +14,8 @@ import { MockWorkflowGateway } from './mock/mock-workflow-gateway';
 
 import { CatalogGateway } from '@features/catalog/application/catalog-gateway';
 import { CatalogApiGateway } from '@features/catalog/infrastructure/catalog-api-gateway';
+import { SupplierGateway } from '@features/suppliers/application/supplier-gateway';
+import { SupplierApiGateway } from '@features/suppliers/infrastructure/supplier-api-gateway';
 
 export const GATEWAY_PROVIDERS: Provider[] = [
   { provide: AuthGateway, useClass: environment.mockAuth ? MockAuthGateway : AuthApiGateway },
@@ -22,4 +24,5 @@ export const GATEWAY_PROVIDERS: Provider[] = [
   { provide: WorkflowAdminGateway, useClass: MockWorkflowAdminGateway },
   { provide: OrganizationGateway, useClass: MockOrganizationGateway },
   { provide: CatalogGateway, useClass: CatalogApiGateway },
+  { provide: SupplierGateway, useClass: SupplierApiGateway },
 ];

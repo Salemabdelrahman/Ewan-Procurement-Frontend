@@ -1,0 +1,62 @@
+@let headers =
+  {
+    name: 'suppliers.fields.name' | transloco,
+    category: 'suppliers.fields.category' | transloco,
+    taxNumber: 'suppliers.fields.taxNumber' | transloco,
+    cr: 'suppliers.fields.commercialRegistration' | transloco,
+    currency: 'suppliers.fields.currency' | transloco,
+    actions: 'suppliers.list.actions' | transloco,
+  };
+
+<app-dialog-shell icon="supplier" [heading]="'suppliers.link.title' | transloco">
+  <p class="hint">{{ 'suppliers.link.hint' | transloco }}</p>
+  @if (failure(); as message) {
+    <app-alert tone="danger">{{ message.text ?? (message.key | transloco) }}</app-alert>
+  }
+  <app-search-input
+    [label]="'suppliers.link.search' | transloco"
+    [placeholder]="'suppliers.list.searchHint' | transloco"
+    [value]="search()"
+    (valueChange)="search.set($event)"
+  />
+  <app-data-table
+    [caption]="'suppliers.link.title' | transloco"
+    [columns]="columns(headers)"
+    [rows]="rows()"
+    [rowKey]="rowKey"
+    [loading]="vendors.isLoading()"
+    [failed]="!!vendors.error()"
+    [emptyHeading]="'suppliers.link.empty' | transloco"
+    (retry)="vendors.reload()"
+  >
+    <ng-template appCell="name" [appCellOf]="rows()" let-row>
+      <strong>{{ name(row) }}</strong>
+    </ng-template>
+    <ng-template appCell="actions" [appCellOf]="rows()" let-row>
+      @if (row.linkedSupplierId) {
+        <a [routerLink]="['/suppliers', row.linkedSupplierId]">
+          {{ 'suppliers.link.linked' | transloco }}
+        </a>
+      } @else if (row.isInactive) {
+        <app-badge tone="danger">{{ 'suppliers.hr.inactiveBadge' | transloco }}</app-badge>
+      } @else {
+        <button
+          appButton
+          type="button"
+          size="sm"
+          icon="link"
+          [loading]="busyId() === row.id"
+          [disabled]="busyId() !== null"
+          (click)="link(row)"
+        >
+          {{ 'suppliers.link.action' | transloco }}
+        </button>
+      }
+    </ng-template>
+  </app-data-table>
+  <ng-container dialogActions>
+    <button appButton type="button" (click)="ref.close(linkedAny())">
+      {{ 'common.close' | transloco }}
+    </button>
+  </ng-container>
+</app-dialog-shell>

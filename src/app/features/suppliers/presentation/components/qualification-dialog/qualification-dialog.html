@@ -1,0 +1,52 @@
+<app-dialog-shell icon="product" [heading]="'suppliers.products.add' | transloco">
+  <form class="form" [id]="formId" [formRoot]="form">
+    @if (failure(); as message) {
+      <app-alert tone="danger">{{ message.text ?? (message.key | transloco) }}</app-alert>
+    }
+    <app-search-input
+      [label]="'suppliers.products.search' | transloco"
+      [placeholder]="'suppliers.products.searchHint' | transloco"
+      [value]="search()"
+      (valueChange)="search.set($event)"
+    />
+    <app-select
+      [searchable]="true"
+      [label]="'suppliers.products.product' | transloco"
+      [options]="productOptions()"
+      [loading]="products.isLoading()"
+      [formField]="form.productId"
+    />
+    <div class="row">
+      <app-text-input
+        ltr
+        [label]="'suppliers.products.supplierSku' | transloco"
+        [formField]="form.supplierSku"
+      />
+      <app-number-input
+        [decimals]="0"
+        [label]="'suppliers.products.leadTimeDays' | transloco"
+        [formField]="form.leadTimeDays"
+      />
+    </div>
+    <app-switch
+      [label]="'suppliers.products.isPreferred' | transloco"
+      [formField]="form.isPreferred"
+    />
+    <p class="note">{{ 'suppliers.products.hint' | transloco }}</p>
+  </form>
+  <ng-container dialogActions>
+    <button appButton type="button" (click)="ref.close(false)">
+      {{ 'common.cancel' | transloco }}
+    </button>
+    <button
+      appButton
+      type="submit"
+      variant="primary"
+      icon="check"
+      [attr.form]="formId"
+      [loading]="saving()"
+    >
+      {{ 'suppliers.products.send' | transloco }}
+    </button>
+  </ng-container>
+</app-dialog-shell>
