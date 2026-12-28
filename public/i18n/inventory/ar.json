@@ -1,0 +1,117 @@
+{
+  "page": {
+    "title": "المخزون",
+    "subtitle": "أرصدة مخازن الفرع، وحجزها، وصرفها، وكل حركة عليها"
+  },
+  "tabs": {
+    "balances": "الأرصدة",
+    "reservations": "الحجوزات",
+    "issues": "أذونات الصرف",
+    "movements": "حركة المخزون"
+  },
+  "summary": {
+    "products": "منتجات لها رصيد",
+    "reservations": "حجوزات قائمة",
+    "pending": "بانتظار إقرارك",
+    "expired": "أرصدة منتهية الصلاحية"
+  },
+  "fields": {
+    "product": "المنتج",
+    "warehouse": "المخزن",
+    "location": "الموقع",
+    "lot": "رقم التشغيلة أو التسلسلي",
+    "expiry": "تاريخ الصلاحية",
+    "condition": "حالة البضاعة",
+    "onHand": "الموجود",
+    "reserved": "المحجوز",
+    "blocked": "المعطل",
+    "available": "المتاح",
+    "quantity": "الكمية",
+    "requested": "المطلوب",
+    "issued": "المصروف",
+    "remaining": "المتبقي",
+    "source": "المصدر",
+    "date": "التاريخ",
+    "beneficiary": "المستفيد",
+    "status": "الحالة",
+    "type": "نوع الحركة",
+    "actions": "إجراءات"
+  },
+  "conditions": {
+    "usable": "صالحة",
+    "inspection": "تحت الفحص",
+    "damaged": "تالفة",
+    "expired": "منتهية"
+  },
+  "movementTypes": {
+    "opening": "رصيد أول المدة",
+    "receipt": "استلام",
+    "reserve": "حجز",
+    "release": "فك حجز",
+    "issue": "صرف",
+    "return": "مرتجع",
+    "block": "تعطيل",
+    "unblock": "إلغاء تعطيل",
+    "adjustment": "تسوية",
+    "transferOut": "تحويل صادر",
+    "transferIn": "تحويل وارد"
+  },
+  "balances": {
+    "search": "بحث",
+    "searchHint": "كود المنتج أو اسمه أو رقم التشغيلة",
+    "availableOnly": "المتاح فقط",
+    "empty": "لا توجد أرصدة",
+    "emptyHint": "سجّل رصيد أول المدة لأول منتج",
+    "expiredTag": "منتهي",
+    "reserve": "حجز"
+  },
+  "opening": {
+    "title": "رصيد أول المدة",
+    "hint": "يسجَّل مرة واحدة لكل منتج في نفس الموقع والتشغيلة والحالة.",
+    "expiryRequired": "هذا المنتج يتطلب تاريخ صلاحية.",
+    "serialRequired": "هذا المنتج بالرقم التسلسلي: الكمية وحدة واحدة.",
+    "noWarehouses": "لا توجد مخازن نشطة في فرعك. أضف مخزنًا أولًا.",
+    "saved": "تم تسجيل الرصيد"
+  },
+  "reserve": {
+    "title": "حجز كمية",
+    "hint": "الكمية المحجوزة لا يمكن صرفها أو حجزها لغير هذا الحجز.",
+    "available": "المتاح: {{ quantity }} {{ unit }}",
+    "tooMuch": "الكمية أكبر من المتاح.",
+    "saved": "تم الحجز"
+  },
+  "reservations": {
+    "empty": "لا توجد حجوزات قائمة",
+    "emptyHint": "احجز من تبويب الأرصدة، أو من طلب احتياج",
+    "manual": "حجز يدوي",
+    "requisition": "طلب احتياج",
+    "issue": "صرف",
+    "release": "فك الحجز",
+    "releaseTitle": "فك الحجز",
+    "releaseMessage": "سترجع {{ quantity }} من {{ product }} إلى المتاح.",
+    "released": "تم فك الحجز"
+  },
+  "issue": {
+    "title": "صرف من المخزن",
+    "hint": "الكمية تخرج من المخزن فورًا، وينتظر الإذن إقرار المستفيد بالاستلام.",
+    "remaining": "المتبقي من الحجز: {{ quantity }}",
+    "tooMuch": "الكمية أكبر من المتبقي في الحجز.",
+    "saved": "تم الصرف"
+  },
+  "issues": {
+    "empty": "لا توجد أذونات صرف",
+    "emptyHint": "تظهر هنا بعد الصرف من حجز",
+    "pending": "بانتظار الإقرار",
+    "acknowledged": "تم الاستلام",
+    "acknowledge": "إقرار الاستلام",
+    "acknowledgeTitle": "إقرار استلام",
+    "acknowledgeMessage": "تقر بأنك استلمت المنتجات المذكورة في الإذن.",
+    "reference": "ملاحظة أو رقم محضر الاستلام",
+    "acknowledgedToast": "تم تسجيل الإقرار"
+  },
+  "movements": {
+    "export": "تصدير Excel (CSV)",
+    "empty": "لا توجد حركات",
+    "emptyHint": "كل رصيد وحجز وصرف يظهر هنا"
+  }
+}

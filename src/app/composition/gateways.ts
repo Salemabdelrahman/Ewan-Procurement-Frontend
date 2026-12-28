@@ -16,6 +16,8 @@ import { SupplierGateway } from '@features/suppliers/application/supplier-gatewa
 import { SupplierApiGateway } from '@features/suppliers/infrastructure/supplier-api-gateway';
 import { WarehouseGateway } from '@features/warehouses/application/warehouse-gateway';
 import { WarehouseApiGateway } from '@features/warehouses/infrastructure/warehouse-api-gateway';
+import { InventoryGateway } from '@features/inventory/application/inventory-gateway';
+import { InventoryApiGateway } from '@features/inventory/infrastructure/inventory-api-gateway';
 
 /** Production adapters. Development builds replace this file (see angular.json). */
 export const GATEWAY_PROVIDERS: Provider[] = [
@@ -27,4 +29,5 @@ export const GATEWAY_PROVIDERS: Provider[] = [
   { provide: CatalogGateway, useClass: CatalogApiGateway },
   { provide: SupplierGateway, useClass: SupplierApiGateway },
   { provide: WarehouseGateway, useClass: WarehouseApiGateway },
+  { provide: InventoryGateway, useClass: InventoryApiGateway },
 ];

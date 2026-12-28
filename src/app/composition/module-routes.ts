@@ -18,7 +18,12 @@ const MODULES: readonly ModulePlan[] = [
     release: 'R1',
     load: () => import('@features/workflow/workflow.routes').then((m) => m.WORKFLOW_ROUTES),
   },
-  { path: 'inventory', titleKey: 'nav.inventory', release: 'R1' },
+  {
+    path: 'inventory',
+    titleKey: 'nav.inventory',
+    release: 'R1',
+    load: () => import('@features/inventory/inventory.routes').then((m) => m.INVENTORY_ROUTES),
+  },
   {
     path: 'warehouses',
     titleKey: 'nav.warehouses',

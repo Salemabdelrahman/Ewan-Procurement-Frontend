@@ -1,0 +1,117 @@
+{
+  "page": {
+    "title": "Inventory",
+    "subtitle": "Branch stock balances, reservations, issues and every movement"
+  },
+  "tabs": {
+    "balances": "Balances",
+    "reservations": "Reservations",
+    "issues": "Stock issues",
+    "movements": "Movements"
+  },
+  "summary": {
+    "products": "Products in stock",
+    "reservations": "Open reservations",
+    "pending": "Awaiting your receipt",
+    "expired": "Expired balances"
+  },
+  "fields": {
+    "product": "Product",
+    "warehouse": "Warehouse",
+    "location": "Location",
+    "lot": "Lot or serial number",
+    "expiry": "Expiry date",
+    "condition": "Condition",
+    "onHand": "On hand",
+    "reserved": "Reserved",
+    "blocked": "Blocked",
+    "available": "Available",
+    "quantity": "Quantity",
+    "requested": "Requested",
+    "issued": "Issued",
+    "remaining": "Remaining",
+    "source": "Source",
+    "date": "Date",
+    "beneficiary": "Beneficiary",
+    "status": "Status",
+    "type": "Movement type",
+    "actions": "Actions"
+  },
+  "conditions": {
+    "usable": "Usable",
+    "inspection": "Under inspection",
+    "damaged": "Damaged",
+    "expired": "Expired"
+  },
+  "movementTypes": {
+    "opening": "Opening balance",
+    "receipt": "Receipt",
+    "reserve": "Reservation",
+    "release": "Release",
+    "issue": "Issue",
+    "return": "Return",
+    "block": "Block",
+    "unblock": "Unblock",
+    "adjustment": "Adjustment",
+    "transferOut": "Transfer out",
+    "transferIn": "Transfer in"
+  },
+  "balances": {
+    "search": "Search",
+    "searchHint": "Product code, name or lot number",
+    "availableOnly": "Available only",
+    "empty": "No balances",
+    "emptyHint": "Record the opening balance of the first product",
+    "expiredTag": "Expired",
+    "reserve": "Reserve"
+  },
+  "opening": {
+    "title": "Opening balance",
+    "hint": "Recorded once per product, location, lot and condition.",
+    "expiryRequired": "This product requires an expiry date.",
+    "serialRequired": "This product is serial tracked: one unit per record.",
+    "noWarehouses": "Your branch has no active warehouse. Add one first.",
+    "saved": "Balance recorded"
+  },
+  "reserve": {
+    "title": "Reserve quantity",
+    "hint": "Reserved quantity cannot be used by anything else.",
+    "available": "Available: {{ quantity }} {{ unit }}",
+    "tooMuch": "The quantity exceeds what is available.",
+    "saved": "Reserved"
+  },
+  "reservations": {
+    "empty": "No open reservations",
+    "emptyHint": "Reserve from the balances tab or from a requisition",
+    "manual": "Manual",
+    "requisition": "Requisition",
+    "issue": "Issue",
+    "release": "Release",
+    "releaseTitle": "Release reservation",
+    "releaseMessage": "{{ quantity }} of {{ product }} will become available again.",
+    "released": "Reservation released"
+  },
+  "issue": {
+    "title": "Issue stock",
+    "hint": "Stock leaves the warehouse now; the beneficiary then confirms receipt.",
+    "remaining": "Remaining on the reservation: {{ quantity }}",
+    "tooMuch": "The quantity exceeds the reservation.",
+    "saved": "Stock issued"
+  },
+  "issues": {
+    "empty": "No stock issues",
+    "emptyHint": "They appear after issuing a reservation",
+    "pending": "Awaiting receipt",
+    "acknowledged": "Received",
+    "acknowledge": "Confirm receipt",
+    "acknowledgeTitle": "Confirm receipt",
+    "acknowledgeMessage": "You confirm you received the products on this issue.",
+    "reference": "Note or receipt reference",
+    "acknowledgedToast": "Receipt confirmed"
+  },
+  "movements": {
+    "export": "Export CSV",
+    "empty": "No movements",
+    "emptyHint": "Every balance, reservation and issue appears here"
+  }
+}

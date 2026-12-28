@@ -14,6 +14,8 @@ import organizationAr from '../../public/i18n/organization/ar.json';
 import organizationEn from '../../public/i18n/organization/en.json';
 import suppliersAr from '../../public/i18n/suppliers/ar.json';
 import suppliersEn from '../../public/i18n/suppliers/en.json';
+import inventoryAr from '../../public/i18n/inventory/ar.json';
+import inventoryEn from '../../public/i18n/inventory/en.json';
 import warehousesAr from '../../public/i18n/warehouses/ar.json';
 import warehousesEn from '../../public/i18n/warehouses/en.json';
 
@@ -39,6 +41,7 @@ export function provideTesting(
             catalog: catalogAr,
             suppliers: suppliersAr,
             warehouses: warehousesAr,
+            inventory: inventoryAr,
           },
           en: {
             ...en,
@@ -48,6 +51,7 @@ export function provideTesting(
             catalog: catalogEn,
             suppliers: suppliersEn,
             warehouses: warehousesEn,
+            inventory: inventoryEn,
           },
         },
         translocoConfig: { availableLangs: ['ar', 'en'], defaultLang: lang },

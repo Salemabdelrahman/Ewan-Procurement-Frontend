@@ -1,0 +1,49 @@
+<app-page-header
+  [heading]="'inventory.page.title' | transloco"
+  [subheading]="'inventory.page.subtitle' | transloco"
+>
+  @if (canOpenBalances()) {
+    <button appButton type="button" variant="primary" icon="plus" (click)="openBalance()">
+      {{ 'inventory.opening.title' | transloco }}
+    </button>
+  }
+</app-page-header>
+
+@let totals = summary.hasValue() ? summary.value() : null;
+<ul class="stats">
+  <li class="stat">
+    <span class="stat-icon"><app-icon name="product" /></span>
+    <span class="stat-value">{{ totals?.stockedProducts ?? '—' }}</span>
+    <span class="stat-label">{{ 'inventory.summary.products' | transloco }}</span>
+  </li>
+  <li class="stat">
+    <span class="stat-icon"><app-icon name="inventory" /></span>
+    <span class="stat-value">{{ totals?.activeReservations ?? '—' }}</span>
+    <span class="stat-label">{{ 'inventory.summary.reservations' | transloco }}</span>
+  </li>
+  <li class="stat">
+    <span class="stat-icon"><app-icon name="check" /></span>
+    <span class="stat-value">{{ totals?.pendingAcknowledgements ?? '—' }}</span>
+    <span class="stat-label">{{ 'inventory.summary.pending' | transloco }}</span>
+  </li>
+  <li class="stat">
+    <span class="stat-icon"><app-icon name="warning" /></span>
+    <span class="stat-value">{{ totals?.expiredBalances ?? '—' }}</span>
+    <span class="stat-label">{{ 'inventory.summary.expired' | transloco }}</span>
+  </li>
+</ul>
+
+<app-tabs [label]="'inventory.page.title' | transloco" [(selected)]="tab">
+  <ng-template appTab="balances" [label]="'inventory.tabs.balances' | transloco">
+    <app-balances-tab [version]="version()" (changed)="refresh()" />
+  </ng-template>
+  <ng-template appTab="reservations" [label]="'inventory.tabs.reservations' | transloco">
+    <app-reservations-tab [version]="version()" (changed)="refresh()" />
+  </ng-template>
+  <ng-template appTab="issues" [label]="'inventory.tabs.issues' | transloco">
+    <app-issues-tab [version]="version()" (changed)="refresh()" />
+  </ng-template>
+  <ng-template appTab="movements" [label]="'inventory.tabs.movements' | transloco">
+    <app-movements-tab [version]="version()" />
+  </ng-template>
+</app-tabs>
