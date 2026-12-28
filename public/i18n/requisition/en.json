@@ -1,0 +1,101 @@
+{
+  "list": {
+    "title": "Requisitions",
+    "subtitle": "Request products and follow approval and fulfillment",
+    "create": "New requisition",
+    "search": "Search by number or purpose",
+    "scope": "Show",
+    "mine": "My requisitions",
+    "all": "All requisitions",
+    "anyStatus": "Any status",
+    "open": "Open",
+    "empty": "No requisitions",
+    "emptyHint": "Start with a new requisition"
+  },
+  "status": {
+    "draft": "Draft",
+    "pending": "Pending approval",
+    "approved": "Approved",
+    "review": "Stock review",
+    "inFulfillment": "In fulfillment",
+    "partial": "Partially fulfilled",
+    "fulfilled": "Fulfilled",
+    "returned": "Returned",
+    "rejected": "Rejected",
+    "cancelled": "Cancelled"
+  },
+  "priority": {
+    "normal": "Normal",
+    "urgent": "Urgent",
+    "critical": "Critical"
+  },
+  "fields": {
+    "number": "Number",
+    "requester": "Requester",
+    "beneficiary": "Beneficiary",
+    "department": "Department",
+    "warehouse": "Warehouse",
+    "priority": "Priority",
+    "purpose": "Purpose",
+    "status": "Status",
+    "date": "Requested on",
+    "total": "Estimated total",
+    "actions": "Actions",
+    "product": "Product",
+    "quantity": "Quantity",
+    "price": "Estimated unit price",
+    "deliveryOn": "Needed by",
+    "specifications": "Specifications",
+    "requested": "Requested",
+    "available": "Available",
+    "reserved": "Reserved",
+    "issued": "Issued",
+    "received": "Received",
+    "demanded": "To purchase",
+    "cancelled": "Cancelled",
+    "outstanding": "Outstanding"
+  },
+  "form": {
+    "newTitle": "New requisition",
+    "editTitle": "Edit requisition",
+    "subtitle": "Choose the warehouse, products and quantities",
+    "header": "Request details",
+    "products": "Products",
+    "addProduct": "Add product",
+    "chooseBeneficiary": "Change beneficiary",
+    "warehouseFirst": "Choose a warehouse before adding products",
+    "noProducts": "No products yet",
+    "available": "{{quantity}} {{unit}} available",
+    "remove": "Remove product",
+    "saveDraft": "Save draft",
+    "saveAndSubmit": "Save and submit",
+    "incomplete": "Fill in warehouse, department, purpose and at least one product with a quantity",
+    "locked": "This requisition cannot be edited"
+  },
+  "picker": {
+    "product": "Search by name or code",
+    "person": "Search by name",
+    "empty": "No results"
+  },
+  "details": {
+    "subtitle": "Requisition details",
+    "back": "Back to list",
+    "edit": "Edit",
+    "submit": "Submit for approval",
+    "allocate": "Check stock and reserve",
+    "withdraw": "Cancel requisition",
+    "withdrawMessage": "The requisition will be cancelled for good",
+    "cancelRemainder": "Cancel remainder",
+    "cancelRemainderMessage": "The quantity not yet issued will be cancelled and its reservation released",
+    "issueHint": "Reserved quantity is waiting to be issued.",
+    "goInventory": "Go to inventory",
+    "approvals": "Approval steps",
+    "noApprovals": "Not submitted for approval yet"
+  },
+  "toast": {
+    "saved": "Requisition saved",
+    "submitted": "Submitted for approval",
+    "allocated": "Reserved {{reserved}}, to purchase {{shortage}}",
+    "cancelled": "Cancelled"
+  }
+}

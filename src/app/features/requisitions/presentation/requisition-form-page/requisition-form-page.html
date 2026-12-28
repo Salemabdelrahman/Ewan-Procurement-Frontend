@@ -1,0 +1,134 @@
+<app-page-header
+  [heading]="(id() ? 'requisition.form.editTitle' : 'requisition.form.newTitle') | transloco"
+  [subheading]="'requisition.form.subtitle' | transloco"
+/>
+
+@if (lookups.error() || existing.error()) {
+  <app-error-state (retry)="lookups.reload(); existing.reload()" />
+} @else if (lookups.isLoading() || existing.isLoading()) {
+  <app-skeleton height="14rem" />
+} @else if (locked()) {
+  <app-alert tone="warning">{{ 'requisition.form.locked' | transloco }}</app-alert>
+} @else {
+  <app-card [heading]="'requisition.form.header' | transloco">
+    <div class="grid">
+      <app-select
+        [label]="'requisition.fields.warehouse' | transloco"
+        [options]="warehouseOptions()"
+        [formField]="form.warehouseId"
+      />
+      <app-select
+        [label]="'requisition.fields.department' | transloco"
+        [options]="departmentOptions()"
+        [formField]="form.departmentId"
+      />
+      <app-select
+        [label]="'requisition.fields.priority' | transloco"
+        [options]="
+          priorityOptions(
+            ('requisition.priority.normal' | transloco) +
+              '|' +
+              ('requisition.priority.urgent' | transloco) +
+              '|' +
+              ('requisition.priority.critical' | transloco)
+          )
+        "
+        [formField]="form.priority"
+      />
+      <div class="person">
+        <span class="label">{{ 'requisition.fields.beneficiary' | transloco }}</span>
+        <span class="strong">{{ beneficiary()?.name ?? '—' }}</span>
+        <button appButton type="button" size="sm" icon="search" (click)="chooseBeneficiary()">
+          {{ 'requisition.form.chooseBeneficiary' | transloco }}
+        </button>
+      </div>
+    </div>
+    <app-text-area [label]="'requisition.fields.purpose' | transloco" [formField]="form.purpose" />
+  </app-card>
+
+  <app-card [heading]="'requisition.form.products' | transloco">
+    <div class="toolbar">
+      <button
+        appButton
+        type="button"
+        variant="primary"
+        icon="plus"
+        [disabled]="!form.warehouseId().value()"
+        (click)="addProduct()"
+      >
+        {{ 'requisition.form.addProduct' | transloco }}
+      </button>
+    </div>
+    @if (!form.warehouseId().value()) {
+      <p class="hint">{{ 'requisition.form.warehouseFirst' | transloco }}</p>
+    }
+    @for (line of form.lines; track line; let index = $index) {
+      <fieldset class="line">
+        <legend>{{ line.name().value() }}</legend>
+        <p class="hint">
+          <span dir="ltr">{{ line.code().value() }}</span> — {{ line.unit().value() }}
+          @if (line.availableIn().value() === form.warehouseId().value()) {
+            —
+            {{
+              'requisition.form.available'
+                | transloco: { quantity: line.available().value(), unit: line.unit().value() }
+            }}
+          }
+        </p>
+        <div class="grid">
+          <app-number-input
+            [label]="'requisition.fields.quantity' | transloco"
+            [decimals]="6"
+            [suffix]="line.unit().value()"
+            [formField]="line.quantity"
+          />
+          <app-number-input
+            [label]="'requisition.fields.price' | transloco"
+            [decimals]="4"
+            [formField]="line.price"
+          />
+          <app-date-input
+            [label]="'requisition.fields.deliveryOn' | transloco"
+            [formField]="line.deliveryOn"
+          />
+          <app-text-input
+            [label]="'requisition.fields.specifications' | transloco"
+            [formField]="line.specifications"
+          />
+        </div>
+        <button appButton type="button" size="sm" icon="delete" (click)="removeLine(index)">
+          {{ 'requisition.form.remove' | transloco }}
+        </button>
+      </fieldset>
+    } @empty {
+      <p class="hint">{{ 'requisition.form.noProducts' | transloco }}</p>
+    }
+    <p class="total">
+      {{ 'requisition.fields.total' | transloco }}:
+      <strong>{{ total().toLocaleString('en') }}</strong>
+    </p>
+  </app-card>
+
+  @if (attempted() && (form().invalid() || !beneficiary() || form.lines().value().length === 0)) {
+    <app-alert tone="danger">{{ 'requisition.form.incomplete' | transloco }}</app-alert>
+  }
+
+  <div class="actions">
+    <a appButton [routerLink]="id() ? ['/requisitions', id()] : ['/requisitions']">
+      {{ 'common.cancel' | transloco }}
+    </a>
+    <button appButton type="button" icon="file" [disabled]="saving()" (click)="save(false)">
+      {{ 'requisition.form.saveDraft' | transloco }}
+    </button>
+    <button
+      appButton
+      type="button"
+      variant="primary"
+      icon="upload"
+      [loading]="saving()"
+      (click)="save(true)"
+    >
+      {{ 'requisition.form.saveAndSubmit' | transloco }}
+    </button>
+  </div>
+}

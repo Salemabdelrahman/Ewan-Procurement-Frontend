@@ -16,6 +16,8 @@ import suppliersAr from '../../public/i18n/suppliers/ar.json';
 import suppliersEn from '../../public/i18n/suppliers/en.json';
 import inventoryAr from '../../public/i18n/inventory/ar.json';
 import inventoryEn from '../../public/i18n/inventory/en.json';
+import requisitionsAr from '../../public/i18n/requisition/ar.json';
+import requisitionsEn from '../../public/i18n/requisition/en.json';
 import warehousesAr from '../../public/i18n/warehouses/ar.json';
 import warehousesEn from '../../public/i18n/warehouses/en.json';
 
@@ -42,6 +44,7 @@ export function provideTesting(
             suppliers: suppliersAr,
             warehouses: warehousesAr,
             inventory: inventoryAr,
+            requisition: requisitionsAr,
           },
           en: {
             ...en,
@@ -52,6 +55,7 @@ export function provideTesting(
             suppliers: suppliersEn,
             warehouses: warehousesEn,
             inventory: inventoryEn,
+            requisition: requisitionsEn,
           },
         },
         translocoConfig: { availableLangs: ['ar', 'en'], defaultLang: lang },

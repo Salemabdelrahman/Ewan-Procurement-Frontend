@@ -11,7 +11,13 @@ interface ModulePlan {
 
 /** Frontend modules mirror the backend modules (README section 3.2). */
 const MODULES: readonly ModulePlan[] = [
-  { path: 'requisitions', titleKey: 'nav.requisitions', release: 'R1' },
+  {
+    path: 'requisitions',
+    titleKey: 'nav.requisitions',
+    release: 'R1',
+    load: () =>
+      import('@features/requisitions/requisitions.routes').then((m) => m.REQUISITION_ROUTES),
+  },
   {
     path: 'approvals',
     titleKey: 'nav.pendingRequests',

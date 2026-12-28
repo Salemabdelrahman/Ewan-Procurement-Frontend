@@ -18,6 +18,8 @@ import { WarehouseGateway } from '@features/warehouses/application/warehouse-gat
 import { WarehouseApiGateway } from '@features/warehouses/infrastructure/warehouse-api-gateway';
 import { InventoryGateway } from '@features/inventory/application/inventory-gateway';
 import { InventoryApiGateway } from '@features/inventory/infrastructure/inventory-api-gateway';
+import { RequisitionGateway } from '@features/requisitions/application/requisition-gateway';
+import { RequisitionApiGateway } from '@features/requisitions/infrastructure/requisition-api-gateway';
 
 /** Production adapters. Development builds replace this file (see angular.json). */
 export const GATEWAY_PROVIDERS: Provider[] = [
@@ -30,4 +32,5 @@ export const GATEWAY_PROVIDERS: Provider[] = [
   { provide: SupplierGateway, useClass: SupplierApiGateway },
   { provide: WarehouseGateway, useClass: WarehouseApiGateway },
   { provide: InventoryGateway, useClass: InventoryApiGateway },
+  { provide: RequisitionGateway, useClass: RequisitionApiGateway },
 ];

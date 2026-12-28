@@ -1,0 +1,98 @@
+<app-page-header
+  [heading]="'requisition.list.title' | transloco"
+  [subheading]="'requisition.list.subtitle' | transloco"
+>
+  <a appButton variant="primary" icon="plus" routerLink="new">
+    {{ 'requisition.list.create' | transloco }}
+  </a>
+</app-page-header>
+
+@let statusLabels =
+  [
+    'requisition.status.draft' | transloco,
+    'requisition.status.pending' | transloco,
+    'requisition.status.approved' | transloco,
+    'requisition.status.review' | transloco,
+    'requisition.status.inFulfillment' | transloco,
+    'requisition.status.partial' | transloco,
+    'requisition.status.fulfilled' | transloco,
+    'requisition.status.returned' | transloco,
+    'requisition.status.rejected' | transloco,
+    'requisition.status.cancelled' | transloco,
+  ];
+
+<div class="filters">
+  <app-search-input
+    [label]="'requisition.list.search' | transloco"
+    [placeholder]="'requisition.list.search' | transloco"
+    [(value)]="search"
+  />
+  <app-select
+    [label]="'requisition.list.scope' | transloco"
+    [options]="
+      scopeOptions(
+        ('requisition.list.mine' | transloco) + '|' + ('requisition.list.all' | transloco)
+      )
+    "
+    [(value)]="mine"
+  />
+  <app-select
+    [label]="'requisition.fields.status' | transloco"
+    [options]="statusOptions(statusLabels.join('|'))"
+    [placeholder]="'requisition.list.anyStatus' | transloco"
+    clearable
+    [(value)]="status"
+  />
+</div>
+
+@let headers =
+  {
+    number: 'requisition.fields.number' | transloco,
+    requester: 'requisition.fields.requester' | transloco,
+    warehouse: 'requisition.fields.warehouse' | transloco,
+    total: 'requisition.fields.total' | transloco,
+    status: 'requisition.fields.status' | transloco,
+    actions: 'requisition.fields.actions' | transloco,
+  };
+
+<app-data-table
+  [caption]="'requisition.list.title' | transloco"
+  [columns]="columns(headers)"
+  [rows]="rows()"
+  [rowKey]="rowKey"
+  [loading]="requisitions.isLoading()"
+  [failed]="!!requisitions.error()"
+  [emptyHeading]="'requisition.list.empty' | transloco"
+  [emptyMessage]="'requisition.list.emptyHint' | transloco"
+  (retry)="requisitions.reload()"
+>
+  <ng-template appCell="number" [appCellOf]="rows()" let-row>
+    <span class="cell">
+      <span class="strong" dir="ltr">{{ row.number }}</span>
+      <small>{{ date(row.requestDateUtc) }} — {{ row.purpose }}</small>
+    </span>
+  </ng-template>
+  <ng-template appCell="requester" [appCellOf]="rows()" let-row>
+    <span class="cell">
+      <span>{{ row.requesterName }}</span>
+      @if (row.beneficiaryName !== row.requesterName) {
+        <small>
+          {{ 'requisition.fields.beneficiary' | transloco }}: {{ row.beneficiaryName }}
+        </small>
+      }
+    </span>
+  </ng-template>
+  <ng-template appCell="status" [appCellOf]="rows()" let-row>
+    <app-badge [tone]="tone(row.status)">
+      {{ 'requisition.status.' + statusKeys[asStatus(row.status)] | transloco }}
+    </app-badge>
+  </ng-template>
+  <ng-template appCell="actions" [appCellOf]="rows()" let-row>
+    <a appButton size="sm" icon="eye" [routerLink]="row.id">
+      {{ 'requisition.list.open' | transloco }}
+    </a>
+  </ng-template>
+</app-data-table>
+@if (total() > 0) {
+  <app-paginator [(page)]="page" [(pageSize)]="pageSize" [total]="total()" />
+}
