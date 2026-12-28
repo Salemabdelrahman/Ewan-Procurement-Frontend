@@ -1,0 +1,13 @@
+<app-search-input
+  [label]="'custody.fields.searchEmployee' | transloco"
+  [placeholder]="'custody.fields.searchEmployee' | transloco"
+  [(value)]="search"
+/>
+<app-select
+  [label]="label()"
+  [options]="options()"
+  [loading]="people.isLoading()"
+  [searchable]="false"
+  [value]="value()"
+  (valueChange)="choose($event)"
+/>

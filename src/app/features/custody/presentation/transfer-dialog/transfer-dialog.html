@@ -1,0 +1,33 @@
+<app-dialog-shell icon="wallet" [heading]="'custody.assets.transfer' | transloco">
+  <div class="form">
+    @if (failure(); as message) {
+      <app-alert tone="danger">{{ message.text ?? (message.key | transloco) }}</app-alert>
+    }
+    <p class="hint">
+      {{
+        'custody.assets.transferHint'
+          | transloco
+            : { product: asset.productName, serial: asset.serialNumber, name: asset.custodianName }
+      }}
+    </p>
+    <app-employee-picker
+      [label]="'custody.fields.newCustodian' | transloco"
+      [(value)]="custodianId"
+    />
+  </div>
+  <ng-container dialogActions>
+    <button appButton type="button" (click)="ref.close()">
+      {{ 'common.cancel' | transloco }}
+    </button>
+    <button
+      appButton
+      type="button"
+      variant="primary"
+      icon="check"
+      [loading]="saving()"
+      (click)="save()"
+    >
+      {{ 'common.save' | transloco }}
+    </button>
+  </ng-container>
+</app-dialog-shell>

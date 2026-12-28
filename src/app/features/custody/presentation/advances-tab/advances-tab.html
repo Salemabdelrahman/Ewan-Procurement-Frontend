@@ -1,0 +1,73 @@
+<div>
+  <button appButton type="button" variant="primary" (click)="add()">
+    {{ 'custody.advances.add' | transloco }}
+  </button>
+</div>
+
+@let headers =
+  {
+    employee: 'custody.fields.employee' | transloco,
+    amount: 'custody.fields.amount' | transloco,
+    outstanding: 'custody.fields.outstanding' | transloco,
+    status: 'custody.fields.status' | transloco,
+    actions: 'custody.fields.actions' | transloco,
+  };
+
+<p class="hint">{{ 'custody.advances.hint' | transloco }}</p>
+<app-data-table
+  [caption]="'custody.tabs.advances' | transloco"
+  [columns]="columns(headers)"
+  [rows]="rows()"
+  [rowKey]="rowKey"
+  [loading]="data.isLoading()"
+  [failed]="!!data.error()"
+  [emptyHeading]="'custody.advances.empty' | transloco"
+  [emptyMessage]="'custody.advances.emptyHint' | transloco"
+  (retry)="data.reload()"
+>
+  <ng-template appCell="employee" [appCellOf]="rows()" let-row>
+    <span class="cell">
+      <span class="strong">{{ row.employeeName }}</span>
+      <small>{{ row.purpose }}</small>
+      <small>{{ date(row.createdAtUtc) }} — {{ row.createdByName }}</small>
+      @for (item of row.settlements; track item.id) {
+        <small>{{ 'custody.advances.settlement' | transloco: settlementText(row, item) }}</small>
+      }
+    </span>
+  </ng-template>
+  <ng-template appCell="status" [appCellOf]="rows()" let-row>
+    <app-badge [tone]="statuses[row.status].tone">
+      {{ 'custody.status.' + statuses[row.status].key | transloco }}
+    </app-badge>
+  </ng-template>
+  <ng-template appCell="actions" [appCellOf]="rows()" let-row>
+    <span class="row-actions">
+      @if (row.canApprove) {
+        <button
+          appButton
+          type="button"
+          size="sm"
+          [disabled]="busy()"
+          (click)="move(row, 'approve')"
+        >
+          {{ 'custody.advances.approve' | transloco }}
+        </button>
+      }
+      @if (row.canIssue) {
+        <button appButton type="button" size="sm" [disabled]="busy()" (click)="move(row, 'issue')">
+          {{ 'custody.advances.issue' | transloco }}
+        </button>
+      }
+      @if (row.canSettle) {
+        <button appButton type="button" size="sm" [disabled]="busy()" (click)="settle(row)">
+          {{ 'custody.advances.settle' | transloco }}
+        </button>
+      }
+      @if (row.canReject) {
+        <button appButton type="button" size="sm" [disabled]="busy()" (click)="move(row, 'reject')">
+          {{ 'custody.advances.reject' | transloco }}
+        </button>
+      }
+    </span>
+  </ng-template>
+</app-data-table>

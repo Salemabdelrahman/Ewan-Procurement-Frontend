@@ -14,6 +14,8 @@ import organizationAr from '../../public/i18n/organization/ar.json';
 import organizationEn from '../../public/i18n/organization/en.json';
 import suppliersAr from '../../public/i18n/suppliers/ar.json';
 import suppliersEn from '../../public/i18n/suppliers/en.json';
+import custodyAr from '../../public/i18n/custody/ar.json';
+import custodyEn from '../../public/i18n/custody/en.json';
 import financeAr from '../../public/i18n/finance/ar.json';
 import financeEn from '../../public/i18n/finance/en.json';
 import inventoryAr from '../../public/i18n/inventory/ar.json';
@@ -54,6 +56,7 @@ export function provideTesting(
             procurement: procurementAr,
             receiving: receivingAr,
             finance: financeAr,
+            custody: custodyAr,
           },
           en: {
             ...en,
@@ -68,6 +71,7 @@ export function provideTesting(
             procurement: procurementEn,
             receiving: receivingEn,
             finance: financeEn,
+            custody: custodyEn,
           },
         },
         translocoConfig: { availableLangs: ['ar', 'en'], defaultLang: lang },

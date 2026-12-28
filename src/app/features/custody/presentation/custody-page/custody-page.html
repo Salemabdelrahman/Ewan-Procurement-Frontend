@@ -1,0 +1,13 @@
+<app-page-header
+  [heading]="'custody.page.title' | transloco"
+  [subheading]="'custody.page.subtitle' | transloco"
+/>
+
+<app-tabs [label]="'custody.page.title' | transloco" [(selected)]="selected">
+  <ng-template appTab="advances" [label]="'custody.tabs.advances' | transloco">
+    <app-advances-tab />
+  </ng-template>
+  <ng-template appTab="assets" [label]="'custody.tabs.assets' | transloco">
+    <app-assets-tab />
+  </ng-template>
+</app-tabs>

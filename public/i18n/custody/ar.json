@@ -1,0 +1,73 @@
+{
+  "page": {
+    "title": "العهد والأصول",
+    "subtitle": "عهد الموظفين النقدية، والأصول الثابتة اللي في عهدتهم"
+  },
+  "tabs": {
+    "advances": "العهد النقدية",
+    "assets": "الأصول الثابتة"
+  },
+  "fields": {
+    "employee": "الموظف",
+    "searchEmployee": "ابحث باسم الموظف",
+    "amount": "المبلغ",
+    "outstanding": "المتبقي",
+    "currency": "العملة",
+    "purpose": "الغرض",
+    "status": "الحالة",
+    "actions": "الإجراءات",
+    "documented": "المصروف بمستندات",
+    "returned": "المردود نقداً",
+    "evidence": "رقم المستند",
+    "product": "المنتج",
+    "receipt": "إذن الاستلام",
+    "serials": "الأرقام التسلسلية المتاحة",
+    "serial": "الرقم التسلسلي",
+    "cost": "التكلفة",
+    "custodian": "المستلم",
+    "newCustodian": "المستلم الجديد",
+    "registeredAt": "تاريخ التسجيل"
+  },
+  "advances": {
+    "add": "طلب عهدة",
+    "hint": "من يطلب لا يعتمد، ومن يعتمد لا يصرف، والموظف لا يعتمد ولا يصرف لنفسه.",
+    "empty": "لا توجد عهد",
+    "emptyHint": "اطلب عهدة لموظف",
+    "chooseEmployee": "اختر الموظف",
+    "approve": "اعتماد",
+    "issue": "صرف العهدة",
+    "settle": "تسوية",
+    "settleHint": "المتبقي على الموظف {{amount}}. سجل المصروف بمستندات و/أو المبلغ المردود.",
+    "reject": "رفض",
+    "rejectMessage": "سيرفض طلب عهدة {{name}}.",
+    "settlement": "تسوية: مصروف {{documented}}، مردود {{returned}}، مستند {{evidence}} — {{name}}"
+  },
+  "status": {
+    "pendingApproval": "بانتظار الاعتماد",
+    "approved": "معتمدة، لم تصرف",
+    "issued": "مصروفة",
+    "partiallySettled": "مسواة جزئياً",
+    "settled": "مسواة",
+    "rejected": "مرفوضة"
+  },
+  "assets": {
+    "waiting": "أصول مستلمة لم تسجل",
+    "noWaiting": "لا توجد أصول منتظرة",
+    "noWaitingHint": "يظهر هنا المنتج من نوع أصل ثابت بعد ترحيل استلامه",
+    "title": "سجل الأصول",
+    "empty": "لا توجد أصول مسجلة",
+    "emptyHint": "سجل الأصل من الجدول الأعلى",
+    "register": "تسجيل أصل",
+    "transfer": "نقل العهدة",
+    "transferHint": "{{product}} ({{serial}}) في عهدة {{name}}"
+  },
+  "toast": {
+    "created": "تم تسجيل طلب العهدة",
+    "approve": "تم اعتماد العهدة",
+    "reject": "تم رفض العهدة",
+    "issue": "تم صرف العهدة",
+    "settled": "تم تسجيل التسوية",
+    "registered": "تم تسجيل الأصل",
+    "transferred": "تم نقل العهدة"
+  }
+}
