@@ -66,8 +66,15 @@
   "dashboard": {
     "welcome": "مرحبًا، {{ name }}",
     "subtitle": "متابعة طلبات الاحتياج والشراء والمخزون",
-    "emptyTitle": "لا توجد مؤشرات بعد",
-    "emptyMessage": "ستظهر هنا الطلبات المعلقة وأوامر الشراء والفواتير المستحقة عند ربط الخدمات."
+    "tiles": {
+      "pendingRequisitions": "طلبات احتياج بانتظار الاعتماد",
+      "overdueApprovals": "موافقات متأخرة",
+      "openPurchaseOrderValue": "قيمة أوامر الشراء المفتوحة",
+      "overduePurchaseOrders": "أوامر شراء متأخرة التوريد",
+      "partiallyReceivedPurchaseOrders": "أوامر مستلمة جزئياً",
+      "dueInvoices": "فواتير حل موعدها",
+      "unsettledAdvances": "عهد لم تسو"
+    }
   },
   "pages": {
     "comingSoon": "هذا القسم قيد التطوير وسيكون متاحًا في إصدار قادم.",

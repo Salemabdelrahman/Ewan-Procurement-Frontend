@@ -4,6 +4,7 @@ import { RouterTestingHarness } from '@angular/router/testing';
 import { AuthGateway } from '@core/auth/auth-gateway';
 import { SessionStore } from '@core/auth/session-store';
 import { ENABLED_RELEASES } from '@core/config/releases';
+import { DashboardGateway } from '@features/dashboard/application/dashboard-gateway';
 import { of } from 'rxjs';
 import { provideTesting } from '../testing/provide-testing';
 import { routes } from './app.routes';
@@ -50,6 +51,7 @@ describe('Application routes', () => {
     TestBed.configureTestingModule({
       providers: [
         ...provideTesting('en', routes),
+        { provide: DashboardGateway, useValue: { figures: () => of() } },
         { provide: AuthGateway, useValue: { logout: () => of(undefined) } },
         { provide: ENABLED_RELEASES, useValue: ['R1'] },
       ],

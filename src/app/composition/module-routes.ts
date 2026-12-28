@@ -80,7 +80,12 @@ const MODULES: readonly ModulePlan[] = [
     release: 'R1',
     load: () => import('@features/custody/custody.routes').then((m) => m.CUSTODY_ROUTES),
   },
-  { path: 'reports', titleKey: 'nav.reporting', release: 'R3' },
+  {
+    path: 'reports',
+    titleKey: 'nav.reporting',
+    release: 'R1',
+    load: () => import('@features/reports/reports.routes').then((m) => m.REPORTS_ROUTES),
+  },
 ];
 
 export const MODULE_ROUTES: Routes = MODULES.map(toRoute);

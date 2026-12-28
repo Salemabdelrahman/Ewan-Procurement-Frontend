@@ -66,8 +66,15 @@
   "dashboard": {
     "welcome": "Welcome, {{ name }}",
     "subtitle": "Follow requisitions, purchasing and stock",
-    "emptyTitle": "No indicators yet",
-    "emptyMessage": "Pending requests, purchase orders and due invoices will appear here once the services are connected."
+    "tiles": {
+      "pendingRequisitions": "Requisitions awaiting approval",
+      "overdueApprovals": "Overdue approvals",
+      "openPurchaseOrderValue": "Open purchase order value",
+      "overduePurchaseOrders": "Late purchase orders",
+      "partiallyReceivedPurchaseOrders": "Partly received orders",
+      "dueInvoices": "Invoices due",
+      "unsettledAdvances": "Unsettled advances"
+    }
   },
   "pages": {
     "comingSoon": "This section is under development and will be available in a coming release.",

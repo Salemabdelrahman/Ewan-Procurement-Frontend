@@ -18,6 +18,10 @@ import { WarehouseGateway } from '@features/warehouses/application/warehouse-gat
 import { WarehouseApiGateway } from '@features/warehouses/infrastructure/warehouse-api-gateway';
 import { CustodyGateway } from '@features/custody/application/custody-gateway';
 import { CustodyApiGateway } from '@features/custody/infrastructure/custody-api-gateway';
+import { DashboardGateway } from '@features/dashboard/application/dashboard-gateway';
+import { DashboardApiGateway } from '@features/dashboard/infrastructure/dashboard-api-gateway';
+import { ReportsGateway } from '@features/reports/application/reports-gateway';
+import { ReportsApiGateway } from '@features/reports/infrastructure/reports-api-gateway';
 import { FinanceGateway } from '@features/finance/application/finance-gateway';
 import { FinanceApiGateway } from '@features/finance/infrastructure/finance-api-gateway';
 import { InventoryGateway } from '@features/inventory/application/inventory-gateway';
@@ -45,4 +49,6 @@ export const GATEWAY_PROVIDERS: Provider[] = [
   { provide: ReceivingGateway, useClass: ReceivingApiGateway },
   { provide: FinanceGateway, useClass: FinanceApiGateway },
   { provide: CustodyGateway, useClass: CustodyApiGateway },
+  { provide: ReportsGateway, useClass: ReportsApiGateway },
+  { provide: DashboardGateway, useClass: DashboardApiGateway },
 ];
