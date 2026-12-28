@@ -1,86 +1,91 @@
-import {
-  BuilderStep,
-  DefinitionInput,
-  NO_SKIP_CONDITION,
-  StepTemplate,
-} from './workflow-admin.model';
+import { ApproverRole, BuilderStep, DefinitionInput, DefinitionStep } from './workflow-admin.model';
 
 export const DEFAULT_SLA_HOURS = 24;
+export const MAXIMUM_SLA_HOURS = 8760;
+export const MAXIMUM_STEPS = 20;
 
-/** The same step twice in a row would ask the same person twice: not allowed. */
-export function hasConsecutiveDuplicates(steps: readonly { templateId: string }[]): boolean {
-  return steps.some((step, index) => index > 0 && step.templateId === steps[index - 1].templateId);
-}
+export type BuilderProblem = 'noSteps' | 'name' | 'role' | 'quorum' | 'sla' | 'allConditional';
 
-export function canAppend(steps: readonly BuilderStep[], template: StepTemplate): boolean {
-  return steps.at(-1)?.templateId !== template.id;
-}
-
-export function newStep(template: StepTemplate, key: string): BuilderStep {
+export function newStep(key: string): BuilderStep {
   return {
     key,
-    templateId: template.id,
-    name: template.name,
-    executionMode: template.executionMode,
+    name: '',
+    role: null,
+    requiredApprovals: 1,
     slaHours: DEFAULT_SLA_HOURS,
-    mandatory: true,
-    skipConditionId: NO_SKIP_CONDITION,
-    targetUnitIds: [],
+    minimumAmount: null,
   };
 }
 
-/** Moves a step; returns `null` when the new order would put the same step twice in a row. */
+export function toBuilderStep(step: DefinitionStep, key: string): BuilderStep {
+  return {
+    key,
+    name: step.name,
+    role: step.role,
+    requiredApprovals: step.requiredApprovals,
+    slaHours: step.slaHours,
+    minimumAmount: step.minimumAmount,
+  };
+}
+
 export function moveStep(
   steps: readonly BuilderStep[],
   from: number,
   to: number,
-): BuilderStep[] | null {
+): readonly BuilderStep[] {
   const next = [...steps];
   const [moved] = next.splice(from, 1);
   next.splice(to, 0, moved);
-  return hasConsecutiveDuplicates(next) ? null : next;
+  return next;
 }
 
-/** Removing a step can bring two equal steps together; that removal is refused too. */
-export function removeStep(steps: readonly BuilderStep[], index: number): BuilderStep[] | null {
-  const next = steps.filter((_, position) => position !== index);
-  return hasConsecutiveDuplicates(next) ? null : next;
-}
-
-export type BuilderProblem = 'noSteps' | 'consecutive' | 'sla' | 'units';
-
-/** First reason the workflow cannot be saved yet, or `null`. */
-export function builderProblem(steps: readonly BuilderStep[]): BuilderProblem | null {
+export function builderProblem(
+  steps: readonly BuilderStep[],
+  roles: readonly ApproverRole[],
+): BuilderProblem | null {
   if (!steps.length) {
     return 'noSteps';
   }
-  if (hasConsecutiveDuplicates(steps)) {
-    return 'consecutive';
+  if (steps.some((step) => !step.name.trim())) {
+    return 'name';
   }
-  if (steps.some((step) => !step.slaHours || step.slaHours < 1)) {
+  if (steps.some((step) => !step.role)) {
+    return 'role';
+  }
+  const approvers = new Map(roles.map((role) => [role.name, role.approvers.length]));
+  if (
+    steps.some(
+      (step) =>
+        !step.requiredApprovals ||
+        step.requiredApprovals < 1 ||
+        step.requiredApprovals > (approvers.get(step.role ?? '') ?? 0),
+    )
+  ) {
+    return 'quorum';
+  }
+  if (
+    steps.some((step) => !step.slaHours || step.slaHours < 1 || step.slaHours > MAXIMUM_SLA_HOURS)
+  ) {
     return 'sla';
   }
-  if (steps.some((step) => step.executionMode === 'units' && !step.targetUnitIds.length)) {
-    return 'units';
-  }
-  return null;
+  return steps.every((step) => step.minimumAmount !== null) ? 'allConditional' : null;
 }
 
 export function toDefinitionInput(
-  header: { code: string; name: string; description: string },
+  documentType: string,
+  name: string,
   steps: readonly BuilderStep[],
 ): DefinitionInput {
   return {
-    code: header.code.trim(),
-    name: header.name.trim(),
-    description: header.description.trim(),
+    documentType,
+    name: name.trim(),
     steps: steps.map((step, index) => ({
-      templateId: step.templateId,
       order: index + 1,
+      name: step.name.trim(),
+      role: step.role ?? '',
+      requiredApprovals: step.requiredApprovals ?? 1,
       slaHours: step.slaHours ?? DEFAULT_SLA_HOURS,
-      mandatory: step.mandatory,
-      skipConditionId: step.skipConditionId,
-      targetUnitIds: step.executionMode === 'units' ? step.targetUnitIds : [],
+      minimumAmount: step.minimumAmount,
     })),
   };
 }

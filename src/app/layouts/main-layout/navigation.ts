@@ -71,7 +71,6 @@ export const NAVIGATION: readonly NavGroup[] = [
         icon: 'network',
         path: '/approvals/definitions',
         release: 'R1',
-        permission: 'admin.workflows',
       },
     ],
   },

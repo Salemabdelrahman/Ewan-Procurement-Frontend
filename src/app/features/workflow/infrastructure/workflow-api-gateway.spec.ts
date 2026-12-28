@@ -1,142 +1,112 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { WORKFLOW_API_URL } from '@core/config/workflow-api-url.token';
-import { HANDLE_ERROR_LOCALLY, IDEMPOTENCY_KEY } from '@core/http/http-context';
 import { firstValueFrom } from 'rxjs';
 import { provideTesting } from '../../../../testing/provide-testing';
-import { WorkflowApiGateway } from './workflow-api-gateway';
-import { WorkflowTaskDto } from './workflow.dto';
+import { ApprovalInboxApiGateway } from './approval-inbox-api-gateway';
+import { WorkflowAdminApiGateway } from './workflow-admin-api-gateway';
+import { toSteps } from './workflow.mapper';
 
-const BASE = 'https://api.test/v1/workflow';
-const TASK: WorkflowTaskDto = {
-  id: 't1',
+const TASK = {
+  taskId: 't1',
   instanceId: 'i1',
-  documentId: 'doc-1',
-  definitionId: 'def',
-  stepId: 'manager',
-  stepNameAr: 'اعتماد المدير',
-  stepNameEn: 'Manager approval',
+  documentType: 'PurchaseRequisition',
+  documentId: 'd1',
+  documentVersion: 3,
+  documentNumber: 'PR-1',
+  requesterName: 'Ali',
+  amount: 500,
+  stepName: 'Manager',
+  delegatedForName: null,
+  startedAtUtc: '2026-12-01T09:00:00',
+  dueAtUtc: '2026-12-02T09:00:00',
+  canReassign: true,
 };
 
-describe('WorkflowApiGateway', () => {
-  let gateway: WorkflowApiGateway;
-  let backend: HttpTestingController;
-
+describe('workflow adapters', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [
-        ...provideTesting('ar'),
         provideHttpClient(),
         provideHttpClientTesting(),
-        WorkflowApiGateway,
-        { provide: WORKFLOW_API_URL, useValue: 'https://api.test/v1/' },
+        provideTesting(),
+        ApprovalInboxApiGateway,
+        WorkflowAdminApiGateway,
       ],
     });
-    gateway = TestBed.inject(WorkflowApiGateway);
-    backend = TestBed.inject(HttpTestingController);
   });
 
-  afterEach(() => backend.verify());
+  const http = () => TestBed.inject(HttpTestingController);
 
-  it('has no definition endpoint yet', async () => {
-    await expect(firstValueFrom(gateway.definition('Requisition'))).rejects.toMatchObject({
-      kind: 'unavailable',
-    });
+  it('decides with the document version the task was read with', async () => {
+    const gateway = TestBed.inject(ApprovalInboxApiGateway);
+    const pending = firstValueFrom(gateway.pending());
+    http().expectOne('/api/v1/workflow/tasks/my').flush([TASK]);
+    const [request] = await pending;
+
+    expect(request.number).toBe('PR-1');
+    expect(request.createdAt).toBe('2026-12-01T09:00:00Z');
+
+    gateway.decide(request, 'return', 'fix it').subscribe();
+    const call = http().expectOne('/api/v1/workflow/tasks/t1/return');
+    expect(call.request.body).toEqual({ documentVersion: 3, comment: 'fix it' });
   });
 
-  it('turns the user task of a document into its stage with the three decisions', async () => {
-    const result = firstValueFrom(gateway.currentStage('doc-1'));
-    backend.expectOne(`${BASE}/tasks/my`).flush({ items: [TASK] });
-    const stage = await result;
-    expect(stage).toMatchObject({ id: 'manager', definitionId: 'def', nameAr: 'اعتماد المدير' });
-    expect(stage.actions.map((action) => [action.id, action.commentRequired])).toEqual([
-      ['approve', false],
-      ['return', true],
-      ['reject', true],
-    ]);
-  });
-
-  it('offers only the decisions the task allows, and none without a task', async () => {
-    const limited = firstValueFrom(gateway.currentStage('doc-1'));
-    backend.expectOne(`${BASE}/tasks/my`).flush([{ ...TASK, allowedDecisions: ['approve'] }]);
-    expect((await limited).actions.map((action) => action.id)).toEqual(['approve']);
-
-    const none = firstValueFrom(gateway.currentStage('doc-9'));
-    backend.expectOne(`${BASE}/tasks/my`).flush([TASK]);
-    expect((await none).actions).toEqual([]);
-  });
-
-  it('reads the history of the instance behind the document', async () => {
-    const result = firstValueFrom(gateway.history('doc-1'));
-    backend.expectOne(`${BASE}/tasks/my`).flush([TASK]);
-    backend.expectOne(`${BASE}/instances/i1/history`).flush([
-      {
-        id: 'h1',
-        action: 'return',
-        stepNameAr: 'المدير',
-        actorName: 'سارة',
-        onBehalfOfName: 'خالد',
-        comment: 'المواصفات',
-        occurredAtUtc: '2026-11-20T08:00:00Z',
-      },
-    ]);
-    expect(await result).toEqual([
-      {
-        id: 'h1',
-        kind: 'return',
-        actionLabel: undefined,
-        stage: 'المدير',
-        actor: 'سارة',
-        onBehalfOf: 'خالد',
-        comment: 'المواصفات',
-        occurredAt: '2026-11-20T08:00:00Z',
-      },
-    ]);
-  });
-
-  it('decides each task once and reports the refused ones without stopping', async () => {
-    const result = firstValueFrom(
-      gateway.decide({
-        entities: [
-          { id: 'doc-1', code: 'PR-1' },
-          { id: 'doc-2', code: 'PR-2' },
-          { id: 'doc-3', code: 'PR-3' },
+  it('saves a workflow as published with its amount condition', () => {
+    TestBed.inject(WorkflowAdminApiGateway)
+      .save({
+        documentType: 'PurchaseOrder',
+        name: 'Orders',
+        steps: [
+          {
+            order: 1,
+            name: 'Finance',
+            role: 'Finance',
+            requiredApprovals: 2,
+            slaHours: 24,
+            minimumAmount: 1000,
+          },
         ],
-        stageId: 'manager',
-        actionId: 'reject',
-        comment: 'السعر',
-        requestId: 'req',
-      }),
-    );
-    backend.expectOne(`${BASE}/tasks/my`).flush([TASK, { ...TASK, id: 't2', documentId: 'doc-2' }]);
+      })
+      .subscribe();
 
-    const first = backend.expectOne(`${BASE}/tasks/t1/reject`);
-    expect(first.request.body).toEqual({ comment: 'السعر' });
-    expect(first.request.context.get(IDEMPOTENCY_KEY)).toBe('req:doc-1');
-    expect(first.request.context.get(HANDLE_ERROR_LOCALLY)).toBe(true);
-    first.flush(null);
-    backend
-      .expectOne(`${BASE}/tasks/t2/reject`)
-      .flush({ errorCode: 'INVALID_DOCUMENT_STATE' }, { status: 409, statusText: 'x' });
-
-    expect(await result).toEqual([
-      { entityId: 'doc-1', code: 'PR-1', changed: true },
-      { entityId: 'doc-2', code: 'PR-2', changed: false },
-      { entityId: 'doc-3', code: 'PR-3', changed: false },
-    ]);
+    const call = http().expectOne('/api/v1/workflow/definitions');
+    expect(call.request.body.publish).toBe(true);
+    expect(call.request.body.steps[0]).toMatchObject({
+      approverRole: 'Finance',
+      conditions: [{ type: 1, value: '1000' }],
+    });
   });
 
-  it('refuses an action that is not a task decision', async () => {
-    const command = {
-      entities: [{ id: 'doc-1', code: 'PR-1' }],
-      stageId: 's',
-      actionId: 'confirm-budget',
-      comment: '',
-      requestId: 'r',
-    };
-    await expect(firstValueFrom(gateway.decide(command))).rejects.toMatchObject({
-      code: 'INVALID_TRANSITION',
-    });
+  it('shows a step as approved once its quorum is reached', () => {
+    const steps = toSteps(
+      {
+        instanceId: 'i1',
+        documentVersion: 1,
+        status: 1,
+        history: [],
+        steps: [
+          {
+            order: 1,
+            name: 'Committee',
+            requiredApprovals: 1,
+            tasks: [
+              { id: 'a', assigneeName: 'Mona', status: 3, actedAtUtc: '2026-12-01T10:00:00' },
+              { id: 'b', assigneeName: 'Karim', status: 6, actedAtUtc: null },
+            ],
+          },
+          {
+            order: 2,
+            name: 'Director',
+            requiredApprovals: 1,
+            tasks: [{ id: 'c', assigneeName: 'Sara', status: 2, actedAtUtc: null }],
+          },
+        ],
+      },
+      'en',
+    );
+
+    expect(steps.map((item) => item.state)).toEqual(['approved', 'pending']);
+    expect(steps[0].actor).toBe('Mona');
   });
 });

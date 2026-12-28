@@ -65,7 +65,6 @@ export class MockAuthGateway extends AuthGateway {
         permissions: [
           'requisitions.create',
           'requisitions.approve',
-          'admin.workflows',
           'admin.organization',
           'admin.companyAccess',
         ],

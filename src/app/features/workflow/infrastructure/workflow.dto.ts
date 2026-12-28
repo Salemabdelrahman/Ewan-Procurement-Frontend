@@ -1,61 +1,119 @@
-/**
- * Shapes of the procurement Workflow API (roadmap, Phase 3).
- * TODO: the roadmap lists the endpoints but not the payloads. Every field here is an assumption
- * to confirm with the backend; only this file and workflow.mapper.ts change when they are known.
- */
-
-/** Decisions available on a task. TODO: confirm the names the API uses. */
-export type TaskDecisionDto = 'approve' | 'reject' | 'return';
-
-/** One item of `GET /workflow/tasks/my`. */
-export interface WorkflowTaskDto {
-  readonly id: string;
+export interface TaskDto {
+  readonly taskId: string;
   readonly instanceId: string;
-  /** Id of the document (requisition, purchase order, ...) the task is about. */
+  readonly documentType: string;
   readonly documentId: string;
-  readonly documentNumber?: string | null;
-  readonly definitionId?: string | null;
-  readonly stepId?: string | null;
-  readonly stepNameAr?: string | null;
-  readonly stepNameEn?: string | null;
-  /** TODO: if the API does not send it, all three decisions are offered and the server decides. */
-  readonly allowedDecisions?: readonly TaskDecisionDto[] | null;
-  /** TODO: confirm whether a reason is required for approve as well. */
-  readonly commentRequiredFor?: readonly TaskDecisionDto[] | null;
-  // TODO: fields used by the pending requests screen; confirm names with the backend.
-  readonly documentTypeName?: string | null;
-  readonly requesterName?: string | null;
-  readonly unitId?: string | null;
-  readonly unitName?: string | null;
-  readonly stepStatusName?: string | null;
-  readonly createdAtUtc?: string | null;
-  readonly dueAtUtc?: string | null;
-  /** True for managers, who may hand the task to someone else in their unit. */
-  readonly canDelegate?: boolean | null;
-  /** False when the step may only be approved. Missing means it can be rejected. */
-  readonly canReject?: boolean | null;
+  readonly documentVersion: number;
+  readonly documentNumber: string | null;
+  readonly requesterName: string;
+  readonly amount: number | null;
+  readonly stepName: string;
+  readonly delegatedForName: string | null;
+  readonly startedAtUtc: string;
+  readonly dueAtUtc: string;
+  readonly canReassign: boolean;
 }
 
-/** TODO: confirm whether `tasks/my` is paged (`{ items }`) or a plain array. Both are accepted. */
-export type MyTasksResponseDto =
-  readonly WorkflowTaskDto[] | { readonly items: readonly WorkflowTaskDto[] };
-
-/** Body of `POST /workflow/tasks/{id}/approve|reject|return`. TODO: confirm field names. */
-export interface TaskDecisionRequestDto {
-  readonly comment: string;
-}
-
-/** One item of `GET /workflow/instances/{id}/history`. */
-export interface HistoryEntryDto {
+export interface ProgressTaskDto {
   readonly id: string;
-  /** TODO: confirm the action codes; unknown ones are shown with their name only. */
-  readonly action: string;
-  readonly actionNameAr?: string | null;
-  readonly actionNameEn?: string | null;
-  readonly stepNameAr?: string | null;
-  readonly stepNameEn?: string | null;
+  readonly assigneeName: string;
+  readonly status: number;
+  readonly actedAtUtc: string | null;
+}
+
+export interface ProgressStepDto {
+  readonly order: number;
+  readonly name: string;
+  readonly requiredApprovals: number;
+  readonly tasks: readonly ProgressTaskDto[];
+}
+
+export interface ProgressEntryDto {
+  readonly id: string;
+  readonly taskId: string | null;
+  readonly action: number | null;
   readonly actorName: string;
-  readonly onBehalfOfName?: string | null;
-  readonly comment?: string | null;
+  readonly onBehalfOfName: string | null;
+  readonly targetName: string | null;
+  readonly stepName: string | null;
+  readonly comment: string | null;
   readonly occurredAtUtc: string;
+}
+
+export interface ProgressDto {
+  readonly instanceId: string;
+  readonly documentVersion: number;
+  readonly status: number;
+  readonly steps: readonly ProgressStepDto[];
+  readonly history: readonly ProgressEntryDto[];
+}
+
+export interface DocumentLineDto {
+  readonly productCode: string;
+  readonly productNameAr: string;
+  readonly productNameEn: string;
+  readonly unitNameAr: string;
+  readonly unitNameEn: string;
+  readonly quantity: number;
+  readonly unitPrice: number | null;
+}
+
+export interface TaskDetailsDto {
+  readonly task: TaskDto;
+  readonly document: {
+    readonly purpose: string | null;
+    readonly warehouseName: string | null;
+    readonly supplierName: string | null;
+    readonly currencyCode: string | null;
+    readonly amount: number | null;
+    readonly lines: readonly DocumentLineDto[];
+  };
+  readonly progress: ProgressDto;
+}
+
+export interface PersonDto {
+  readonly id: string;
+  readonly name: string;
+  readonly userName: string;
+}
+
+export interface DelegationDto {
+  readonly id: string;
+  readonly delegatorName: string;
+  readonly delegateName: string;
+  readonly effectiveFromUtc: string;
+  readonly effectiveToUtc: string;
+  readonly mine: boolean;
+}
+
+export interface RoleDto {
+  readonly name: string;
+  readonly approvers: readonly PersonDto[];
+}
+
+export interface DefinitionSummaryDto {
+  readonly id: string;
+  readonly documentType: string;
+  readonly name: string;
+  readonly versionCount: number;
+  readonly effectiveVersionNumber: number | null;
+}
+
+export interface DefinitionDto {
+  readonly id: string;
+  readonly documentType: string;
+  readonly name: string;
+  readonly versions: readonly {
+    readonly versionNumber: number;
+    readonly status: number;
+    readonly effectiveToUtc: string | null;
+    readonly steps: readonly {
+      readonly order: number;
+      readonly name: string;
+      readonly approverRole: string;
+      readonly requiredApprovals: number;
+      readonly slaHours: number;
+      readonly conditions: readonly { readonly type: number; readonly value: string }[];
+    }[];
+  }[];
 }

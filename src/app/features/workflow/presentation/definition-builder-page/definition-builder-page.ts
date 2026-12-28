@@ -1,37 +1,39 @@
 import { CdkDrag, CdkDragDrop, CdkDragHandle, CdkDropList } from '@angular/cdk/drag-drop';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, input, linkedSignal, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
-import { form, FormField, minError, required } from '@angular/forms/signals';
-import { Router } from '@angular/router';
-import { TranslocoPipe } from '@jsverse/transloco';
+import { Router, RouterLink } from '@angular/router';
 import { HasUnsavedChanges } from '@core/auth/guards';
+import { mapHttpError } from '@core/errors/map-http-error';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Alert } from '@shared/ui/alert/alert';
 import { Button } from '@shared/ui/button/button';
 import { IconButton } from '@shared/ui/button/icon-button/icon-button';
 import { Card } from '@shared/ui/card/card';
-import { Checkbox } from '@shared/ui/forms/checkbox/checkbox';
 import { NumberInput } from '@shared/ui/forms/number-input/number-input';
 import { Option } from '@shared/ui/forms/option';
 import { Select } from '@shared/ui/forms/select/select';
 import { TextInput } from '@shared/ui/forms/text-input/text-input';
 import { Icon } from '@shared/ui/icon/icon';
 import { PageHeader } from '@shared/ui/page-header/page-header';
+import { Spinner } from '@shared/ui/spinner/spinner';
 import { EmptyState } from '@shared/ui/state/empty-state/empty-state';
+import { ErrorState } from '@shared/ui/state/error-state/error-state';
 import { ToastService } from '@shared/ui/toast/toast-service';
 import { uuid } from '@shared/utils/uuid';
-import { firstValueFrom } from 'rxjs';
+import { firstValueFrom, forkJoin, map, of, switchMap } from 'rxjs';
 import { WorkflowAdminGateway } from '../../application/workflow-admin-gateway';
 import {
   builderProblem,
-  canAppend,
+  MAXIMUM_STEPS,
   moveStep,
   newStep,
-  removeStep,
+  toBuilderStep,
   toDefinitionInput,
 } from '../../domain/builder-rules';
-import { BuilderStep, StepTemplate } from '../../domain/workflow-admin.model';
+import { documentTypeKey } from '../../domain/document-type';
+import { BuilderStep } from '../../domain/workflow-admin.model';
+import { FailureMessage, toFailureMessage } from '../failure-message';
 
-/** Builds a workflow: pick steps, order them by dragging, set time limit, condition and units. */
 @Component({
   selector: 'app-definition-builder-page',
   imports: [
@@ -41,14 +43,15 @@ import { BuilderStep, StepTemplate } from '../../domain/workflow-admin.model';
     CdkDrag,
     CdkDragHandle,
     CdkDropList,
-    Checkbox,
     EmptyState,
-    FormField,
+    ErrorState,
     Icon,
     IconButton,
     NumberInput,
     PageHeader,
+    RouterLink,
     Select,
+    Spinner,
     TextInput,
     TranslocoPipe,
   ],
@@ -56,105 +59,103 @@ import { BuilderStep, StepTemplate } from '../../domain/workflow-admin.model';
   styleUrls: ['../styles/workflow-page.scss', './definition-builder-page.scss'],
 })
 export class DefinitionBuilderPage implements HasUnsavedChanges {
+  readonly type = input('');
+
   private readonly gateway = inject(WorkflowAdminGateway);
   private readonly toasts = inject(ToastService);
   private readonly router = inject(Router);
 
-  protected readonly templates = rxResource({ stream: () => this.gateway.stepTemplates() });
-  protected readonly conditions = rxResource({ stream: () => this.gateway.skipConditions() });
-  protected readonly units = rxResource({ stream: () => this.gateway.units() });
-  protected readonly conditionOptions = computed<Option<string>[]>(() =>
-    (this.conditions.value() ?? []).map((condition) => ({
-      value: condition.id,
-      label: condition.name,
+  protected readonly typeKey = computed(() => documentTypeKey(this.type()));
+  protected readonly data = rxResource({
+    params: () => this.type(),
+    stream: ({ params }) =>
+      forkJoin({
+        roles: this.gateway.roles(),
+        current: this.gateway.definitions().pipe(
+          map((items) => items.find((item) => item.documentType === params)),
+          switchMap((item) => (item ? this.gateway.definition(item.id) : of(null))),
+        ),
+      }),
+  });
+  protected readonly roles = computed(() => (this.data.hasValue() ? this.data.value().roles : []));
+  protected readonly roleOptions = computed<Option<string>[]>(() =>
+    this.roles().map((role) => ({
+      value: role.name,
+      label: role.name,
+      description: role.approvers.join('، '),
     })),
   );
-
-  protected readonly header = form(signal({ code: '', name: '', description: '' }), (path) => {
-    required(path.code);
-    required(path.name);
-  });
-  protected readonly steps = signal<readonly BuilderStep[]>([]);
-  protected readonly problem = computed(() => builderProblem(this.steps()));
-  protected readonly blocked = signal<string | null>(null);
+  protected readonly existing = computed(() =>
+    this.data.hasValue() ? this.data.value().current : null,
+  );
+  protected readonly name = linkedSignal(() => this.existing()?.name ?? '');
+  protected readonly steps = linkedSignal<readonly BuilderStep[]>(
+    () => this.existing()?.steps.map((step) => toBuilderStep(step, uuid())) ?? [],
+  );
+  protected readonly maximumSteps = MAXIMUM_STEPS;
+  protected readonly problem = computed(() => builderProblem(this.steps(), this.roles()));
+  protected readonly failure = signal<FailureMessage | null>(null);
   protected readonly saving = signal(false);
-  private saved = false;
+  private readonly changed = signal(false);
 
   hasUnsavedChanges(): boolean {
-    const { code, name, description } = this.header().value();
-    return !this.saved && (this.steps().length > 0 || !!(code || name || description));
+    return this.changed();
   }
 
-  /** The step fields are not a signal form, so the time-limit error is built by hand. */
-  protected slaErrors(step: BuilderStep) {
-    return step.slaHours && step.slaHours >= 1 ? [] : [minError(1)];
-  }
-
-  protected canAdd(template: StepTemplate): boolean {
-    return canAppend(this.steps(), template);
-  }
-
-  protected add(template: StepTemplate): void {
-    if (this.canAdd(template)) {
-      this.steps.update((steps) => [...steps, newStep(template, uuid())]);
-      this.blocked.set(null);
+  protected rename(value: string): void {
+    if (value !== this.name()) {
+      this.name.set(value);
+      this.changed.set(true);
     }
   }
 
+  protected add(): void {
+    this.update([...this.steps(), newStep(uuid())]);
+  }
+
   protected remove(index: number): void {
-    const next = removeStep(this.steps(), index);
-    this.apply(next);
+    this.update(this.steps().filter((_, position) => position !== index));
   }
 
   protected drop(event: CdkDragDrop<readonly BuilderStep[]>): void {
     if (event.previousIndex !== event.currentIndex) {
-      this.apply(moveStep(this.steps(), event.previousIndex, event.currentIndex));
+      this.update(moveStep(this.steps(), event.previousIndex, event.currentIndex));
     }
   }
 
   protected patch(index: number, change: Partial<BuilderStep>): void {
-    this.steps.update((steps) =>
-      steps.map((step, position) => (position === index ? { ...step, ...change } : step)),
+    const step = this.steps()[index];
+    if (Object.entries(change).every(([key, value]) => step[key as keyof BuilderStep] === value)) {
+      return;
+    }
+    this.update(
+      this.steps().map((item, position) => (position === index ? { ...item, ...change } : item)),
     );
   }
 
-  protected toggleUnit(index: number, unitId: string, selected: boolean): void {
-    const step = this.steps()[index];
-    const ids = new Set(step.targetUnitIds);
-    if (selected) {
-      ids.add(unitId);
-    } else {
-      ids.delete(unitId);
-    }
-    this.patch(index, { targetUnitIds: [...ids] });
-  }
-
   protected async save(): Promise<void> {
-    this.header().markAsTouched();
-    if (this.header().invalid() || this.problem()) {
+    if (!this.name().trim() || this.problem()) {
       return;
     }
     this.saving.set(true);
+    this.failure.set(null);
     try {
       await firstValueFrom(
-        this.gateway.createDefinition(toDefinitionInput(this.header().value(), this.steps())),
+        this.gateway.save(toDefinitionInput(this.type(), this.name(), this.steps())),
       );
-      this.saved = true;
+      this.changed.set(false);
       this.toasts.success('approvals.builder.saved');
       await this.router.navigate(['/approvals/definitions']);
-    } catch {
-      this.toasts.error('approvals.builder.saveFailed');
+    } catch (error) {
+      this.failure.set(toFailureMessage(mapHttpError(error)));
     } finally {
       this.saving.set(false);
     }
   }
 
-  private apply(next: BuilderStep[] | null): void {
-    if (next) {
-      this.steps.set(next);
-      this.blocked.set(null);
-    } else {
-      this.blocked.set('approvals.builder.problems.consecutive');
-    }
+  private update(steps: readonly BuilderStep[]): void {
+    this.steps.set(steps);
+    this.changed.set(true);
+    this.failure.set(null);
   }
 }

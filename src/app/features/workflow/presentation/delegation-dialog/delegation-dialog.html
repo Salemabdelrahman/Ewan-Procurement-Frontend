@@ -1,0 +1,67 @@
+<app-dialog-shell icon="user" [heading]="'approvals.delegation.title' | transloco">
+  <p class="hint">{{ 'approvals.delegation.hint' | transloco }}</p>
+
+  @if (failure(); as message) {
+    <app-alert tone="danger">{{ message.text ?? (message.key | transloco) }}</app-alert>
+  }
+
+  <ul class="list">
+    @for (item of rows(); track item.id) {
+      <li>
+        <span>
+          <strong>
+            {{
+              (item.mine ? 'approvals.delegation.to' : 'approvals.delegation.from')
+                | transloco: { name: item.mine ? item.delegateName : item.delegatorName }
+            }}
+          </strong>
+          <small class="u-numeric u-ltr">{{ item.fromDay }} → {{ item.toDay }}</small>
+        </span>
+        @if (item.mine) {
+          <button appButton type="button" [disabled]="saving()" (click)="revoke(item.id)">
+            {{ 'approvals.delegation.revoke' | transloco }}
+          </button>
+        }
+      </li>
+    } @empty {
+      <li class="empty">{{ 'approvals.delegation.empty' | transloco }}</li>
+    }
+  </ul>
+
+  <form class="form" [id]="formId" [formRoot]="form">
+    <app-select
+      [label]="'approvals.delegation.person' | transloco"
+      [options]="options()"
+      [loading]="people.isLoading()"
+      [formField]="form.delegateId"
+    />
+    <div class="row">
+      <app-date-input
+        [label]="'approvals.delegation.start' | transloco"
+        [earliest]="today"
+        [formField]="form.from"
+      />
+      <app-date-input
+        [label]="'approvals.delegation.end' | transloco"
+        [earliest]="today"
+        [formField]="form.to"
+      />
+    </div>
+  </form>
+
+  <ng-container dialogActions>
+    <button appButton type="button" (click)="ref.close()">
+      {{ 'common.close' | transloco }}
+    </button>
+    <button
+      appButton
+      type="submit"
+      variant="primary"
+      icon="check"
+      [attr.form]="formId"
+      [loading]="saving()"
+    >
+      {{ 'approvals.delegation.add' | transloco }}
+    </button>
+  </ng-container>
+</app-dialog-shell>

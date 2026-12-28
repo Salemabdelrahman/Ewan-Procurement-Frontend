@@ -1,94 +1,118 @@
+import { WorkflowActionKind, WorkflowHistoryEntry } from '@shared/business/workflow/workflow.model';
 import {
-  localName,
-  WorkflowAction,
-  WorkflowActionKind,
-  WorkflowHistoryEntry,
-  WorkflowStage,
-} from '@shared/business/workflow/workflow.model';
-import {
-  HistoryEntryDto,
-  MyTasksResponseDto,
-  TaskDecisionDto,
-  WorkflowTaskDto,
-} from './workflow.dto';
+  WorkflowStepProgress,
+  WorkflowStepState,
+  WorkflowStepTask,
+} from '@shared/business/workflow/workflow-progress.model';
+import { ProgressDto, ProgressEntryDto, ProgressStepDto, TaskDto } from './workflow.dto';
+import { PendingRequest } from '../domain/pending-request.model';
 
-export const TASK_DECISIONS: readonly TaskDecisionDto[] = ['approve', 'return', 'reject'];
+const TASK_APPROVED = 3;
+const TASK_REJECTED = 4;
+const TASK_RETURNED = 5;
+const TASK_CANCELLED = 6;
+const INSTANCE_RUNNING = 1;
 
-const DECISION_NAMES: Readonly<Record<TaskDecisionDto, { nameAr: string; nameEn: string }>> = {
-  approve: { nameAr: 'اعتماد', nameEn: 'Approve' },
-  return: { nameAr: 'إرجاع للتصحيح', nameEn: 'Return for correction' },
-  reject: { nameAr: 'رفض', nameEn: 'Reject' },
+const ACTION_KINDS: Readonly<Record<number, WorkflowActionKind>> = {
+  1: 'approve',
+  2: 'reject',
+  3: 'return',
+  4: 'cancel',
+  5: 'delegate',
 };
 
-const KNOWN_KINDS = new Set<string>([
-  'submit',
-  'approve',
-  'reject',
-  'return',
-  'resubmit',
-  'cancel',
-  'delegate',
-  'escalate',
-]);
-
-export function isTaskDecision(value: string): value is TaskDecisionDto {
-  return (TASK_DECISIONS as readonly string[]).includes(value);
+export function asUtc(value: string): string {
+  return /(z|[+-]\d{2}:?\d{2})$/i.test(value) ? value : `${value}Z`;
 }
 
-export function toTasks(response: MyTasksResponseDto): readonly WorkflowTaskDto[] {
-  return Array.isArray(response) ? response : (response as { items: WorkflowTaskDto[] }).items;
-}
-
-/** The task of the current user becomes the "current stage" of its document. */
-export function toStage(task: WorkflowTaskDto): WorkflowStage {
-  const stageId = task.stepId ?? task.id;
-  const allowed = task.allowedDecisions?.length ? task.allowedDecisions : TASK_DECISIONS;
+export function toPendingRequest(dto: TaskDto): PendingRequest {
   return {
-    id: stageId,
-    definitionId: task.definitionId ?? task.instanceId,
-    nameAr: task.stepNameAr ?? '',
-    nameEn: task.stepNameEn ?? '',
-    statusId: null,
-    workflowStatusId: null,
-    actions: TASK_DECISIONS.filter((decision) => allowed.includes(decision)).map(
-      (decision): WorkflowAction => ({
-        id: decision,
-        stageId,
-        kind: decision,
-        ...DECISION_NAMES[decision],
-        // Without information from the API: a reason for reject and return, as the roadmap asks.
-        commentRequired: task.commentRequiredFor
-          ? task.commentRequiredFor.includes(decision)
-          : decision !== 'approve',
-      }),
-    ),
+    id: dto.taskId,
+    documentId: dto.documentId,
+    documentType: dto.documentType,
+    documentVersion: dto.documentVersion,
+    number: dto.documentNumber ?? dto.documentId.slice(0, 8),
+    requesterName: dto.requesterName,
+    amount: dto.amount,
+    stepName: dto.stepName,
+    createdAt: asUtc(dto.startedAtUtc),
+    dueAt: asUtc(dto.dueAtUtc),
+    onBehalfOfName: dto.delegatedForName,
+    canReassign: dto.canReassign,
   };
 }
 
-/** A document without a task for this user: nothing to decide. */
-export function emptyStage(entityId: string): WorkflowStage {
+export function toSteps(dto: ProgressDto, language: string): readonly WorkflowStepProgress[] {
+  return dto.steps.map((step) => toStep(step, dto, language === 'en'));
+}
+
+export function toHistory(dto: ProgressDto, language: string): readonly WorkflowHistoryEntry[] {
+  return dto.history.map((entry) => toEntry(entry, language === 'en'));
+}
+
+function toStep(step: ProgressStepDto, dto: ProgressDto, english: boolean): WorkflowStepProgress {
+  const comments = new Map(
+    dto.history
+      .filter((entry) => entry.taskId && entry.action !== 5 && entry.comment)
+      .map((entry) => [entry.taskId, entry.comment ?? undefined]),
+  );
+  const tasks = step.tasks
+    .filter((task) => task.status !== TASK_CANCELLED)
+    .map((task): WorkflowStepTask => ({
+      id: task.id,
+      assignee: task.assigneeName,
+      state:
+        task.status === TASK_APPROVED
+          ? 'completed'
+          : task.status === TASK_REJECTED || task.status === TASK_RETURNED
+            ? 'rejected'
+            : 'pending',
+      actedAt: task.actedAtUtc ? asUtc(task.actedAtUtc) : undefined,
+      comment: comments.get(task.id),
+    }));
+  const state = stepState(step, dto.status);
+  const acted = tasks.filter((task) => task.actedAt);
+  const last = acted.sort((a, b) => (a.actedAt ?? '').localeCompare(b.actedAt ?? '')).at(-1);
+  const returned = step.tasks.some((task) => task.status === TASK_RETURNED);
   return {
-    id: entityId,
-    definitionId: entityId,
-    nameAr: '',
-    nameEn: '',
-    statusId: null,
-    workflowStatusId: null,
-    actions: [],
+    id: String(step.order),
+    name: step.name,
+    state,
+    statusLabel: returned ? (english ? 'Returned' : 'أُعيد للتعديل') : undefined,
+    actor: tasks.length === 1 ? tasks[0].assignee : last?.assignee,
+    actedAt: last?.actedAt,
+    comment: tasks.length === 1 ? tasks[0].comment : undefined,
+    parallel: tasks.length > 1,
+    tasks: tasks.length > 1 ? tasks : [],
   };
 }
 
-export function toHistoryEntry(dto: HistoryEntryDto, language: string): WorkflowHistoryEntry {
-  const text = (nameAr?: string | null, nameEn?: string | null) =>
-    localName({ nameAr: nameAr ?? '', nameEn: nameEn ?? '' }, language);
+function stepState(step: ProgressStepDto, instanceStatus: number): WorkflowStepState {
+  if (step.tasks.some((task) => task.status === TASK_REJECTED || task.status === TASK_RETURNED)) {
+    return 'rejected';
+  }
+  const approved = step.tasks.filter((task) => task.status === TASK_APPROVED).length;
+  if (approved >= step.requiredApprovals) {
+    return 'approved';
+  }
+  return instanceStatus === INSTANCE_RUNNING ? 'pending' : 'skipped';
+}
+
+function toEntry(entry: ProgressEntryDto, english: boolean): WorkflowHistoryEntry {
+  const kind = entry.action === null ? 'submit' : ACTION_KINDS[entry.action];
+  const reassigned = kind === 'delegate';
   return {
-    id: dto.id,
-    kind: KNOWN_KINDS.has(dto.action) ? (dto.action as WorkflowActionKind) : undefined,
-    actionLabel: text(dto.actionNameAr, dto.actionNameEn) || undefined,
-    stage: text(dto.stepNameAr, dto.stepNameEn),
-    actor: dto.actorName,
-    onBehalfOf: dto.onBehalfOfName ?? undefined,
-    comment: dto.comment ?? undefined,
-    occurredAt: dto.occurredAtUtc,
+    id: entry.id,
+    kind,
+    actionLabel: reassigned
+      ? english
+        ? `Reassigned to ${entry.targetName}`
+        : `أُعيد الإسناد إلى ${entry.targetName}`
+      : undefined,
+    stage: entry.stepName ?? (english ? 'Request' : 'الطلب'),
+    actor: entry.actorName,
+    onBehalfOf: reassigned ? undefined : (entry.onBehalfOfName ?? undefined),
+    comment: entry.comment ?? undefined,
+    occurredAt: asUtc(entry.occurredAtUtc),
   };
 }

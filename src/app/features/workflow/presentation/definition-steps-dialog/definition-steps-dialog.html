@@ -2,22 +2,28 @@
   icon="network"
   [heading]="'approvals.definitions.stepsOf' | transloco: { name: data.definition.name }"
 >
-  @if (steps.isLoading()) {
+  @if (definition.isLoading()) {
     <div class="center"><app-spinner [size]="32" /></div>
-  } @else if (steps.error()) {
-    <app-error-state (retry)="steps.reload()" />
+  } @else if (definition.error()) {
+    <app-error-state (retry)="definition.reload()" />
   } @else {
     <ol>
-      @for (step of steps.value(); track step.order) {
+      @for (step of steps(); track step.order) {
         <li>
           <span class="marker u-numeric">{{ step.order }}</span>
           <article class="card">
-            <h3>
-              {{ step.name }}
-              @if (!step.mandatory) {
-                <span class="optional">{{ 'approvals.builder.optional' | transloco }}</span>
+            <h3>{{ step.name }}</h3>
+            <p class="meta">
+              <app-icon name="user" [size]="15" />
+              {{ step.role }}
+              @if (step.approvers) {
+                <span>({{ step.approvers }})</span>
               }
-            </h3>
+            </p>
+            <p class="meta">
+              <app-icon name="check" [size]="15" />
+              {{ 'approvals.definitions.required' | transloco: { count: step.requiredApprovals } }}
+            </p>
             <p class="meta">
               <app-icon name="clock" [size]="15" />
               {{ 'approvals.builder.sla' | transloco }}:
@@ -25,19 +31,13 @@
                 'approvals.definitions.hours' | transloco: { count: step.slaHours }
               }}</strong>
             </p>
-            @if (step.targetUnits.length) {
-              <p class="meta">
-                <app-icon name="building" [size]="15" />
-                {{ 'approvals.builder.units' | transloco }}:
-                @for (unit of step.targetUnits; track unit) {
-                  <span class="chip">{{ unit }}</span>
-                }
-              </p>
-            }
             <p class="meta">
-              <app-icon name="skip" [size]="15" />
-              {{ 'approvals.builder.skipCondition' | transloco }}:
-              <span>{{ step.skipCondition ?? ('approvals.builder.noCondition' | transloco) }}</span>
+              <app-icon name="info" [size]="15" />
+              @if (step.minimumAmount === null) {
+                {{ 'approvals.definitions.always' | transloco }}
+              } @else {
+                {{ 'approvals.definitions.fromAmount' | transloco: { amount: step.minimumAmount } }}
+              }
             </p>
           </article>
         </li>

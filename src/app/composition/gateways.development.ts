@@ -6,11 +6,11 @@ import { OrganizationGateway } from '@features/organization/application/organiza
 import { ApprovalInboxGateway } from '@features/workflow/application/approval-inbox-gateway';
 import { WorkflowAdminGateway } from '@features/workflow/application/workflow-admin-gateway';
 import { WorkflowGateway } from '@shared/business/workflow/workflow-gateway';
-import { MockApprovalInboxGateway } from './mock/mock-approval-inbox-gateway';
+import { ApprovalInboxApiGateway } from '@features/workflow/infrastructure/approval-inbox-api-gateway';
+import { WorkflowAdminApiGateway } from '@features/workflow/infrastructure/workflow-admin-api-gateway';
+import { WorkflowApiGateway } from '@features/workflow/infrastructure/workflow-api-gateway';
 import { MockAuthGateway } from './mock/mock-auth-gateway';
 import { MockOrganizationGateway } from './mock/mock-organization-gateway';
-import { MockWorkflowAdminGateway } from './mock/mock-workflow-admin-gateway';
-import { MockWorkflowGateway } from './mock/mock-workflow-gateway';
 
 import { CatalogGateway } from '@features/catalog/application/catalog-gateway';
 import { CatalogApiGateway } from '@features/catalog/infrastructure/catalog-api-gateway';
@@ -23,9 +23,9 @@ import { InventoryApiGateway } from '@features/inventory/infrastructure/inventor
 
 export const GATEWAY_PROVIDERS: Provider[] = [
   { provide: AuthGateway, useClass: environment.mockAuth ? MockAuthGateway : AuthApiGateway },
-  { provide: WorkflowGateway, useClass: MockWorkflowGateway },
-  { provide: ApprovalInboxGateway, useClass: MockApprovalInboxGateway },
-  { provide: WorkflowAdminGateway, useClass: MockWorkflowAdminGateway },
+  { provide: WorkflowGateway, useClass: WorkflowApiGateway },
+  { provide: ApprovalInboxGateway, useClass: ApprovalInboxApiGateway },
+  { provide: WorkflowAdminGateway, useClass: WorkflowAdminApiGateway },
   { provide: OrganizationGateway, useClass: MockOrganizationGateway },
   { provide: CatalogGateway, useClass: CatalogApiGateway },
   { provide: SupplierGateway, useClass: SupplierApiGateway },

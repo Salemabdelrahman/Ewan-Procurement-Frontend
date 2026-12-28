@@ -1,52 +1,83 @@
-/** A request that waits for the current user, as the pending requests screen shows it. */
+import { WorkflowHistoryEntry } from '@shared/business/workflow/workflow.model';
+import { WorkflowStepProgress } from '@shared/business/workflow/workflow-progress.model';
+import { WorkflowDecision } from '@shared/business/workflow/workflow.model';
+
+export type RequestDecision = WorkflowDecision;
+
 export interface PendingRequest {
-  /** Id of the task (or request step) the user acts on. */
   readonly id: string;
-  /** Id of the request itself: details and history are read with it. */
-  readonly requestId: string;
-  readonly requestCode: string;
-  readonly requestTypeName: string;
+  readonly documentId: string;
+  readonly documentType: string;
+  readonly documentVersion: number;
+  readonly number: string;
   readonly requesterName: string;
-  readonly unitId: string | null;
-  readonly unitName: string | null;
+  readonly amount: number | null;
   readonly stepName: string;
-  readonly stepStatusName: string;
-  /** ISO dates. */
   readonly createdAt: string;
-  readonly dueAt: string | null;
-  /** Managers may hand the step to someone else in their unit. */
+  readonly dueAt: string;
+  readonly onBehalfOfName: string | null;
   readonly canReassign: boolean;
-  /** Some steps may only be approved; the reject button is hidden for them. */
-  readonly canReject: boolean;
 }
 
 export interface PendingRequestGroup {
-  readonly name: string;
+  readonly documentType: string;
   readonly items: readonly PendingRequest[];
 }
 
-export type DetailValue =
-  string | number | boolean | null | readonly Readonly<Record<string, string>>[];
-
-/** One field of the request details dialog. A list of rows is shown as a table. */
-export interface RequestDetailField {
-  readonly key: string;
-  readonly label: string;
-  readonly value: DetailValue;
+export interface RequestLine {
+  readonly productCode: string;
+  readonly productName: string;
+  readonly unitName: string;
+  readonly quantity: number;
+  readonly unitPrice: number | null;
 }
 
-export interface Assignee {
+export interface RequestDetails {
+  readonly purpose: string | null;
+  readonly warehouseName: string | null;
+  readonly supplierName: string | null;
+  readonly currencyCode: string | null;
+  readonly amount: number | null;
+  readonly lines: readonly RequestLine[];
+  readonly steps: readonly WorkflowStepProgress[];
+  readonly history: readonly WorkflowHistoryEntry[];
+}
+
+export interface Person {
   readonly id: string;
   readonly name: string;
+  readonly userName: string;
 }
 
-/** Groups by request type, keeping the order in which the types first appear. */
+export interface Delegation {
+  readonly id: string;
+  readonly delegatorName: string;
+  readonly delegateName: string;
+  readonly from: string;
+  readonly to: string;
+  readonly mine: boolean;
+}
+
+export interface DelegationInput {
+  readonly delegateId: string;
+  readonly from: string;
+  readonly to: string;
+}
+
 export function groupByType(requests: readonly PendingRequest[]): PendingRequestGroup[] {
   const groups = new Map<string, PendingRequest[]>();
   for (const request of requests) {
-    const list = groups.get(request.requestTypeName) ?? [];
+    const list = groups.get(request.documentType) ?? [];
     list.push(request);
-    groups.set(request.requestTypeName, list);
+    groups.set(request.documentType, list);
   }
-  return [...groups].map(([name, items]) => ({ name, items }));
+  return [...groups].map(([documentType, items]) => ({ documentType, items }));
+}
+
+export function matchingNumber(
+  requests: readonly PendingRequest[],
+  search: string,
+): readonly PendingRequest[] {
+  const term = search.trim().toLowerCase();
+  return term ? requests.filter((item) => item.number.toLowerCase().includes(term)) : requests;
 }

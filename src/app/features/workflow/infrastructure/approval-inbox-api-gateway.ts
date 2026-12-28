@@ -1,86 +1,120 @@
 import { HttpClient, HttpContext } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { TranslocoService } from '@jsverse/transloco';
 import { WORKFLOW_API_URL } from '@core/config/workflow-api-url.token';
-import { HANDLE_ERROR_LOCALLY, withIdempotencyKey } from '@core/http/http-context';
-import { uuid } from '@shared/utils/uuid';
+import { HANDLE_ERROR_LOCALLY } from '@core/http/http-context';
+import { TranslocoService } from '@jsverse/transloco';
 import { map, Observable } from 'rxjs';
 import { ApprovalInboxGateway } from '../application/approval-inbox-gateway';
-import { Assignee, PendingRequest, RequestDetailField } from '../domain/pending-request.model';
-import { MyTasksResponseDto, TaskDecisionRequestDto, WorkflowTaskDto } from './workflow.dto';
-import { toTasks } from './workflow.mapper';
+import {
+  Delegation,
+  DelegationInput,
+  PendingRequest,
+  Person,
+  RequestDecision,
+  RequestDetails,
+} from '../domain/pending-request.model';
+import { DelegationDto, PersonDto, TaskDetailsDto, TaskDto } from './workflow.dto';
+import { asUtc, toHistory, toPendingRequest, toSteps } from './workflow.mapper';
 
-/**
- * Pending requests on the procurement Workflow API.
- * Uses `GET /workflow/tasks/my` and `POST /workflow/tasks/{id}/approve | reject` from the roadmap.
- * TODO: details, assignees and reassign have no endpoint in the roadmap (delegation is ticket
- * P03-106); the routes below are placeholders to confirm with the backend.
- */
 @Injectable()
 export class ApprovalInboxApiGateway extends ApprovalInboxGateway {
   private readonly http = inject(HttpClient);
   private readonly url = `${inject(WORKFLOW_API_URL).replace(/\/+$/, '')}/workflow`;
   private readonly language = inject(TranslocoService);
+  private readonly local = { context: new HttpContext().set(HANDLE_ERROR_LOCALLY, true) };
 
-  override pending(requestCode?: string): Observable<readonly PendingRequest[]> {
+  override pending(): Observable<readonly PendingRequest[]> {
     return this.http
-      .get<MyTasksResponseDto>(`${this.url}/tasks/my`, {
-        params: requestCode ? { documentNumber: requestCode } : {},
-      })
-      .pipe(map((response) => toTasks(response).map((task) => this.toPending(task))));
+      .get<readonly TaskDto[]>(`${this.url}/tasks/my`)
+      .pipe(map((tasks) => tasks.map(toPendingRequest)));
   }
 
-  override approve(request: PendingRequest, comment: string): Observable<void> {
-    return this.decide(request, 'approve', comment);
-  }
-
-  override reject(request: PendingRequest, comment: string): Observable<void> {
-    return this.decide(request, 'reject', comment);
-  }
-
-  override details(request: PendingRequest): Observable<readonly RequestDetailField[]> {
-    // TODO: confirm the endpoint and shape of the request details.
-    return this.http.get<RequestDetailField[]>(`${this.url}/tasks/${request.id}/details`);
-  }
-
-  override assignees(request: PendingRequest): Observable<readonly Assignee[]> {
-    // TODO: confirm the endpoint that lists who can take over a task.
-    return this.http.get<Assignee[]>(`${this.url}/tasks/${request.id}/assignees`);
-  }
-
-  override reassign(request: PendingRequest, assigneeId: string): Observable<void> {
-    // TODO: confirm the delegation endpoint (roadmap ticket P03-106).
-    return this.http.post<void>(
-      `${this.url}/tasks/${request.id}/delegate`,
-      { assigneeId },
-      { context: withIdempotencyKey(uuid(), new HttpContext().set(HANDLE_ERROR_LOCALLY, true)) },
-    );
-  }
-
-  private decide(request: PendingRequest, decision: string, comment: string): Observable<void> {
+  override decide(
+    request: PendingRequest,
+    decision: RequestDecision,
+    comment: string,
+  ): Observable<void> {
     return this.http.post<void>(
       `${this.url}/tasks/${request.id}/${decision}`,
-      { comment } satisfies TaskDecisionRequestDto,
-      { context: withIdempotencyKey(uuid()) },
+      { documentVersion: request.documentVersion, comment: comment || null },
+      this.local,
     );
   }
 
-  private toPending(task: WorkflowTaskDto): PendingRequest {
-    const english = this.language.getActiveLang() === 'en';
+  override details(request: PendingRequest): Observable<RequestDetails> {
+    return this.http
+      .get<TaskDetailsDto>(`${this.url}/tasks/${request.id}`, this.local)
+      .pipe(map((dto) => this.toDetails(dto)));
+  }
+
+  override assignees(request: PendingRequest): Observable<readonly Person[]> {
+    return this.http.get<readonly PersonDto[]>(
+      `${this.url}/tasks/${request.id}/assignees`,
+      this.local,
+    );
+  }
+
+  override reassign(request: PendingRequest, assigneeId: string, reason: string): Observable<void> {
+    return this.http.post<void>(
+      `${this.url}/tasks/${request.id}/reassign`,
+      { newAssigneeId: assigneeId, documentVersion: request.documentVersion, reason },
+      this.local,
+    );
+  }
+
+  override delegations(): Observable<readonly Delegation[]> {
+    return this.http.get<readonly DelegationDto[]>(`${this.url}/delegations/my`, this.local).pipe(
+      map((items) =>
+        items.map((item) => ({
+          id: item.id,
+          delegatorName: item.delegatorName,
+          delegateName: item.delegateName,
+          from: asUtc(item.effectiveFromUtc),
+          to: asUtc(item.effectiveToUtc),
+          mine: item.mine,
+        })),
+      ),
+    );
+  }
+
+  override people(): Observable<readonly Person[]> {
+    return this.http.get<readonly PersonDto[]>(`${this.url}/users`, this.local);
+  }
+
+  override delegate(input: DelegationInput): Observable<void> {
+    return this.http.post<void>(
+      `${this.url}/delegations`,
+      {
+        delegateId: input.delegateId,
+        effectiveFromUtc: input.from,
+        effectiveToUtc: input.to,
+      },
+      this.local,
+    );
+  }
+
+  override revokeDelegation(id: string): Observable<void> {
+    return this.http.post<void>(`${this.url}/delegations/${id}/revoke`, {}, this.local);
+  }
+
+  private toDetails(dto: TaskDetailsDto): RequestDetails {
+    const language = this.language.getActiveLang();
+    const english = language === 'en';
     return {
-      id: task.id,
-      requestId: task.documentId,
-      requestCode: task.documentNumber ?? task.documentId,
-      requestTypeName: task.documentTypeName ?? '',
-      requesterName: task.requesterName ?? '',
-      unitId: task.unitId ?? null,
-      unitName: task.unitName ?? null,
-      stepName: (english ? task.stepNameEn : task.stepNameAr) ?? task.stepNameAr ?? '',
-      stepStatusName: task.stepStatusName ?? '',
-      createdAt: task.createdAtUtc ?? '',
-      dueAt: task.dueAtUtc ?? null,
-      canReassign: task.canDelegate ?? false,
-      canReject: task.canReject ?? true,
+      purpose: dto.document.purpose,
+      warehouseName: dto.document.warehouseName,
+      supplierName: dto.document.supplierName,
+      currencyCode: dto.document.currencyCode,
+      amount: dto.document.amount,
+      lines: dto.document.lines.map((line) => ({
+        productCode: line.productCode,
+        productName: english ? line.productNameEn : line.productNameAr,
+        unitName: english ? line.unitNameEn : line.unitNameAr,
+        quantity: line.quantity,
+        unitPrice: line.unitPrice,
+      })),
+      steps: toSteps(dto.progress, language),
+      history: toHistory(dto.progress, language),
     };
   }
 }

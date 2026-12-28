@@ -1,9 +1,9 @@
 <app-dialog-shell
   icon="file-text"
-  [heading]="'approvals.details.title' | transloco: { code: data.request.requestCode }"
+  [heading]="'approvals.details.title' | transloco: { code: data.request.number }"
 >
   <app-tabs
-    [label]="'approvals.details.title' | transloco: { code: data.request.requestCode }"
+    [label]="'approvals.details.title' | transloco: { code: data.request.number }"
     [(selected)]="tab"
   >
     <ng-template appTab="details" [label]="'approvals.details.fields' | transloco">
@@ -13,54 +13,51 @@
         <app-error-state (retry)="details.reload()" />
       } @else {
         <div class="fields">
-          @for (field of details.value(); track field.key) {
-            @let value = field.value;
-            @if (isTable(value)) {
-              <section class="field field--wide">
-                <h3>{{ field.label }}</h3>
-                <div class="table-scroll">
-                  <table>
-                    <thead>
+          @for (field of fields(); track field.labelKey) {
+            <section class="field">
+              <h3>{{ field.labelKey | transloco }}</h3>
+              <p>
+                <strong>{{ field.value }}</strong>
+              </p>
+            </section>
+          }
+          @if (details.value()?.lines?.length) {
+            <section class="field field--wide">
+              <h3>{{ 'approvals.details.lines' | transloco }}</h3>
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">{{ 'approvals.details.product' | transloco }}</th>
+                      <th scope="col">{{ 'approvals.details.quantity' | transloco }}</th>
+                      <th scope="col">{{ 'approvals.details.unit' | transloco }}</th>
+                      <th scope="col">{{ 'approvals.details.price' | transloco }}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (line of details.value()!.lines; track $index) {
                       <tr>
-                        @for (column of columns(value); track column) {
-                          <th scope="col">{{ column }}</th>
-                        }
+                        <td>{{ line.productCode }} — {{ line.productName }}</td>
+                        <td class="u-numeric">{{ line.quantity }}</td>
+                        <td>{{ line.unitName }}</td>
+                        <td class="u-numeric">{{ line.unitPrice ?? '—' }}</td>
                       </tr>
-                    </thead>
-                    <tbody>
-                      @for (row of value; track $index) {
-                        <tr>
-                          @for (column of columns(value); track column) {
-                            <td>{{ row[column] }}</td>
-                          }
-                        </tr>
-                      }
-                    </tbody>
-                  </table>
-                </div>
-              </section>
-            } @else {
-              <section class="field">
-                <h3>{{ field.label }}</h3>
-                <p>
-                  <app-icon name="organization" [size]="16" /><strong>{{ text(value) }}</strong>
-                </p>
-              </section>
-            }
-          } @empty {
-            <app-empty-state icon="file-text" [heading]="'approvals.details.empty' | transloco" />
+                    }
+                  </tbody>
+                </table>
+              </div>
+            </section>
           }
         </div>
       }
     </ng-template>
+
+    <ng-template appTab="steps" [label]="'approvals.details.steps' | transloco">
+      <app-workflow-progress-timeline [steps]="details.value()?.steps ?? []" />
+    </ng-template>
+
     <ng-template appTab="history" [label]="'approvals.details.history' | transloco">
-      @if (progress.isLoading()) {
-        <div class="center"><app-spinner [size]="32" /></div>
-      } @else if (progress.error()) {
-        <app-error-state (retry)="progress.reload()" />
-      } @else {
-        <app-workflow-progress-timeline [steps]="progress.value() ?? []" />
-      }
+      <app-workflow-timeline [entries]="details.value()?.history ?? []" />
     </ng-template>
   </app-tabs>
 </app-dialog-shell>

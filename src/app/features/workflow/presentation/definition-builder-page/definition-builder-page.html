@@ -1,56 +1,29 @@
 <app-page-header
-  [heading]="'approvals.builder.title' | transloco"
+  [heading]="'approvals.builder.title' | transloco: { type: typeKey() | transloco }"
   [subheading]="'approvals.builder.subtitle' | transloco"
-/>
+>
+  <a appButton routerLink="/approvals/definitions">{{ 'common.cancel' | transloco }}</a>
+</app-page-header>
 
-<app-card>
-  <div class="header-form">
-    <app-text-input
-      ltr
-      [label]="'approvals.builder.code' | transloco"
-      placeholder="WF-001"
-      [formField]="header.code"
-    />
-    <app-text-input [label]="'approvals.builder.name' | transloco" [formField]="header.name" />
-    <app-text-input
-      [label]="'approvals.builder.description' | transloco"
-      [formField]="header.description"
-    />
-  </div>
-</app-card>
+@if (data.isLoading()) {
+  <div class="center"><app-spinner [size]="36" /></div>
+} @else if (data.error() || !type()) {
+  <app-error-state (retry)="data.reload()" />
+} @else {
+  @if (!roles().length) {
+    <app-alert tone="warning">{{ 'approvals.builder.noRoles' | transloco }}</app-alert>
+  }
 
-<div class="columns">
-  <app-card [heading]="'approvals.builder.available' | transloco">
-    <span cardActions class="count u-numeric">
-      {{ 'approvals.builder.stepCount' | transloco: { count: templates.value()?.length ?? 0 } }}
-    </span>
-    <ul class="available">
-      @for (template of templates.value(); track template.id) {
-        <li [class.disabled]="!canAdd(template)">
-          <span class="dot" aria-hidden="true"></span>
-          <span class="template-name">{{ template.name }}</span>
-          @if (template.executionMode === 'units') {
-            <span class="mode">{{ 'approvals.builder.unitsMode' | transloco }}</span>
-          }
-          <button
-            appIconButton
-            class="add"
-            icon="plus"
-            [label]="'approvals.builder.add' | transloco: { name: template.name }"
-            [disabled]="!canAdd(template)"
-            (click)="add(template)"
-          ></button>
-        </li>
-      } @empty {
-        <li class="loading">{{ 'common.loading' | transloco }}</li>
-      }
-    </ul>
+  <app-card>
+    <app-text-input
+      [label]="'approvals.builder.name' | transloco"
+      [value]="name()"
+      [readonly]="!!existing()"
+      (valueChange)="rename($event)"
+    />
   </app-card>
 
   <app-card [heading]="'approvals.builder.selected' | transloco">
-    @if (blocked(); as key) {
-      <app-alert tone="warning">{{ key | transloco }}</app-alert>
-    }
     @if (!steps().length) {
       <app-empty-state
         icon="info"
@@ -71,7 +44,7 @@
               class="handle"
               type="button"
               cdkDragHandle
-              [attr.aria-label]="'approvals.builder.drag' | transloco: { name: step.name }"
+              [attr.aria-label]="'approvals.builder.drag' | transloco: { number: index + 1 }"
             >
               <app-icon name="grip" />
             </button>
@@ -81,71 +54,77 @@
               appIconButton
               icon="delete"
               danger
-              [label]="'approvals.builder.remove' | transloco: { name: step.name }"
+              [label]="'approvals.builder.remove' | transloco: { number: index + 1 }"
               (click)="remove(index)"
             ></button>
           </div>
           <div class="step-fields">
+            <app-text-input
+              [label]="'approvals.builder.stepName' | transloco"
+              [value]="step.name"
+              (valueChange)="patch(index, { name: $event })"
+            />
+            <app-select
+              [label]="'approvals.builder.role' | transloco"
+              [options]="roleOptions()"
+              [value]="step.role"
+              (valueChange)="patch(index, { role: $event })"
+            />
+            <app-number-input
+              [label]="'approvals.builder.required' | transloco"
+              [decimals]="0"
+              [value]="step.requiredApprovals"
+              (valueChange)="patch(index, { requiredApprovals: $event })"
+            />
             <app-number-input
               [label]="'approvals.builder.sla' | transloco"
               [decimals]="0"
               [suffix]="'approvals.builder.hoursSuffix' | transloco"
               [value]="step.slaHours"
-              [touched]="true"
-              [errors]="slaErrors(step)"
               (valueChange)="patch(index, { slaHours: $event })"
             />
-            <app-select
-              [label]="'approvals.builder.skipCondition' | transloco"
-              [options]="conditionOptions()"
-              [value]="step.skipConditionId"
-              (valueChange)="patch(index, { skipConditionId: $event ?? '0' })"
-            />
-            <app-checkbox
-              class="mandatory"
-              [label]="
-                (step.mandatory ? 'approvals.builder.mandatory' : 'approvals.builder.optional')
-                  | transloco
-              "
-              [checked]="step.mandatory"
-              (checkedChange)="patch(index, { mandatory: $event })"
+            <app-number-input
+              [label]="'approvals.builder.minimumAmount' | transloco"
+              [hint]="'approvals.builder.minimumHint' | transloco"
+              [value]="step.minimumAmount"
+              (valueChange)="patch(index, { minimumAmount: $event })"
             />
           </div>
-          @if (step.executionMode === 'units') {
-            <fieldset class="units">
-              <legend>{{ 'approvals.builder.units' | transloco }}</legend>
-              @for (unit of units.value(); track unit.id) {
-                <app-checkbox
-                  [style.padding-inline-start.rem]="unit.depth * 1.25"
-                  [label]="unit.name"
-                  [checked]="step.targetUnitIds.includes(unit.id)"
-                  (checkedChange)="toggleUnit(index, unit.id, $event)"
-                />
-              }
-            </fieldset>
-          }
         </li>
       }
     </ol>
+    <button
+      appButton
+      type="button"
+      icon="plus"
+      [disabled]="steps().length >= maximumSteps"
+      (click)="add()"
+    >
+      {{ 'approvals.builder.add' | transloco }}
+    </button>
   </app-card>
-</div>
 
-<div class="footer">
-  @if (problem(); as problem) {
-    @if (steps().length) {
-      <p class="problem">{{ 'approvals.builder.problems.' + problem | transloco }}</p>
-    }
+  @if (failure(); as message) {
+    <app-alert tone="danger">{{ message.text ?? (message.key | transloco) }}</app-alert>
   }
-  <button
-    appButton
-    type="button"
-    variant="primary"
-    size="lg"
-    icon="check"
-    [loading]="saving()"
-    [disabled]="header().invalid() || !!problem()"
-    (click)="save()"
-  >
-    {{ 'approvals.builder.save' | transloco }}
-  </button>
-</div>
+
+  <div class="footer">
+    @if (problem(); as problem) {
+      @if (steps().length) {
+        <p class="problem">{{ 'approvals.builder.problems.' + problem | transloco }}</p>
+      }
+    }
+    <button
+      appButton
+      type="button"
+      variant="primary"
+      size="lg"
+      icon="check"
+      [loading]="saving()"
+      [disabled]="!name().trim() || !!problem()"
+      (click)="save()"
+    >
+      {{ 'approvals.builder.save' | transloco }}
+    </button>
+  </div>
+}

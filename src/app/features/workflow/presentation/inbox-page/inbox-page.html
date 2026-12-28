@@ -9,6 +9,9 @@
     [value]="code()"
     (valueChange)="search($event)"
   />
+  <button appButton type="button" icon="user" (click)="openDelegations()">
+    {{ 'approvals.delegation.action' | transloco }}
+  </button>
 </app-page-header>
 
 @if (requests.isLoading() && !requests.hasValue()) {
@@ -16,13 +19,12 @@
 } @else if (requests.error()) {
   <app-error-state (retry)="requests.reload()" />
 } @else {
-  <!-- One group open at a time, as the HR accordion. -->
-  @for (group of groups(); track group.name) {
+  @for (group of groups(); track group.documentType) {
     <app-workflow-task-group
-      [heading]="group.name"
-      [count]="group.items.length"
-      [expanded]="openGroup() === group.name"
-      (expandedChange)="openGroup.set($event ? group.name : null)"
+      [heading]="group.labelKey | transloco"
+      [count]="group.views.length"
+      [expanded]="openGroup() === group.documentType"
+      (expandedChange)="openGroup.set($event ? group.documentType : null)"
     >
       @for (entry of group.views; track entry.item.id) {
         <app-workflow-task-card
@@ -42,6 +44,11 @@
             >
               {{ 'approvals.reassign.action' | transloco }}
             </button>
+          }
+          @if (entry.item.onBehalfOfName; as name) {
+            <app-badge taskActions tone="info">
+              {{ 'approvals.pending.onBehalf' | transloco: { name } }}
+            </app-badge>
           }
         </app-workflow-task-card>
       }

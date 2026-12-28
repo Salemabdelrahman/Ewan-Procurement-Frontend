@@ -3,11 +3,11 @@
     <p>
       {{
         'approvals.reassign.message'
-          | transloco: { code: data.request.requestCode, step: data.request.stepName }
+          | transloco: { code: data.request.number, step: data.request.stepName }
       }}
     </p>
     @if (failure(); as message) {
-      <app-alert tone="danger">{{ message | transloco }}</app-alert>
+      <app-alert tone="danger">{{ message.text ?? (message.key | transloco) }}</app-alert>
     }
     <app-select
       [label]="'approvals.reassign.employee' | transloco"
@@ -15,6 +15,7 @@
       [loading]="people.isLoading()"
       [formField]="form.assigneeId"
     />
+    <app-text-area [label]="'approvals.reassign.reason' | transloco" [formField]="form.reason" />
   </form>
   <ng-container dialogActions>
     <button appButton type="button" (click)="ref.close(false)">
