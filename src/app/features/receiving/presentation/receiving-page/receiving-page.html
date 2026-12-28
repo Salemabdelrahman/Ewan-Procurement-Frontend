@@ -1,0 +1,16 @@
+<app-page-header
+  [heading]="'receiving.page.title' | transloco"
+  [subheading]="'receiving.page.subtitle' | transloco"
+/>
+
+<app-tabs [label]="'receiving.page.title' | transloco" [(selected)]="selected">
+  <ng-template appTab="awaiting" [label]="'receiving.tabs.awaiting' | transloco">
+    <app-awaiting-tab />
+  </ng-template>
+  <ng-template appTab="receipts" [label]="'receiving.tabs.receipts' | transloco">
+    <app-receipts-tab />
+  </ng-template>
+  <ng-template appTab="returns" [label]="'receiving.tabs.returns' | transloco">
+    <app-returns-tab />
+  </ng-template>
+</app-tabs>

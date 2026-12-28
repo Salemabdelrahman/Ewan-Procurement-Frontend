@@ -22,6 +22,8 @@ import { InventoryGateway } from '@features/inventory/application/inventory-gate
 import { InventoryApiGateway } from '@features/inventory/infrastructure/inventory-api-gateway';
 import { ProcurementGateway } from '@features/procurement/application/procurement-gateway';
 import { ProcurementApiGateway } from '@features/procurement/infrastructure/procurement-api-gateway';
+import { ReceivingGateway } from '@features/receiving/application/receiving-gateway';
+import { ReceivingApiGateway } from '@features/receiving/infrastructure/receiving-api-gateway';
 import { RequisitionGateway } from '@features/requisitions/application/requisition-gateway';
 import { RequisitionApiGateway } from '@features/requisitions/infrastructure/requisition-api-gateway';
 
@@ -37,4 +39,5 @@ export const GATEWAY_PROVIDERS: Provider[] = [
   { provide: InventoryGateway, useClass: InventoryApiGateway },
   { provide: RequisitionGateway, useClass: RequisitionApiGateway },
   { provide: ProcurementGateway, useClass: ProcurementApiGateway },
+  { provide: ReceivingGateway, useClass: ReceivingApiGateway },
 ];

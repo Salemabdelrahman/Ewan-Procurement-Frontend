@@ -1,0 +1,128 @@
+{
+  "page": {
+    "title": "Receiving and inspection",
+    "subtitle": "Receive supplier deliveries, inspect them and add them to stock"
+  },
+  "tabs": {
+    "awaiting": "Awaiting receipt",
+    "receipts": "Goods receipts",
+    "returns": "Supplier returns"
+  },
+  "open": "Open",
+  "back": "Back",
+  "fields": {
+    "order": "Purchase order",
+    "supplier": "Supplier",
+    "products": "Products",
+    "product": "Product",
+    "service": "Service",
+    "requiredBy": "Required by",
+    "actions": "Actions",
+    "remainingAmount": "Remaining amount",
+    "number": "Receipt number",
+    "receipt": "Goods receipt",
+    "warehouse": "Warehouse",
+    "quantities": "Quantities",
+    "quantity": "Quantity",
+    "returnable": "Returnable",
+    "defect": "Rejection or hold reason",
+    "status": "Status",
+    "received": "Received",
+    "accepted": "Accepted",
+    "rejected": "Rejected",
+    "held": "On hold",
+    "location": "Location",
+    "lot": "Lot number",
+    "expiry": "Expiry date",
+    "serials": "Serial numbers (one per line)",
+    "tracking": "Tracking",
+    "inspection": "Inspection",
+    "receivedBy": "Received by",
+    "postedBy": "Posted by",
+    "reason": "Reason",
+    "acceptedAmount": "Accepted amount"
+  },
+  "awaiting": {
+    "goods": "Goods on the way",
+    "services": "Services awaiting acceptance",
+    "empty": "No orders awaiting receipt",
+    "emptyHint": "A purchase order shows here after it is sent to the supplier",
+    "noServices": "No services awaiting acceptance",
+    "remaining": "{{open}} {{unit}} remaining",
+    "receive": "Record receipt",
+    "accept": "Accept service",
+    "noServicesHint": "Services on sent purchase orders show here"
+  },
+  "receipts": {
+    "empty": "No goods receipts yet",
+    "quantities": "Received {{received}} · accepted {{accepted}} · rejected {{rejected}} · held {{held}}",
+    "emptyHint": "Every receipt shows here once recorded"
+  },
+  "returns": {
+    "pending": "Quantities waiting to be returned",
+    "noPending": "Nothing rejected or held",
+    "list": "Supplier returns",
+    "empty": "No returns yet",
+    "create": "Return to supplier",
+    "approve": "Approve",
+    "dispatch": "Dispatch",
+    "available": "{{quantity}} returnable",
+    "noPendingHint": "Quantities rejected or held at inspection show here",
+    "emptyHint": "Every return shows here once recorded"
+  },
+  "receiptStatus": {
+    "draft": "Draft",
+    "pendingInspection": "Awaiting inspection",
+    "approved": "Accepted",
+    "partiallyApproved": "Partly accepted",
+    "rejected": "Rejected",
+    "posted": "Posted to stock",
+    "cancelled": "Cancelled"
+  },
+  "returnStatus": {
+    "draft": "Awaiting approval",
+    "approved": "Approved",
+    "dispatched": "Dispatched",
+    "closed": "Closed"
+  },
+  "create": {
+    "title": "Record a receipt",
+    "hint": "Order {{number}} — {{supplier}}. Leave the quantity empty for a product that did not arrive.",
+    "serialCount": "The number of serials must equal the quantity",
+    "noQuantity": "Enter a quantity for at least one product"
+  },
+  "inspect": {
+    "title": "Inspection result",
+    "hint": "Accepted + rejected + held = delivered. Rejected and held need a reason.",
+    "delivered": "{{quantity}} {{unit}} delivered",
+    "total": "The quantities must add up to the delivered quantity"
+  },
+  "service": {
+    "title": "Accept a service",
+    "remaining": "{{amount}} {{currency}} remaining"
+  },
+  "receipt": {
+    "subtitle": "For order {{order}}",
+    "info": "Receipt details",
+    "products": "Delivered products",
+    "submit": "Send to inspection",
+    "inspect": "Record inspection",
+    "post": "Post to stock",
+    "postMessage": "Posting {{number}} adds the accepted quantities to stock and cannot be undone.",
+    "cancel": "Cancel receipt",
+    "cancelMessage": "Receipt {{number}} will be cancelled and its quantities return to the order.",
+    "print": "Print",
+    "separation": "You received this delivery, so someone else must inspect it."
+  },
+  "toast": {
+    "received": "Receipt recorded",
+    "submitted": "Sent to inspection",
+    "inspected": "Inspection recorded",
+    "posted": "Posted to stock",
+    "cancelled": "Receipt cancelled",
+    "accepted": "Service accepted",
+    "returnCreated": "Return recorded",
+    "returnApproved": "Return approved",
+    "returnDispatched": "Return dispatched"
+  }
+}

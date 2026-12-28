@@ -1,0 +1,32 @@
+<app-dialog-shell icon="upload" [heading]="'receiving.returns.create' | transloco">
+  <form class="form" [id]="formId" [formRoot]="form">
+    @if (failure(); as message) {
+      <app-alert tone="danger">{{ message.text ?? (message.key | transloco) }}</app-alert>
+    }
+    <p class="hint">
+      {{ line.productName }} — {{ line.supplierName }} —
+      {{ 'receiving.returns.available' | transloco: { quantity: line.returnableQuantity } }}
+    </p>
+    <app-number-input
+      [label]="'receiving.fields.quantity' | transloco"
+      [decimals]="4"
+      [formField]="form.quantity"
+    />
+    <app-text-area [label]="'receiving.fields.reason' | transloco" [formField]="form.reason" />
+  </form>
+  <ng-container dialogActions>
+    <button appButton type="button" (click)="ref.close()">
+      {{ 'common.cancel' | transloco }}
+    </button>
+    <button
+      appButton
+      type="submit"
+      variant="primary"
+      icon="check"
+      [attr.form]="formId"
+      [loading]="saving()"
+    >
+      {{ 'common.save' | transloco }}
+    </button>
+  </ng-container>
+</app-dialog-shell>

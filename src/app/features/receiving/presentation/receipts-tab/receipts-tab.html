@@ -1,0 +1,56 @@
+@let headers =
+  {
+    number: 'receiving.fields.number' | transloco,
+    supplier: 'receiving.fields.supplier' | transloco,
+    warehouse: 'receiving.fields.warehouse' | transloco,
+    quantities: 'receiving.fields.quantities' | transloco,
+    status: 'receiving.fields.status' | transloco,
+    actions: 'receiving.fields.actions' | transloco,
+  };
+
+<app-data-table
+  [caption]="'receiving.tabs.receipts' | transloco"
+  [columns]="columns(headers)"
+  [rows]="rows()"
+  [rowKey]="rowKey"
+  [loading]="data.isLoading()"
+  [failed]="!!data.error()"
+  [emptyHeading]="'receiving.receipts.empty' | transloco"
+  [emptyMessage]="'receiving.receipts.emptyHint' | transloco"
+  (retry)="data.reload()"
+>
+  <ng-template appCell="number" [appCellOf]="rows()" let-row>
+    <span class="cell">
+      <span class="strong" dir="ltr">{{ row.number }}</span>
+      <small>{{ date(row.receivedAtUtc) }} — {{ row.receivedBy }}</small>
+    </span>
+  </ng-template>
+  <ng-template appCell="supplier" [appCellOf]="rows()" let-row>
+    <span class="cell">
+      {{ row.supplierName }}
+      <small dir="ltr">{{ row.purchaseOrderNumber }}</small>
+    </span>
+  </ng-template>
+  <ng-template appCell="quantities" [appCellOf]="rows()" let-row>
+    {{
+      'receiving.receipts.quantities'
+        | transloco
+          : {
+              received: row.receivedQuantity,
+              accepted: row.acceptedQuantity,
+              rejected: row.rejectedQuantity,
+              held: row.heldQuantity,
+            }
+    }}
+  </ng-template>
+  <ng-template appCell="status" [appCellOf]="rows()" let-row>
+    <app-badge [tone]="statuses[row.status].tone">
+      {{ 'receiving.receiptStatus.' + statuses[row.status].key | transloco }}
+    </app-badge>
+  </ng-template>
+  <ng-template appCell="actions" [appCellOf]="rows()" let-row>
+    <a appButton size="sm" icon="eye" [routerLink]="['/receiving/receipts', row.id]">
+      {{ 'receiving.open' | transloco }}
+    </a>
+  </ng-template>
+</app-data-table>

@@ -1,0 +1,73 @@
+<app-dialog-shell icon="receiving" [heading]="'receiving.create.title' | transloco">
+  <form class="form" [id]="formId" [formRoot]="form">
+    @if (failure(); as message) {
+      <app-alert tone="danger">{{ message.text ?? (message.key | transloco) }}</app-alert>
+    }
+    <p class="hint">
+      {{
+        'receiving.create.hint' | transloco: { number: order.number, supplier: order.supplierName }
+      }}
+    </p>
+    <app-select
+      [label]="'receiving.fields.warehouse' | transloco"
+      [options]="warehouseOptions"
+      [formField]="form.warehouseId"
+    />
+    @for (line of form.lines; track $index) {
+      @let item = order.lines[$index];
+      <fieldset class="line">
+        <legend class="summary">
+          {{ item.productName }} —
+          {{
+            'receiving.awaiting.remaining'
+              | transloco: { open: item.openQuantity, unit: item.uomName }
+          }}
+        </legend>
+        <div class="row">
+          <app-number-input
+            [label]="'receiving.fields.received' | transloco"
+            [decimals]="4"
+            [formField]="line.quantity"
+          />
+          <app-select
+            [label]="'receiving.fields.location' | transloco"
+            [options]="locations()"
+            [formField]="line.locationId"
+          />
+          <app-text-input
+            [label]="'receiving.fields.lot' | transloco"
+            [formField]="line.lotNumber"
+          />
+          @if (item.tracksExpiry) {
+            <app-date-input
+              [label]="'receiving.fields.expiry' | transloco"
+              [earliest]="tomorrow"
+              [formField]="line.expiry"
+            />
+          }
+        </div>
+        @if (item.tracksSerials) {
+          <app-text-area
+            [label]="'receiving.fields.serials' | transloco"
+            [formField]="line.serials"
+          />
+        }
+      </fieldset>
+    }
+  </form>
+  <ng-container dialogActions>
+    <button appButton type="button" (click)="ref.close()">
+      {{ 'common.cancel' | transloco }}
+    </button>
+    <button
+      appButton
+      type="submit"
+      variant="primary"
+      icon="check"
+      [attr.form]="formId"
+      [loading]="saving()"
+    >
+      {{ 'common.save' | transloco }}
+    </button>
+  </ng-container>
+</app-dialog-shell>

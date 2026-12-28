@@ -1,0 +1,35 @@
+<app-dialog-shell icon="check" [heading]="'receiving.service.title' | transloco">
+  <form class="form" [id]="formId" [formRoot]="form">
+    @if (failure(); as message) {
+      <app-alert tone="danger">{{ message.text ?? (message.key | transloco) }}</app-alert>
+    }
+    <p class="hint">
+      {{ line.productName }} — {{ line.supplierName }} —
+      {{
+        'receiving.service.remaining'
+          | transloco
+            : { amount: line.remainingAmount.toLocaleString('en'), currency: line.currencyCode }
+      }}
+    </p>
+    <app-number-input
+      [label]="'receiving.fields.acceptedAmount' | transloco"
+      [decimals]="2"
+      [formField]="form.amount"
+    />
+  </form>
+  <ng-container dialogActions>
+    <button appButton type="button" (click)="ref.close()">
+      {{ 'common.cancel' | transloco }}
+    </button>
+    <button
+      appButton
+      type="submit"
+      variant="primary"
+      icon="check"
+      [attr.form]="formId"
+      [loading]="saving()"
+    >
+      {{ 'common.save' | transloco }}
+    </button>
+  </ng-container>
+</app-dialog-shell>
