@@ -42,6 +42,7 @@
     <span class="row-actions">
       @if (row.canDispatch) {
         <button
+          *appCan="'PUR-Finance-Manage'"
           appButton
           type="button"
           size="sm"
@@ -52,17 +53,38 @@
         </button>
       }
       @if (row.canAccept) {
-        <button appButton type="button" size="sm" [disabled]="busy()" (click)="accept(row)">
+        <button
+          *appCan="'PUR-Finance-Manage'"
+          appButton
+          type="button"
+          size="sm"
+          [disabled]="busy()"
+          (click)="accept(row)"
+        >
           {{ 'finance.accounting.accept' | transloco }}
         </button>
       }
       @if (row.canFail) {
-        <button appButton type="button" size="sm" [disabled]="busy()" (click)="fail(row)">
+        <button
+          *appCan="'PUR-Finance-Manage'"
+          appButton
+          type="button"
+          size="sm"
+          [disabled]="busy()"
+          (click)="fail(row)"
+        >
           {{ 'finance.accounting.fail' | transloco }}
         </button>
       }
       @if (row.canRetry) {
-        <button appButton type="button" size="sm" [disabled]="busy()" (click)="move(row, 'retry')">
+        <button
+          *appCan="'PUR-Finance-Manage'"
+          appButton
+          type="button"
+          size="sm"
+          [disabled]="busy()"
+          (click)="move(row, 'retry')"
+        >
           {{ 'finance.accounting.retry' | transloco }}
         </button>
       }
@@ -112,6 +134,7 @@
     <span class="row-actions">
       @if (row.canApprove) {
         <button
+          *appCan="'PUR-Finance-Approve'"
           appButton
           type="button"
           size="sm"
@@ -121,6 +144,7 @@
           {{ 'finance.accounting.approve' | transloco }}
         </button>
         <button
+          *appCan="'PUR-Finance-Approve'"
           appButton
           type="button"
           size="sm"
@@ -131,7 +155,14 @@
         </button>
       }
       @if (row.canPost) {
-        <button appButton type="button" size="sm" [disabled]="busy()" (click)="post(row)">
+        <button
+          *appCan="'PUR-Finance-Manage'"
+          appButton
+          type="button"
+          size="sm"
+          [disabled]="busy()"
+          (click)="post(row)"
+        >
           {{ 'finance.accounting.post' | transloco }}
         </button>
       }

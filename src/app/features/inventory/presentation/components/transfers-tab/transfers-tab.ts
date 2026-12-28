@@ -1,3 +1,4 @@
+import { Can } from '@core/auth/can-directive';
 import { Component, computed, inject, input, output, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { TranslocoPipe } from '@jsverse/transloco';
@@ -33,7 +34,7 @@ const STATUS: Readonly<Record<TransferStatusId, { key: string; tone: Tone }>> = 
 
 @Component({
   selector: 'app-transfers-tab',
-  imports: [Badge, Button, DataTable, DataTableCell, Quantity, TranslocoPipe],
+  imports: [Can, Badge, Button, DataTable, DataTableCell, Quantity, TranslocoPipe],
   templateUrl: './transfers-tab.html',
   styleUrl: '../../styles/tab.scss',
 })

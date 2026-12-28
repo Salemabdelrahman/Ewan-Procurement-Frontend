@@ -1,3 +1,4 @@
+import { Can } from '@core/auth/can-directive';
 import { Component, computed, inject, linkedSignal, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
@@ -28,6 +29,7 @@ type Column = 'number' | 'requester' | 'warehouse' | 'total' | 'status' | 'actio
 @Component({
   selector: 'app-requisitions-page',
   imports: [
+    Can,
     Badge,
     Button,
     DataTable,

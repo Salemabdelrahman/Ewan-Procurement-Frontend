@@ -1,3 +1,4 @@
+import { Can } from '@core/auth/can-directive';
 import { Component, computed, inject } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { TranslocoPipe } from '@jsverse/transloco';
@@ -19,7 +20,7 @@ type AssetColumn = 'product' | 'custodian' | 'cost' | 'date' | 'actions';
 
 @Component({
   selector: 'app-assets-tab',
-  imports: [Button, DataTable, DataTableCell, TranslocoPipe],
+  imports: [Can, Button, DataTable, DataTableCell, TranslocoPipe],
   templateUrl: './assets-tab.html',
   styleUrl: '../styles/tab.scss',
 })

@@ -66,3 +66,15 @@ describe('safeReturnUrl', () => {
     expect(safeReturnUrl(value)).toBe(expected);
   });
 });
+
+describe('SessionStore access restrictions', () => {
+  it('allows purchasing actions until the server denies them', () => {
+    const store = TestBed.inject(SessionStore);
+
+    expect(store.hasPermission('PUR-Finance-Approve')).toBe(true);
+    store.restrict(['PUR-Finance-Approve']);
+    expect(store.hasPermission('PUR-Finance-Approve')).toBe(false);
+    expect(store.hasPermission('PUR-Finance-View')).toBe(true);
+    expect(store.hasPermission('admin.organization')).toBe(false);
+  });
+});

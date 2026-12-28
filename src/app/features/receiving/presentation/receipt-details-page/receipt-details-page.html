@@ -20,6 +20,7 @@
     <span class="spacer"></span>
     @if (details.canSubmit) {
       <button
+        *appCan="'PUR-Receiving-Receive'"
         appButton
         type="button"
         variant="primary"
@@ -31,12 +32,20 @@
       </button>
     }
     @if (details.canInspect) {
-      <button appButton type="button" variant="primary" icon="check" (click)="inspect(details)">
+      <button
+        *appCan="'PUR-Receiving-Inspect'"
+        appButton
+        type="button"
+        variant="primary"
+        icon="check"
+        (click)="inspect(details)"
+      >
         {{ 'receiving.receipt.inspect' | transloco }}
       </button>
     }
     @if (details.canPost) {
       <button
+        *appCan="'PUR-Receiving-Receive'"
         appButton
         type="button"
         variant="primary"
@@ -51,7 +60,14 @@
       {{ 'receiving.receipt.print' | transloco }}
     </button>
     @if (details.canCancel) {
-      <button appButton type="button" icon="close" [disabled]="busy()" (click)="cancel(details)">
+      <button
+        *appCan="'PUR-Receiving-Receive'"
+        appButton
+        type="button"
+        icon="close"
+        [disabled]="busy()"
+        (click)="cancel(details)"
+      >
         {{ 'receiving.receipt.cancel' | transloco }}
       </button>
     }

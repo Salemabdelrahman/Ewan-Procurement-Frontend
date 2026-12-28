@@ -1,3 +1,4 @@
+import { Can } from '@core/auth/can-directive';
 import { Component, computed, inject, input, output, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { TranslocoPipe } from '@jsverse/transloco';
@@ -36,7 +37,7 @@ type CorrectionColumn =
 
 @Component({
   selector: 'app-corrections-tab',
-  imports: [Badge, Button, DataTable, DataTableCell, Quantity, TranslocoPipe],
+  imports: [Can, Badge, Button, DataTable, DataTableCell, Quantity, TranslocoPipe],
   templateUrl: './corrections-tab.html',
   styleUrl: '../../styles/tab.scss',
 })

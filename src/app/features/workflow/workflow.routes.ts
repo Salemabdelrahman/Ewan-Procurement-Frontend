@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 import { provideTranslocoScope } from '@jsverse/transloco';
-import { unsavedChangesGuard } from '@core/auth/guards';
+import { permissionGuard, unsavedChangesGuard } from '@core/auth/guards';
 
 export const WORKFLOW_ROUTES: Routes = [
   {
@@ -16,12 +16,14 @@ export const WORKFLOW_ROUTES: Routes = [
       {
         path: 'definitions',
         title: 'nav.workflowDefinitions',
+        canActivate: [permissionGuard('PUR-Workflow-Manage')],
         loadComponent: () =>
           import('./presentation/definitions-page/definitions-page').then((m) => m.DefinitionsPage),
       },
       {
         path: 'definitions/new',
         title: 'nav.workflowBuilder',
+        canActivate: [permissionGuard('PUR-Workflow-Manage')],
         canDeactivate: [unsavedChangesGuard],
         loadComponent: () =>
           import('./presentation/definition-builder-page/definition-builder-page').then(

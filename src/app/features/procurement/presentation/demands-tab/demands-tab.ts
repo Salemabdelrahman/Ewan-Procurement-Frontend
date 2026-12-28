@@ -1,3 +1,4 @@
+import { Can } from '@core/auth/can-directive';
 import { Component, computed, inject, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
@@ -23,7 +24,7 @@ type Column = 'pick' | 'product' | 'quantity' | 'requisition' | 'required' | 'es
 
 @Component({
   selector: 'app-demands-tab',
-  imports: [Alert, Badge, Button, Checkbox, DataTable, DataTableCell, Quantity, TranslocoPipe],
+  imports: [Can, Alert, Badge, Button, Checkbox, DataTable, DataTableCell, Quantity, TranslocoPipe],
   templateUrl: './demands-tab.html',
   styleUrl: '../styles/tab.scss',
 })

@@ -46,11 +46,19 @@
   </ng-template>
   <ng-template appCell="actions" [appCellOf]="rows()" let-row>
     <span class="row-actions">
-      <button appButton type="button" size="sm" variant="primary" (click)="issue(row)">
+      <button
+        *appCan="'PUR-Inventory-Operate'"
+        appButton
+        type="button"
+        size="sm"
+        variant="primary"
+        (click)="issue(row)"
+      >
         {{ 'inventory.reservations.issue' | transloco }}
       </button>
       @if (row.sourceType !== requisitionSource) {
         <button
+          *appCan="'PUR-Inventory-Operate'"
           appButton
           type="button"
           size="sm"

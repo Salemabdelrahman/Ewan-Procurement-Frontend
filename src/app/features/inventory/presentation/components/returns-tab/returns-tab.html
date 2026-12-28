@@ -41,7 +41,13 @@
     <app-quantity [value]="row.returned" />
   </ng-template>
   <ng-template appCell="actions" [appCellOf]="returnable()" let-row>
-    <button appButton type="button" size="sm" (click)="giveBack(row)">
+    <button
+      *appCan="'PUR-Inventory-Operate'"
+      appButton
+      type="button"
+      size="sm"
+      (click)="giveBack(row)"
+    >
       {{ 'inventory.returns.giveBack' | transloco }}
     </button>
   </ng-template>
@@ -86,6 +92,7 @@
     <span class="row-actions">
       @if (row.canReview) {
         <button
+          *appCan="'PUR-Inventory-Approve'"
           appButton
           type="button"
           size="sm"
@@ -96,6 +103,7 @@
           {{ 'inventory.returns.inspect' | transloco }}
         </button>
         <button
+          *appCan="'PUR-Inventory-Approve'"
           appButton
           type="button"
           size="sm"

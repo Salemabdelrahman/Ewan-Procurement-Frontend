@@ -44,6 +44,7 @@
     <span class="row-actions">
       @if (row.canApprove) {
         <button
+          *appCan="'PUR-Custody-Manage'"
           appButton
           type="button"
           size="sm"
@@ -54,17 +55,38 @@
         </button>
       }
       @if (row.canIssue) {
-        <button appButton type="button" size="sm" [disabled]="busy()" (click)="move(row, 'issue')">
+        <button
+          *appCan="'PUR-Custody-Manage'"
+          appButton
+          type="button"
+          size="sm"
+          [disabled]="busy()"
+          (click)="move(row, 'issue')"
+        >
           {{ 'custody.advances.issue' | transloco }}
         </button>
       }
       @if (row.canSettle) {
-        <button appButton type="button" size="sm" [disabled]="busy()" (click)="settle(row)">
+        <button
+          *appCan="'PUR-Custody-Manage'"
+          appButton
+          type="button"
+          size="sm"
+          [disabled]="busy()"
+          (click)="settle(row)"
+        >
           {{ 'custody.advances.settle' | transloco }}
         </button>
       }
       @if (row.canReject) {
-        <button appButton type="button" size="sm" [disabled]="busy()" (click)="move(row, 'reject')">
+        <button
+          *appCan="'PUR-Custody-Manage'"
+          appButton
+          type="button"
+          size="sm"
+          [disabled]="busy()"
+          (click)="move(row, 'reject')"
+        >
           {{ 'custody.advances.reject' | transloco }}
         </button>
       }

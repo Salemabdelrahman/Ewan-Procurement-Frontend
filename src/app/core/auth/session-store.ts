@@ -14,9 +14,17 @@ export class SessionStore {
   readonly isAuthenticated = computed(() => this.session() !== null);
   private readonly permissions = computed(() => new Set(this.user()?.permissions));
 
+  private readonly denied = signal<ReadonlySet<string>>(new Set());
+
   /** Controls what is displayed. The server checks every command again. */
   hasPermission(permission: string): boolean {
-    return this.permissions().has(permission);
+    return permission.startsWith('PUR-')
+      ? !this.denied().has(permission)
+      : this.permissions().has(permission);
+  }
+
+  restrict(codes: readonly string[]): void {
+    this.denied.set(new Set(codes));
   }
 
   start(session: Session, remember: boolean): void {

@@ -1,3 +1,4 @@
+import { Can } from '@core/auth/can-directive';
 import { Component, computed, inject } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { TranslocoPipe } from '@jsverse/transloco';
@@ -27,7 +28,7 @@ type Column = 'employee' | 'amount' | 'outstanding' | 'status' | 'actions';
 
 @Component({
   selector: 'app-advances-tab',
-  imports: [Badge, Button, DataTable, DataTableCell, TranslocoPipe],
+  imports: [Can, Badge, Button, DataTable, DataTableCell, TranslocoPipe],
   templateUrl: './advances-tab.html',
   styleUrl: '../styles/tab.scss',
 })

@@ -2,7 +2,7 @@
   [heading]="'requisition.list.title' | transloco"
   [subheading]="'requisition.list.subtitle' | transloco"
 >
-  <a appButton variant="primary" icon="plus" routerLink="new">
+  <a *appCan="'PUR-Requisitions-Create'" appButton variant="primary" icon="plus" routerLink="new">
     {{ 'requisition.list.create' | transloco }}
   </a>
 </app-page-header>

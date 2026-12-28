@@ -1,3 +1,4 @@
+import { Can } from '@core/auth/can-directive';
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { Router, RouterLink } from '@angular/router';
@@ -28,6 +29,7 @@ import { QuotationDialog } from '../quotation-dialog/quotation-dialog';
 @Component({
   selector: 'app-rfq-details-page',
   imports: [
+    Can,
     Alert,
     Badge,
     Button,

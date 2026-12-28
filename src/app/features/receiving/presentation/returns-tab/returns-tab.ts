@@ -1,3 +1,4 @@
+import { Can } from '@core/auth/can-directive';
 import { Component, computed, inject, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { TranslocoPipe } from '@jsverse/transloco';
@@ -26,7 +27,7 @@ type ReturnColumn = 'number' | 'product' | 'supplier' | 'quantity' | 'status' | 
 
 @Component({
   selector: 'app-returns-tab',
-  imports: [Badge, Button, DataTable, DataTableCell, TranslocoPipe],
+  imports: [Can, Badge, Button, DataTable, DataTableCell, TranslocoPipe],
   templateUrl: './returns-tab.html',
   styleUrl: '../styles/tab.scss',
 })

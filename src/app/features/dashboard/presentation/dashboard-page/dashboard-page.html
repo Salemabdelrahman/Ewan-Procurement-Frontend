@@ -10,7 +10,7 @@
 } @else {
   @let figures = data.value();
   <ul class="tiles">
-    @for (tile of tiles; track tile.field) {
+    @for (tile of tiles(); track tile.field) {
       <li>
         <a class="tile" [routerLink]="tile.link" [queryParams]="tile.query">
           <span class="value" dir="ltr">{{ figure(figures, tile.field) }}</span>

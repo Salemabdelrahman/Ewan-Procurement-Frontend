@@ -1,3 +1,4 @@
+import { Can } from '@core/auth/can-directive';
 import { Component, computed, inject } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
@@ -20,7 +21,7 @@ type ServiceColumn = 'number' | 'supplier' | 'service' | 'amount' | 'actions';
 
 @Component({
   selector: 'app-awaiting-tab',
-  imports: [Button, DataTable, DataTableCell, TranslocoPipe],
+  imports: [Can, Button, DataTable, DataTableCell, TranslocoPipe],
   templateUrl: './awaiting-tab.html',
   styleUrl: '../styles/tab.scss',
 })

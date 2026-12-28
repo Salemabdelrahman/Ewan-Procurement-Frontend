@@ -117,7 +117,7 @@ function setup(dialogData: unknown = {}) {
       { provide: InventoryGateway, useValue: gateway },
       { provide: DIALOG_DATA, useValue: dialogData },
       { provide: DialogRef, useValue: ref },
-      { provide: SessionStore, useValue: { user: () => ({ id: '7' }) } },
+      { provide: SessionStore, useValue: { user: () => ({ id: '7' }), hasPermission: () => true } },
     ],
   });
   return { gateway, ref };

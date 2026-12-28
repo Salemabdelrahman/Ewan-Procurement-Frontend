@@ -2,9 +2,11 @@ import {
   ApplicationConfig,
   ErrorHandler,
   inject,
+  provideAppInitializer,
   provideBrowserGlobalErrorListeners,
 } from '@angular/core';
 import { provideRouter, withComponentInputBinding, withInMemoryScrolling } from '@angular/router';
+import { AccessSync } from '@core/auth/access-sync';
 import { SessionStore } from '@core/auth/session-store';
 import { GlobalErrorHandler } from '@core/errors/global-error-handler';
 import { provideHttp } from '@core/http/provide-http';
@@ -25,6 +27,7 @@ export const appConfig: ApplicationConfig = {
     provideHttp(),
     provideI18n(),
     ...GATEWAY_PROVIDERS,
+    provideAppInitializer(() => inject(AccessSync).load()),
     {
       provide: PermissionChecker,
       useFactory: (): PermissionChecker => {

@@ -1,3 +1,4 @@
+import { Can } from '@core/auth/can-directive';
 import { Component, computed, inject } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { Router, RouterLink } from '@angular/router';
@@ -19,7 +20,7 @@ type Column = 'number' | 'supplier' | 'total' | 'outstanding' | 'due' | 'status'
 
 @Component({
   selector: 'app-invoices-tab',
-  imports: [Badge, Button, DataTable, DataTableCell, RouterLink, TranslocoPipe],
+  imports: [Can, Badge, Button, DataTable, DataTableCell, RouterLink, TranslocoPipe],
   templateUrl: './invoices-tab.html',
   styleUrl: '../styles/tab.scss',
 })

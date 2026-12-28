@@ -25,7 +25,13 @@
     </span>
   </ng-template>
   <ng-template appCell="actions" [appCellOf]="candidates()" let-row>
-    <button appButton type="button" size="sm" (click)="register(row)">
+    <button
+      *appCan="'PUR-Custody-Manage'"
+      appButton
+      type="button"
+      size="sm"
+      (click)="register(row)"
+    >
       {{ 'custody.assets.register' | transloco }}
     </button>
   </ng-template>
@@ -61,7 +67,13 @@
     </span>
   </ng-template>
   <ng-template appCell="actions" [appCellOf]="assets()" let-row>
-    <button appButton type="button" size="sm" (click)="transfer(row)">
+    <button
+      *appCan="'PUR-Custody-Manage'"
+      appButton
+      type="button"
+      size="sm"
+      (click)="transfer(row)"
+    >
       {{ 'custody.assets.transfer' | transloco }}
     </button>
   </ng-template>

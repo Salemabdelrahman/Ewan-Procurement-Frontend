@@ -2,7 +2,7 @@ import { HttpClient, HttpContext, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { API_BASE_URL } from '@core/config/api-base-url.token';
 import { HANDLE_ERROR_LOCALLY } from '@core/http/http-context';
-import { forkJoin, map, Observable } from 'rxjs';
+import { catchError, forkJoin, map, Observable, of, throwError } from 'rxjs';
 import { DashboardGateway } from '../application/dashboard-gateway';
 import { DashboardFigures } from '../domain/dashboard.model';
 
@@ -28,7 +28,12 @@ export class DashboardApiGateway extends DashboardGateway {
   }
 
   private overdue(path: string): Observable<{ readonly totalCount: number }> {
-    return this.get(path, new HttpParams({ fromObject: { overdueOnly: true, pageSize: 1 } }));
+    const params = new HttpParams({ fromObject: { overdueOnly: true, pageSize: 1 } });
+    return this.get<{ readonly totalCount: number }>(path, params).pipe(
+      catchError((error: { readonly status?: number }) =>
+        error.status === 403 ? of({ totalCount: 0 }) : throwError(() => error),
+      ),
+    );
   }
 
   private get<T>(path: string, params?: HttpParams): Observable<T> {

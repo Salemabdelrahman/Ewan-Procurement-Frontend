@@ -20,6 +20,7 @@
     <span class="spacer"></span>
     @if (details.canSend) {
       <button
+        *appCan="'PUR-Procurement-Manage'"
         appButton
         type="button"
         variant="primary"
@@ -31,12 +32,20 @@
       </button>
     }
     @if (details.canQuote) {
-      <button appButton type="button" variant="primary" icon="plus" (click)="quote(details)">
+      <button
+        *appCan="'PUR-Procurement-Manage'"
+        appButton
+        type="button"
+        variant="primary"
+        icon="plus"
+        (click)="quote(details)"
+      >
         {{ 'procurement.rfq.addQuotation' | transloco }}
       </button>
     }
     @if (details.status === 4 && !details.purchaseOrderId) {
       <button
+        *appCan="'PUR-Procurement-Manage'"
         appButton
         type="button"
         variant="primary"
@@ -52,7 +61,14 @@
       </a>
     }
     @if (details.canCancel) {
-      <button appButton type="button" icon="close" [disabled]="busy()" (click)="cancel(details)">
+      <button
+        *appCan="'PUR-Procurement-Manage'"
+        appButton
+        type="button"
+        icon="close"
+        [disabled]="busy()"
+        (click)="cancel(details)"
+      >
         {{ 'procurement.rfq.cancel' | transloco }}
       </button>
     }
@@ -156,6 +172,7 @@
           </p>
           @if (details.canAward && quotation.compliant && !quotation.expired) {
             <button
+              *appCan="'PUR-Procurement-Manage'"
               appButton
               type="button"
               size="sm"

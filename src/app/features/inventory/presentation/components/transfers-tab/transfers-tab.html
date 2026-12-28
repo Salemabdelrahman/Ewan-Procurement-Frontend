@@ -7,7 +7,14 @@
   };
 
 <div class="toolbar">
-  <button appButton type="button" variant="primary" icon="plus" (click)="create()">
+  <button
+    *appCan="'PUR-Inventory-Operate'"
+    appButton
+    type="button"
+    variant="primary"
+    icon="plus"
+    (click)="create()"
+  >
     {{ 'inventory.transfer.title' | transloco }}
   </button>
 </div>
@@ -51,6 +58,7 @@
     <span class="row-actions">
       @if (row.canDispatch) {
         <button
+          *appCan="'PUR-Inventory-Operate'"
           appButton
           type="button"
           size="sm"
@@ -63,6 +71,7 @@
       }
       @if (row.canReceive) {
         <button
+          *appCan="'PUR-Inventory-Operate'"
           appButton
           type="button"
           size="sm"
@@ -75,6 +84,7 @@
       }
       @if (row.canCancel) {
         <button
+          *appCan="'PUR-Inventory-Operate'"
           appButton
           type="button"
           size="sm"

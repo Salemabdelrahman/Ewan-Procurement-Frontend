@@ -14,16 +14,46 @@ interface Tile {
   readonly field: keyof DashboardFigures;
   readonly link: string;
   readonly query?: Readonly<Record<string, string>>;
+  readonly permission?: string;
 }
 
 const TILES: readonly Tile[] = [
   { field: 'pendingRequisitions', link: '/requisitions' },
-  { field: 'overdueApprovals', link: '/reports', query: { report: 'approvals' } },
-  { field: 'openPurchaseOrderValue', link: '/reports', query: { report: 'openOrders' } },
-  { field: 'overduePurchaseOrders', link: '/reports', query: { report: 'openOrders' } },
-  { field: 'partiallyReceivedPurchaseOrders', link: '/receiving' },
-  { field: 'dueInvoices', link: '/reports', query: { report: 'supplierAging' } },
-  { field: 'unsettledAdvances', link: '/reports', query: { report: 'advances' } },
+  {
+    field: 'overdueApprovals',
+    link: '/reports',
+    query: { report: 'approvals' },
+    permission: 'PUR-Reports-View',
+  },
+  {
+    field: 'openPurchaseOrderValue',
+    link: '/reports',
+    query: { report: 'openOrders' },
+    permission: 'PUR-Reports-View',
+  },
+  {
+    field: 'overduePurchaseOrders',
+    link: '/reports',
+    query: { report: 'openOrders' },
+    permission: 'PUR-Reports-View',
+  },
+  {
+    field: 'partiallyReceivedPurchaseOrders',
+    link: '/receiving',
+    permission: 'PUR-Receiving-View',
+  },
+  {
+    field: 'dueInvoices',
+    link: '/reports',
+    query: { report: 'supplierAging' },
+    permission: 'PUR-Reports-View',
+  },
+  {
+    field: 'unsettledAdvances',
+    link: '/reports',
+    query: { report: 'advances' },
+    permission: 'PUR-Reports-View',
+  },
 ];
 
 @Component({
@@ -33,11 +63,14 @@ const TILES: readonly Tile[] = [
   styleUrl: './dashboard-page.scss',
 })
 export class DashboardPage {
-  private readonly user = inject(SessionStore).user;
+  private readonly session = inject(SessionStore);
+  private readonly user = this.session.user;
   private readonly language = inject(LanguageService).current;
   private readonly gateway = inject(DashboardGateway);
 
-  protected readonly tiles = TILES;
+  protected readonly tiles = computed(() =>
+    TILES.filter((tile) => !tile.permission || this.session.hasPermission(tile.permission)),
+  );
   protected readonly data = rxResource({ stream: () => this.gateway.figures() });
 
   protected readonly name = computed(() => {

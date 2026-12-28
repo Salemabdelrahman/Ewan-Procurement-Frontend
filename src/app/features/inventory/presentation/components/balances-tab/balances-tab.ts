@@ -1,3 +1,4 @@
+import { Can } from '@core/auth/can-directive';
 import { Component, computed, inject, input, linkedSignal, output, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { TranslocoPipe } from '@jsverse/transloco';
@@ -34,6 +35,7 @@ type BalanceColumn =
 @Component({
   selector: 'app-balances-tab',
   imports: [
+    Can,
     Badge,
     Button,
     DataTable,

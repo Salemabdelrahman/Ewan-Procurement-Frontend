@@ -20,6 +20,7 @@
     <span class="spacer"></span>
     @if (details.canSubmit) {
       <button
+        *appCan="'PUR-Procurement-Manage'"
         appButton
         type="button"
         variant="primary"
@@ -32,6 +33,7 @@
     }
     @if (details.canSend) {
       <button
+        *appCan="'PUR-Procurement-Manage'"
         appButton
         type="button"
         variant="primary"
@@ -43,7 +45,13 @@
       </button>
     }
     @if (details.canRevise) {
-      <button appButton type="button" icon="edit" (click)="revise(details)">
+      <button
+        *appCan="'PUR-Procurement-Manage'"
+        appButton
+        type="button"
+        icon="edit"
+        (click)="revise(details)"
+      >
         {{ 'procurement.order.revise' | transloco }}
       </button>
     }
@@ -51,7 +59,14 @@
       {{ 'procurement.order.print' | transloco }}
     </button>
     @if (details.canCancel) {
-      <button appButton type="button" icon="close" [disabled]="busy()" (click)="cancel(details)">
+      <button
+        *appCan="'PUR-Procurement-Manage'"
+        appButton
+        type="button"
+        icon="close"
+        [disabled]="busy()"
+        (click)="cancel(details)"
+      >
         {{ 'procurement.order.cancel' | transloco }}
       </button>
     }

@@ -24,7 +24,13 @@
     <span class="strong" dir="ltr">{{ row.goodsReceiptNumber }}</span>
   </ng-template>
   <ng-template appCell="actions" [appCellOf]="lines()" let-row>
-    <button appButton type="button" size="sm" (click)="create(row)">
+    <button
+      *appCan="'PUR-Receiving-Receive'"
+      appButton
+      type="button"
+      size="sm"
+      (click)="create(row)"
+    >
       {{ 'receiving.returns.create' | transloco }}
     </button>
   </ng-template>
@@ -72,12 +78,26 @@
   <ng-template appCell="actions" [appCellOf]="returns()" let-row>
     <span class="row-actions">
       @if (row.canApprove) {
-        <button appButton type="button" size="sm" [disabled]="busy()" (click)="approve(row)">
+        <button
+          *appCan="'PUR-Receiving-Inspect'"
+          appButton
+          type="button"
+          size="sm"
+          [disabled]="busy()"
+          (click)="approve(row)"
+        >
           {{ 'receiving.returns.approve' | transloco }}
         </button>
       }
       @if (row.canDispatch) {
-        <button appButton type="button" size="sm" [disabled]="busy()" (click)="ship(row)">
+        <button
+          *appCan="'PUR-Receiving-Receive'"
+          appButton
+          type="button"
+          size="sm"
+          [disabled]="busy()"
+          (click)="ship(row)"
+        >
           {{ 'receiving.returns.dispatch' | transloco }}
         </button>
       }

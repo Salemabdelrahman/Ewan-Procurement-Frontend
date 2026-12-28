@@ -1,3 +1,5 @@
+import { AccessGateway } from '@core/auth/access-gateway';
+import { AccessApiGateway } from '@features/auth/infrastructure/access-api-gateway';
 import { Provider } from '@angular/core';
 import { AuthGateway } from '@core/auth/auth-gateway';
 import { AuthApiGateway } from '@features/auth/infrastructure/auth-api-gateway';
@@ -35,6 +37,7 @@ import { RequisitionApiGateway } from '@features/requisitions/infrastructure/req
 
 /** Production adapters. Development builds replace this file (see angular.json). */
 export const GATEWAY_PROVIDERS: Provider[] = [
+  { provide: AccessGateway, useClass: AccessApiGateway },
   { provide: AuthGateway, useClass: AuthApiGateway },
   { provide: WorkflowGateway, useClass: WorkflowApiGateway },
   { provide: ApprovalInboxGateway, useClass: ApprovalInboxApiGateway },

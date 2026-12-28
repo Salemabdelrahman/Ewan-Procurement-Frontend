@@ -18,6 +18,7 @@
     <span class="spacer"></span>
     @if (details.canMatch) {
       <button
+        *appCan="'PUR-Finance-Manage'"
         appButton
         type="button"
         variant="primary"
@@ -29,12 +30,19 @@
       </button>
     }
     @if (details.canOverride) {
-      <button appButton type="button" [disabled]="busy()" (click)="override(details)">
+      <button
+        *appCan="'PUR-Finance-Approve'"
+        appButton
+        type="button"
+        [disabled]="busy()"
+        (click)="override(details)"
+      >
         {{ 'finance.invoice.override' | transloco }}
       </button>
     }
     @if (details.canPost) {
       <button
+        *appCan="'PUR-Finance-Manage'"
         appButton
         type="button"
         variant="primary"
@@ -46,15 +54,28 @@
       </button>
     }
     @if (details.canRequestPayment) {
-      <button appButton type="button" variant="primary" (click)="pay(details)">
+      <button
+        *appCan="'PUR-Finance-Manage'"
+        appButton
+        type="button"
+        variant="primary"
+        (click)="pay(details)"
+      >
         {{ 'finance.invoice.pay' | transloco }}
       </button>
-      <button appButton type="button" (click)="credit(details)">
+      <button *appCan="'PUR-Finance-Manage'" appButton type="button" (click)="credit(details)">
         {{ 'finance.invoice.credit' | transloco }}
       </button>
     }
     @if (details.canCancel) {
-      <button appButton type="button" icon="close" [disabled]="busy()" (click)="cancel(details)">
+      <button
+        *appCan="'PUR-Finance-Manage'"
+        appButton
+        type="button"
+        icon="close"
+        [disabled]="busy()"
+        (click)="cancel(details)"
+      >
         {{ 'finance.invoice.cancel' | transloco }}
       </button>
     }

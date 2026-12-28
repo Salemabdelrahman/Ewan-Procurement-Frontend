@@ -1,3 +1,4 @@
+import { Can } from '@core/auth/can-directive';
 import { Component, computed, inject, input } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
@@ -35,6 +36,7 @@ type Column = 'product' | 'order' | 'quantity' | 'accepted' | 'price' | 'ordered
 @Component({
   selector: 'app-invoice-details-page',
   imports: [
+    Can,
     Alert,
     Badge,
     Button,

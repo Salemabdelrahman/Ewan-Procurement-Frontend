@@ -20,6 +20,7 @@
     {{ 'procurement.demands.selected' | transloco: { count: selection().length } }}
   </span>
   <button
+    *appCan="'PUR-Procurement-Manage'"
     appButton
     type="button"
     variant="primary"
@@ -29,7 +30,13 @@
   >
     {{ 'procurement.demands.requestQuotes' | transloco }}
   </button>
-  <button appButton type="button" [disabled]="selection().length === 0" (click)="buyDirect()">
+  <button
+    *appCan="'PUR-Procurement-Manage'"
+    appButton
+    type="button"
+    [disabled]="selection().length === 0"
+    (click)="buyDirect()"
+  >
     {{ 'procurement.demands.buyDirect' | transloco }}
   </button>
 </div>

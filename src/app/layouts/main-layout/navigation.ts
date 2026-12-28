@@ -36,23 +36,59 @@ export const NAVIGATION: readonly NavGroup[] = [
     labelKey: 'nav.groups.warehouse',
     items: [
       { labelKey: 'nav.warehouses', icon: 'building', path: '/warehouses', release: 'R1' },
-      { labelKey: 'nav.inventory', icon: 'inventory', path: '/inventory', release: 'R1' },
-      { labelKey: 'nav.receiving', icon: 'receiving', path: '/receiving', release: 'R1' },
+      {
+        labelKey: 'nav.inventory',
+        icon: 'inventory',
+        path: '/inventory',
+        release: 'R1',
+        permission: 'PUR-Inventory-View',
+      },
+      {
+        labelKey: 'nav.receiving',
+        icon: 'receiving',
+        path: '/receiving',
+        release: 'R1',
+        permission: 'PUR-Receiving-View',
+      },
     ],
   },
   {
     labelKey: 'nav.groups.purchasing',
     items: [
-      { labelKey: 'nav.procurement', icon: 'procurement', path: '/procurement', release: 'R1' },
+      {
+        labelKey: 'nav.procurement',
+        icon: 'procurement',
+        path: '/procurement',
+        release: 'R1',
+        permission: 'PUR-Procurement-View',
+      },
       { labelKey: 'nav.suppliers', icon: 'supplier', path: '/suppliers', release: 'R1' },
     ],
   },
   {
     labelKey: 'nav.groups.finance',
     items: [
-      { labelKey: 'nav.finance', icon: 'finance', path: '/finance', release: 'R1' },
-      { labelKey: 'nav.custodyAssets', icon: 'wallet', path: '/custody-assets', release: 'R1' },
-      { labelKey: 'nav.reporting', icon: 'reports', path: '/reports', release: 'R1' },
+      {
+        labelKey: 'nav.finance',
+        icon: 'finance',
+        path: '/finance',
+        release: 'R1',
+        permission: 'PUR-Finance-View',
+      },
+      {
+        labelKey: 'nav.custodyAssets',
+        icon: 'wallet',
+        path: '/custody-assets',
+        release: 'R1',
+        permission: 'PUR-Custody-View',
+      },
+      {
+        labelKey: 'nav.reporting',
+        icon: 'reports',
+        path: '/reports',
+        release: 'R1',
+        permission: 'PUR-Reports-View',
+      },
     ],
   },
   {
@@ -71,6 +107,7 @@ export const NAVIGATION: readonly NavGroup[] = [
         icon: 'network',
         path: '/approvals/definitions',
         release: 'R1',
+        permission: 'PUR-Workflow-Manage',
       },
     ],
   },

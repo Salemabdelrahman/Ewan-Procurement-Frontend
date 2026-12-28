@@ -1,3 +1,5 @@
+import { AccessGateway } from '@core/auth/access-gateway';
+import { AccessApiGateway } from '@features/auth/infrastructure/access-api-gateway';
 import { Provider } from '@angular/core';
 import { AuthGateway } from '@core/auth/auth-gateway';
 import { environment } from '@env/environment';
@@ -36,6 +38,7 @@ import { RequisitionGateway } from '@features/requisitions/application/requisiti
 import { RequisitionApiGateway } from '@features/requisitions/infrastructure/requisition-api-gateway';
 
 export const GATEWAY_PROVIDERS: Provider[] = [
+  { provide: AccessGateway, useClass: AccessApiGateway },
   { provide: AuthGateway, useClass: environment.mockAuth ? MockAuthGateway : AuthApiGateway },
   { provide: WorkflowGateway, useClass: WorkflowApiGateway },
   { provide: ApprovalInboxGateway, useClass: ApprovalInboxApiGateway },

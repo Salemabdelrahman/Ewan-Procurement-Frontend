@@ -45,6 +45,7 @@
     <span class="row-actions">
       @if (row.canApprove) {
         <button
+          *appCan="'PUR-Finance-Approve'"
           appButton
           type="button"
           size="sm"
@@ -56,6 +57,7 @@
       }
       @if (row.canExecute) {
         <button
+          *appCan="'PUR-Finance-Approve'"
           appButton
           type="button"
           size="sm"
@@ -66,20 +68,48 @@
         </button>
       }
       @if (row.canConfirm) {
-        <button appButton type="button" size="sm" [disabled]="busy()" (click)="confirm(row)">
+        <button
+          *appCan="'PUR-Finance-Approve'"
+          appButton
+          type="button"
+          size="sm"
+          [disabled]="busy()"
+          (click)="confirm(row)"
+        >
           {{ 'finance.payments.confirm' | transloco }}
         </button>
-        <button appButton type="button" size="sm" [disabled]="busy()" (click)="fail(row)">
+        <button
+          *appCan="'PUR-Finance-Approve'"
+          appButton
+          type="button"
+          size="sm"
+          [disabled]="busy()"
+          (click)="fail(row)"
+        >
           {{ 'finance.payments.fail' | transloco }}
         </button>
       }
       @if (row.canRetry) {
-        <button appButton type="button" size="sm" [disabled]="busy()" (click)="move(row, 'retry')">
+        <button
+          *appCan="'PUR-Finance-Approve'"
+          appButton
+          type="button"
+          size="sm"
+          [disabled]="busy()"
+          (click)="move(row, 'retry')"
+        >
           {{ 'finance.payments.retry' | transloco }}
         </button>
       }
       @if (row.canCancel) {
-        <button appButton type="button" size="sm" [disabled]="busy()" (click)="move(row, 'cancel')">
+        <button
+          *appCan="'PUR-Finance-Manage'"
+          appButton
+          type="button"
+          size="sm"
+          [disabled]="busy()"
+          (click)="move(row, 'cancel')"
+        >
           {{ 'finance.payments.cancel' | transloco }}
         </button>
       }

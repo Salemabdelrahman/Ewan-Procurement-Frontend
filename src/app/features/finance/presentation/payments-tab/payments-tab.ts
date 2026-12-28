@@ -1,3 +1,4 @@
+import { Can } from '@core/auth/can-directive';
 import { Component, computed, inject } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { TranslocoPipe } from '@jsverse/transloco';
@@ -18,7 +19,7 @@ type Column = 'invoice' | 'supplier' | 'amount' | 'status' | 'actions';
 
 @Component({
   selector: 'app-payments-tab',
-  imports: [Badge, Button, DataTable, DataTableCell, TranslocoPipe],
+  imports: [Can, Badge, Button, DataTable, DataTableCell, TranslocoPipe],
   templateUrl: './payments-tab.html',
   styleUrl: '../styles/tab.scss',
 })

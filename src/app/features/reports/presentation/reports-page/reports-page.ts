@@ -1,3 +1,4 @@
+import { SessionStore } from '@core/auth/session-store';
 import { Component, computed, inject, input, linkedSignal, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
@@ -46,9 +47,14 @@ export class ReportsPage {
   private readonly transloco = inject(TranslocoService);
   private readonly toast = inject(ToastService);
 
-  protected readonly reports = REPORTS;
+  private readonly session = inject(SessionStore);
+  protected readonly reports = computed(() =>
+    REPORTS.filter(
+      (item) => item.key !== 'audit' || this.session.hasPermission('PUR-Reports-Audit'),
+    ),
+  );
   protected readonly selected = linkedSignal(
-    () => REPORTS.find((item) => item.key === this.report()) ?? REPORTS[0],
+    () => this.reports().find((item) => item.key === this.report()) ?? REPORTS[0],
   );
   protected readonly from = signal('');
   protected readonly to = signal('');
@@ -110,7 +116,7 @@ export class ReportsPage {
   }
 
   private readonly optionList = lastResult(() =>
-    REPORTS.map((item) => ({
+    this.reports().map((item) => ({
       value: item.key,
       label: this.transloco.translate(`reports.names.${item.key}`),
     })),

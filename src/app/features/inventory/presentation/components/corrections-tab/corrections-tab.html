@@ -74,6 +74,7 @@
     <span class="row-actions">
       @if (row.canReview) {
         <button
+          *appCan="'PUR-Inventory-Approve'"
           appButton
           type="button"
           size="sm"
@@ -84,6 +85,7 @@
           {{ 'inventory.corrections.approve' | transloco }}
         </button>
         <button
+          *appCan="'PUR-Inventory-Approve'"
           appButton
           type="button"
           size="sm"

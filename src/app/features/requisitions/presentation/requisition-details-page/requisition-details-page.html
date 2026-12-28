@@ -21,6 +21,7 @@
         {{ 'requisition.details.edit' | transloco }}
       </a>
       <button
+        *appCan="'PUR-Requisitions-Create'"
         appButton
         type="button"
         variant="primary"
@@ -33,6 +34,7 @@
     }
     @if (details.canAllocate) {
       <button
+        *appCan="'PUR-Requisitions-Allocate'"
         appButton
         type="button"
         variant="primary"
@@ -45,6 +47,7 @@
     }
     @if (details.canWithdraw) {
       <button
+        *appCan="'PUR-Requisitions-Create'"
         appButton
         type="button"
         icon="close"
@@ -56,6 +59,7 @@
     }
     @if (details.canCancelRemainder) {
       <button
+        *appCan="'PUR-Requisitions-Create'"
         appButton
         type="button"
         icon="close"

@@ -1,3 +1,4 @@
+import { Can } from '@core/auth/can-directive';
 import { Component, computed, inject, input, output, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { TranslocoPipe } from '@jsverse/transloco';
@@ -22,7 +23,7 @@ type PendingColumn = 'product' | 'warehouse' | 'quantity' | 'reason' | 'by' | 'a
 
 @Component({
   selector: 'app-returns-tab',
-  imports: [Button, DataTable, DataTableCell, Quantity, TranslocoPipe],
+  imports: [Can, Button, DataTable, DataTableCell, Quantity, TranslocoPipe],
   templateUrl: './returns-tab.html',
   styleUrl: '../../styles/tab.scss',
 })
