@@ -7,7 +7,10 @@
     "balances": "الأرصدة",
     "reservations": "الحجوزات",
     "issues": "أذونات الصرف",
-    "movements": "حركة المخزون"
+    "movements": "حركة المخزون",
+    "transfers": "التحويلات",
+    "corrections": "التسويات والجرد",
+    "returns": "المرتجعات"
   },
   "summary": {
     "products": "منتجات لها رصيد",
@@ -35,7 +38,16 @@
     "beneficiary": "المستفيد",
     "status": "الحالة",
     "type": "نوع الحركة",
-    "actions": "إجراءات"
+    "actions": "إجراءات",
+    "route": "من وإلى",
+    "items": "المنتجات",
+    "reason": "السبب",
+    "reasonCode": "نوع السبب",
+    "kind": "النوع",
+    "delta": "الفرق",
+    "after": "بعد الاعتماد",
+    "requestedBy": "قدّمه",
+    "returned": "المرتجع"
   },
   "conditions": {
     "usable": "صالحة",
@@ -63,7 +75,9 @@
     "empty": "لا توجد أرصدة",
     "emptyHint": "سجّل رصيد أول المدة لأول منتج",
     "expiredTag": "منتهي",
-    "reserve": "حجز"
+    "reserve": "حجز",
+    "adjust": "تسوية",
+    "count": "جرد"
   },
   "opening": {
     "title": "رصيد أول المدة",
@@ -113,5 +127,100 @@
     "export": "تصدير Excel (CSV)",
     "empty": "لا توجد حركات",
     "emptyHint": "كل رصيد وحجز وصرف يظهر هنا"
+  },
+  "reasons": {
+    "DAMAGE": "تلف",
+    "LOSS": "فقد أو عجز",
+    "FOUND": "زيادة ظهرت",
+    "CORRECTION": "تصحيح خطأ إدخال",
+    "EXPIRY": "انتهاء صلاحية"
+  },
+  "adjust": {
+    "title": "طلب تسوية",
+    "direction": "اتجاه التسوية",
+    "decrease": "نقص",
+    "increase": "زيادة",
+    "current": "الموجود: {{ onHand }} {{ unit }}، المتاح: {{ available }}",
+    "hint": "الرصيد لا يتغير إلا بعد اعتماد شخص آخر.",
+    "saved": "تم إرسال التسوية للاعتماد"
+  },
+  "count": {
+    "title": "تسجيل جرد",
+    "counted": "الكمية الفعلية بعد العد",
+    "saved": "تم تسجيل الجرد وينتظر الاعتماد"
+  },
+  "transfer": {
+    "title": "تحويل جديد",
+    "source": "من مخزن",
+    "destination": "إلى مخزن",
+    "location": "الموقع في مخزن الوصول",
+    "pickSource": "اختر المخزن المصدر لتظهر أرصدته.",
+    "addLine": "إضافة منتج",
+    "removeLine": "حذف",
+    "warehousesRequired": "اختر مخزن المصدر ومخزن الوصول.",
+    "incomplete": "اختر المنتج واكتب كمية أكبر من صفر.",
+    "tooMuch": "الكمية أكبر من المتاح.",
+    "duplicate": "هذا الرصيد مكرر في أكثر من سطر.",
+    "hint": "يُحفظ كمسودة، ولا تخرج البضاعة إلا عند الإرسال.",
+    "saved": "تم حفظ التحويل"
+  },
+  "transfers": {
+    "empty": "لا توجد تحويلات جارية",
+    "emptyHint": "التحويلات المستلمة تظهر في حركة المخزون",
+    "to": "إلى {{ warehouse }}",
+    "status": {
+      "draft": "مسودة",
+      "inTransit": "في الطريق",
+      "received": "مستلم",
+      "cancelled": "ملغي"
+    },
+    "dispatch": "إرسال",
+    "dispatchMessage": "ستخرج الكميات من {{ source }} وتبقى في الطريق حتى يستلمها {{ destination }}.",
+    "dispatchDone": "تم الإرسال",
+    "receive": "استلام",
+    "receiveMessage": "ستدخل الكميات رصيد {{ destination }}.",
+    "receiveDone": "تم الاستلام",
+    "cancel": "إلغاء التحويل",
+    "cancelMessage": "سيُلغى التحويل من {{ source }} إلى {{ destination }}، وما خرج منه يرجع للمصدر.",
+    "cancelDone": "تم إلغاء التحويل"
+  },
+  "corrections": {
+    "hint": "من سجّل التسوية أو الجرد لا يعتمده.",
+    "empty": "لا توجد تسويات أو جرد بانتظار الاعتماد",
+    "emptyHint": "ابدأ من تبويب الأرصدة",
+    "adjustment": "تسوية",
+    "count": "جرد",
+    "stale": "الرصيد تغير، يلزم جرد جديد",
+    "approve": "اعتماد",
+    "approveMessage": "سيصبح رصيد {{ product }}: {{ quantity }} {{ unit }}.",
+    "approved": "تم الاعتماد",
+    "reject": "رفض",
+    "rejectMessage": "سيُرفض الطلب الخاص بـ {{ product }} ولن يتغير الرصيد.",
+    "rejected": "تم الرفض",
+    "waiting": "بانتظار مراجع آخر"
+  },
+  "returns": {
+    "mine": "ما استلمته ويمكن إرجاعه",
+    "mineEmpty": "لا يوجد ما يمكن إرجاعه",
+    "mineEmptyHint": "يظهر هنا ما أقررت باستلامه",
+    "pending": "مرتجعات بانتظار الفحص",
+    "pendingEmpty": "لا توجد مرتجعات بانتظار الفحص",
+    "pendingEmptyHint": "تظهر هنا بعد طلب الإرجاع",
+    "giveBack": "إرجاع",
+    "inspect": "فحص واستلام",
+    "reject": "رفض",
+    "rejectMessage": "سيُرفض إرجاع {{ product }} وتبقى الكمية مع المستفيد.",
+    "rejected": "تم رفض المرتجع"
+  },
+  "return": {
+    "title": "إرجاع للمخزن",
+    "returnable": "يمكن إرجاع: {{ quantity }} {{ unit }}",
+    "hint": "لا يدخل الرصيد إلا بعد فحص أمين المخزن.",
+    "saved": "تم طلب الإرجاع"
+  },
+  "inspect": {
+    "title": "فحص المرتجع",
+    "hint": "الصالح فقط هو الذي يمكن حجزه وصرفه بعد ذلك.",
+    "saved": "تم استلام المرتجع"
   }
 }

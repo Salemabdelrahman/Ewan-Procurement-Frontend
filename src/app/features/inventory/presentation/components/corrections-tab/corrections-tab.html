@@ -1,0 +1,100 @@
+@let headers =
+  {
+    product: 'inventory.fields.product' | transloco,
+    kind: 'inventory.fields.kind' | transloco,
+    current: 'inventory.fields.onHand' | transloco,
+    delta: 'inventory.fields.delta' | transloco,
+    after: 'inventory.fields.after' | transloco,
+    reason: 'inventory.fields.reason' | transloco,
+    by: 'inventory.fields.requestedBy' | transloco,
+    actions: 'inventory.fields.actions' | transloco,
+  };
+
+<p class="hint">{{ 'inventory.corrections.hint' | transloco }}</p>
+
+<app-data-table
+  [caption]="'inventory.tabs.corrections' | transloco"
+  [columns]="columns(headers)"
+  [rows]="rows()"
+  [rowKey]="rowKey"
+  [loading]="queues.isLoading()"
+  [failed]="!!queues.error()"
+  [emptyHeading]="'inventory.corrections.empty' | transloco"
+  [emptyMessage]="'inventory.corrections.emptyHint' | transloco"
+  (retry)="queues.reload()"
+>
+  <ng-template appCell="product" [appCellOf]="rows()" let-row>
+    <span class="cell">
+      <span class="strong">{{ row.productName }}</span>
+      <small dir="ltr"
+        >{{ row.productCode }}
+        @if (row.lotNumber) {
+          · {{ row.lotNumber }}
+        }
+      </small>
+    </span>
+  </ng-template>
+  <ng-template appCell="kind" [appCellOf]="rows()" let-row>
+    <span class="cell">
+      @if (row.document === 'adjustments') {
+        <app-badge>{{ 'inventory.corrections.adjustment' | transloco }}</app-badge>
+      } @else {
+        <app-badge tone="info">{{ 'inventory.corrections.count' | transloco }}</app-badge>
+      }
+      <small>{{ row.warehouseName }}</small>
+      @if (row.stale) {
+        <app-badge tone="danger">{{ 'inventory.corrections.stale' | transloco }}</app-badge>
+      }
+    </span>
+  </ng-template>
+  <ng-template appCell="current" [appCellOf]="rows()" let-row>
+    <app-quantity [value]="row.current" [unit]="row.unit" />
+  </ng-template>
+  <ng-template appCell="delta" [appCellOf]="rows()" let-row>
+    <span class="strong" dir="ltr">{{ row.delta > 0 ? '+' + row.delta : row.delta }}</span>
+  </ng-template>
+  <ng-template appCell="after" [appCellOf]="rows()" let-row>
+    <app-quantity [value]="row.after" />
+  </ng-template>
+  <ng-template appCell="reason" [appCellOf]="rows()" let-row>
+    <span class="cell">
+      @if (row.reasonKey) {
+        <span>{{ 'inventory.reasons.' + row.reasonKey | transloco }}</span>
+      }
+      <small>{{ row.reason }}</small>
+    </span>
+  </ng-template>
+  <ng-template appCell="by" [appCellOf]="rows()" let-row>
+    <span class="cell">
+      <span>{{ row.by }}</span>
+      <small>{{ dateTime(row.at) }}</small>
+    </span>
+  </ng-template>
+  <ng-template appCell="actions" [appCellOf]="rows()" let-row>
+    <span class="row-actions">
+      @if (row.canReview) {
+        <button
+          appButton
+          type="button"
+          size="sm"
+          variant="primary"
+          [loading]="busyId() === row.id"
+          (click)="approve(row)"
+        >
+          {{ 'inventory.corrections.approve' | transloco }}
+        </button>
+        <button
+          appButton
+          type="button"
+          size="sm"
+          [disabled]="busyId() === row.id"
+          (click)="reject(row)"
+        >
+          {{ 'inventory.corrections.reject' | transloco }}
+        </button>
+      } @else {
+        <small>{{ 'inventory.corrections.waiting' | transloco }}</small>
+      }
+    </span>
+  </ng-template>
+</app-data-table>

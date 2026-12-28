@@ -90,13 +90,19 @@
     <app-quantity class="strong" [value]="row.available" />
   </ng-template>
   <ng-template appCell="actions" [appCellOf]="rows()" let-row>
-    @if (row.available > 0) {
-      <button appButton type="button" size="sm" (click)="reserve(row)">
-        {{ 'inventory.balances.reserve' | transloco }}
+    <span class="row-actions">
+      @if (row.available > 0 && row.condition === 1 && !row.isExpired) {
+        <button appButton type="button" size="sm" variant="primary" (click)="reserve(row)">
+          {{ 'inventory.balances.reserve' | transloco }}
+        </button>
+      }
+      <button appButton type="button" size="sm" (click)="correct(row, 'adjustment')">
+        {{ 'inventory.balances.adjust' | transloco }}
       </button>
-    } @else {
-      —
-    }
+      <button appButton type="button" size="sm" (click)="correct(row, 'count')">
+        {{ 'inventory.balances.count' | transloco }}
+      </button>
+    </span>
   </ng-template>
 </app-data-table>
 @if (total() > 0) {

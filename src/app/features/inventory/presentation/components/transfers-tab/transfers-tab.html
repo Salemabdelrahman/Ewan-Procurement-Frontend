@@ -1,0 +1,89 @@
+@let headers =
+  {
+    route: 'inventory.fields.route' | transloco,
+    lines: 'inventory.fields.items' | transloco,
+    status: 'inventory.fields.status' | transloco,
+    actions: 'inventory.fields.actions' | transloco,
+  };
+
+<div class="toolbar">
+  <button appButton type="button" variant="primary" icon="plus" (click)="create()">
+    {{ 'inventory.transfer.title' | transloco }}
+  </button>
+</div>
+
+<app-data-table
+  [caption]="'inventory.tabs.transfers' | transloco"
+  [columns]="columns(headers)"
+  [rows]="rows()"
+  [rowKey]="rowKey"
+  [loading]="queues.isLoading()"
+  [failed]="!!queues.error()"
+  [emptyHeading]="'inventory.transfers.empty' | transloco"
+  [emptyMessage]="'inventory.transfers.emptyHint' | transloco"
+  (retry)="queues.reload()"
+>
+  <ng-template appCell="route" [appCellOf]="rows()" let-row>
+    <span class="cell">
+      <span class="strong">{{ row.sourceName }}</span>
+      <small>{{ 'inventory.transfers.to' | transloco: { warehouse: row.destinationName } }}</small>
+    </span>
+  </ng-template>
+  <ng-template appCell="lines" [appCellOf]="rows()" let-row>
+    <span class="cell">
+      @for (line of row.lines; track $index) {
+        <span>
+          {{ line.productName }}
+          <app-quantity [value]="line.quantity" [unit]="line.unit" />
+          @if (line.lotNumber) {
+            <small dir="ltr">{{ line.lotNumber }}</small>
+          }
+        </span>
+      }
+    </span>
+  </ng-template>
+  <ng-template appCell="status" [appCellOf]="rows()" let-row>
+    <app-badge [tone]="statuses[row.status].tone">
+      {{ 'inventory.transfers.status.' + statuses[row.status].key | transloco }}
+    </app-badge>
+  </ng-template>
+  <ng-template appCell="actions" [appCellOf]="rows()" let-row>
+    <span class="row-actions">
+      @if (row.canDispatch) {
+        <button
+          appButton
+          type="button"
+          size="sm"
+          variant="primary"
+          [loading]="busyId() === row.id"
+          (click)="move(row, 'dispatch')"
+        >
+          {{ 'inventory.transfers.dispatch' | transloco }}
+        </button>
+      }
+      @if (row.canReceive) {
+        <button
+          appButton
+          type="button"
+          size="sm"
+          variant="primary"
+          [loading]="busyId() === row.id"
+          (click)="move(row, 'receive')"
+        >
+          {{ 'inventory.transfers.receive' | transloco }}
+        </button>
+      }
+      @if (row.canCancel) {
+        <button
+          appButton
+          type="button"
+          size="sm"
+          [disabled]="busyId() === row.id"
+          (click)="move(row, 'cancel')"
+        >
+          {{ 'inventory.transfers.cancel' | transloco }}
+        </button>
+      }
+    </span>
+  </ng-template>
+</app-data-table>

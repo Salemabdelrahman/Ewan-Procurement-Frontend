@@ -6,11 +6,13 @@ import { Observable, of } from 'rxjs';
 import { provideTesting } from '../../../../testing/provide-testing';
 import { InventoryGateway } from '../application/inventory-gateway';
 import { StockBalance, StockIssue, StockReservation } from '../domain/inventory.model';
+import { CorrectionsTab } from './components/corrections-tab/corrections-tab';
 import { InventoryPage } from './components/inventory-page/inventory-page';
 import { IssueDialog } from './components/issue-dialog/issue-dialog';
 import { IssuesTab } from './components/issues-tab/issues-tab';
 import { ReservationsTab } from './components/reservations-tab/reservations-tab';
 import { ReserveDialog } from './components/reserve-dialog/reserve-dialog';
+import { TransferDialog } from './components/transfer-dialog/transfer-dialog';
 
 const BALANCE: StockBalance = {
   id: 'b1',
@@ -59,6 +61,31 @@ const ISSUE: StockIssue = {
   lines: [{ id: 'il1', productCode: 'P-001', productName: 'ورق طباعة', unit: 'BOX', quantity: 2 }],
 };
 
+const QUEUES = {
+  transfers: [],
+  adjustments: [
+    {
+      id: 'a1',
+      warehouseName: 'المخزن الرئيسي',
+      productId: 'p1',
+      productCode: 'P-001',
+      productName: 'ورق طباعة',
+      unit: 'BOX',
+      lotNumber: null,
+      current: 10,
+      delta: -3,
+      reasonCode: 'DAMAGE',
+      reason: 'تلف',
+      requestedBy: 'أحمد',
+      canReview: false,
+      requestedAt: '2026-12-28T12:00:00Z',
+    },
+  ],
+  counts: [],
+  returns: [],
+  returnable: [],
+};
+
 const page = <T>(items: readonly T[]) => of({ items, page: 1, pageSize: 20, totalCount: 1 });
 
 function setup(dialogData: unknown = {}) {
@@ -78,6 +105,8 @@ function setup(dialogData: unknown = {}) {
     issues: vi.fn(() => page([ISSUE])),
     warehouses: vi.fn(() => of([])),
     beneficiaries: vi.fn(() => of([{ id: '7', name: 'أحمد', userName: 'ahmed' }])),
+    queues: vi.fn(() => of(QUEUES)),
+    createTransfer: vi.fn((): Observable<void> => of(undefined)),
     reserve: vi.fn((): Observable<void> => of(undefined)),
     issue: vi.fn((): Observable<void> => of(undefined)),
   };
@@ -154,6 +183,45 @@ describe('Inventory pages', () => {
       expect.objectContaining({ balanceId: 'b1', quantity: 8 }),
     );
     expect(ref.close).toHaveBeenCalledWith(true);
+  });
+
+  it('does not offer the requester the approval of an adjustment', async () => {
+    setup();
+    const fixture = await render(CorrectionsTab);
+
+    const text = element(fixture).textContent;
+    expect(text).toContain('بانتظار مراجع آخر');
+    const buttons = [...element(fixture).querySelectorAll('button')].map((b) =>
+      b.textContent.trim(),
+    );
+    expect(buttons).not.toContain('اعتماد');
+  });
+
+  it('refuses a transfer line above the available quantity', async () => {
+    const { gateway } = setup();
+    const fixture = await render(TransferDialog);
+    const dialog = fixture.componentInstance as unknown as {
+      changeSource(id: string): void;
+      changeDestination(id: string): void;
+      change(key: number, patch: object): void;
+      lines(): readonly { key: number }[];
+    };
+    dialog.changeSource('w1');
+    dialog.changeDestination('w2');
+    await fixture.whenStable();
+    const key = dialog.lines()[0]?.key ?? 0;
+
+    dialog.change(key, { balanceId: 'b1', quantity: 9 });
+    submit(fixture);
+    await fixture.whenStable();
+    expect(gateway.createTransfer).not.toHaveBeenCalled();
+
+    dialog.change(key, { quantity: 8 });
+    submit(fixture);
+    await fixture.whenStable();
+    expect(gateway.createTransfer).toHaveBeenCalledWith(
+      expect.objectContaining({ lines: [{ balanceId: 'b1', quantity: 8 }] }),
+    );
   });
 
   it('issues the remaining quantity to the requisition beneficiary by default', async () => {

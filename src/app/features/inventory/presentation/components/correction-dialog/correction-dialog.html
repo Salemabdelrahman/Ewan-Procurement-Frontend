@@ -1,0 +1,68 @@
+@let directionLabels =
+  {
+    decrease: 'inventory.adjust.decrease' | transloco,
+    increase: 'inventory.adjust.increase' | transloco,
+  };
+@let reasonLabels =
+  {
+    DAMAGE: 'inventory.reasons.DAMAGE' | transloco,
+    LOSS: 'inventory.reasons.LOSS' | transloco,
+    FOUND: 'inventory.reasons.FOUND' | transloco,
+    CORRECTION: 'inventory.reasons.CORRECTION' | transloco,
+    EXPIRY: 'inventory.reasons.EXPIRY' | transloco,
+  };
+
+<app-dialog-shell
+  icon="inventory"
+  [heading]="(counting ? 'inventory.count.title' : 'inventory.adjust.title') | transloco"
+>
+  <form class="form" [id]="formId" [formRoot]="form">
+    @if (failure(); as message) {
+      <app-alert tone="danger">{{ message.text ?? (message.key | transloco) }}</app-alert>
+    }
+    <p class="summary">{{ balance.productName }} — {{ balance.warehouseName }}</p>
+    <p class="hint">
+      {{
+        'inventory.adjust.current'
+          | transloco: { onHand: balance.onHand, available: balance.available, unit: balance.unit }
+      }}
+    </p>
+    @if (!counting) {
+      <div class="row">
+        <app-select
+          [label]="'inventory.adjust.direction' | transloco"
+          [options]="directionOptions(directionLabels)"
+          [formField]="form.direction"
+        />
+        <app-select
+          [label]="'inventory.fields.reasonCode' | transloco"
+          [options]="reasonOptions(reasonLabels)"
+          [formField]="form.reasonCode"
+        />
+      </div>
+    }
+    <app-number-input
+      [label]="(counting ? 'inventory.count.counted' : 'inventory.fields.quantity') | transloco"
+      [decimals]="6"
+      [suffix]="balance.unit"
+      [formField]="form.quantity"
+    />
+    <app-text-area [label]="'inventory.fields.reason' | transloco" [formField]="form.reason" />
+    <p class="hint">{{ 'inventory.adjust.hint' | transloco }}</p>
+  </form>
+  <ng-container dialogActions>
+    <button appButton type="button" (click)="ref.close()">
+      {{ 'common.cancel' | transloco }}
+    </button>
+    <button
+      appButton
+      type="submit"
+      variant="primary"
+      icon="check"
+      [attr.form]="formId"
+      [loading]="saving()"
+    >
+      {{ 'common.save' | transloco }}
+    </button>
+  </ng-container>
+</app-dialog-shell>

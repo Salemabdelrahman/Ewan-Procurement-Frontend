@@ -48,8 +48,78 @@ export interface ReservationDto {
   readonly createdAtUtc: string;
 }
 
+export interface StockItemDto {
+  readonly warehouseName: string;
+  readonly productId: string;
+  readonly productCode: string;
+  readonly productName: string;
+  readonly unitCode: string;
+  readonly lotNumber: string | null;
+}
+
+export interface TransferDto {
+  readonly transferId: string;
+  readonly sourceWarehouseName: string;
+  readonly destinationWarehouseName: string;
+  readonly status: number;
+  readonly canDispatch: boolean;
+  readonly canReceive: boolean;
+  readonly canCancel: boolean;
+  readonly lines: readonly {
+    readonly productName: string;
+    readonly unitCode: string;
+    readonly lotNumber: string | null;
+    readonly quantity: number;
+  }[];
+}
+
+export interface AdjustmentDto extends StockItemDto {
+  readonly adjustmentId: string;
+  readonly currentQuantity: number;
+  readonly quantityDelta: number;
+  readonly reasonCode: string;
+  readonly reason: string;
+  readonly requestedByName: string;
+  readonly canReview: boolean;
+  readonly requestedAtUtc: string;
+}
+
+export interface CountDto extends StockItemDto {
+  readonly stockCountId: string;
+  readonly expectedQuantity: number;
+  readonly currentQuantity: number;
+  readonly countedQuantity: number;
+  readonly varianceQuantity: number;
+  readonly reason: string;
+  readonly countedByName: string;
+  readonly canReview: boolean;
+  readonly countedAtUtc: string;
+}
+
+export interface ReturnDto extends StockItemDto {
+  readonly stockReturnId: string;
+  readonly quantity: number;
+  readonly reason: string;
+  readonly requestedByName: string;
+  readonly canReview: boolean;
+  readonly requestedAtUtc: string;
+}
+
+export interface ReturnableDto extends StockItemDto {
+  readonly stockIssueLineId: string;
+  readonly issuedQuantity: number;
+  readonly returnedQuantity: number;
+  readonly returnableQuantity: number;
+  readonly acknowledgedAtUtc: string;
+}
+
 export interface OperationsDto {
   readonly reservations: readonly ReservationDto[];
+  readonly transfers: readonly TransferDto[];
+  readonly adjustments: readonly AdjustmentDto[];
+  readonly counts: readonly CountDto[];
+  readonly returns: readonly ReturnDto[];
+  readonly returnableIssueLines: readonly ReturnableDto[];
 }
 
 export interface IssueDto {

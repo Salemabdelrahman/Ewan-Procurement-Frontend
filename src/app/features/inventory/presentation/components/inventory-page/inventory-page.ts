@@ -10,23 +10,29 @@ import { ToastService } from '@shared/ui/toast/toast-service';
 import { InventoryGateway } from '../../../application/inventory-gateway';
 import { InventoryAccess } from '../../inventory-access';
 import { BalancesTab } from '../balances-tab/balances-tab';
+import { CorrectionsTab } from '../corrections-tab/corrections-tab';
 import { IssuesTab } from '../issues-tab/issues-tab';
 import { MovementsTab } from '../movements-tab/movements-tab';
 import { OpeningBalanceDialog } from '../opening-balance-dialog/opening-balance-dialog';
 import { ReservationsTab } from '../reservations-tab/reservations-tab';
+import { ReturnsTab } from '../returns-tab/returns-tab';
+import { TransfersTab } from '../transfers-tab/transfers-tab';
 
 @Component({
   selector: 'app-inventory-page',
   imports: [
     BalancesTab,
     Button,
+    CorrectionsTab,
     Icon,
     IssuesTab,
     MovementsTab,
     PageHeader,
     ReservationsTab,
+    ReturnsTab,
     Tab,
     Tabs,
+    TransfersTab,
     TranslocoPipe,
   ],
   templateUrl: './inventory-page.html',

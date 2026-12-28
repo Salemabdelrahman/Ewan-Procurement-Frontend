@@ -15,6 +15,16 @@ import {
   StockReservation,
   StockWarehouse,
 } from '../domain/inventory.model';
+import {
+  AdjustmentInput,
+  CountInput,
+  InspectionCondition,
+  InventoryQueues,
+  ReturnInput,
+  ReviewedDocument,
+  TransferAction,
+  TransferInput,
+} from '../domain/inventory-operations.model';
 
 export abstract class InventoryGateway {
   abstract canOpenBalances(): Observable<boolean>;
@@ -32,4 +42,25 @@ export abstract class InventoryGateway {
   abstract release(reservationId: string, quantity: number, operationKey: string): Observable<void>;
   abstract issue(input: IssueInput): Observable<void>;
   abstract acknowledge(issueId: string, reference: string): Observable<void>;
+  abstract queues(): Observable<InventoryQueues>;
+  abstract createTransfer(input: TransferInput): Observable<void>;
+  abstract moveTransfer(
+    transferId: string,
+    action: TransferAction,
+    operationKey: string,
+  ): Observable<void>;
+  abstract requestAdjustment(input: AdjustmentInput): Observable<void>;
+  abstract recordCount(input: CountInput): Observable<void>;
+  abstract requestReturn(input: ReturnInput): Observable<void>;
+  abstract approve(
+    document: 'adjustments' | 'cycle-counts',
+    id: string,
+    operationKey: string,
+  ): Observable<void>;
+  abstract reject(document: ReviewedDocument, id: string): Observable<void>;
+  abstract inspectReturn(
+    returnId: string,
+    condition: InspectionCondition,
+    operationKey: string,
+  ): Observable<void>;
 }

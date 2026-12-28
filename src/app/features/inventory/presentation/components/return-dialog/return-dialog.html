@@ -1,0 +1,36 @@
+<app-dialog-shell icon="inventory" [heading]="'inventory.return.title' | transloco">
+  <form class="form" [id]="formId" [formRoot]="form">
+    @if (failure(); as message) {
+      <app-alert tone="danger">{{ message.text ?? (message.key | transloco) }}</app-alert>
+    }
+    <p class="summary">{{ line.productName }} — {{ line.warehouseName }}</p>
+    <p class="hint">
+      {{
+        'inventory.return.returnable' | transloco: { quantity: line.returnable, unit: line.unit }
+      }}
+    </p>
+    <app-number-input
+      [label]="'inventory.fields.quantity' | transloco"
+      [decimals]="6"
+      [suffix]="line.unit"
+      [formField]="form.quantity"
+    />
+    <app-text-area [label]="'inventory.fields.reason' | transloco" [formField]="form.reason" />
+    <p class="hint">{{ 'inventory.return.hint' | transloco }}</p>
+  </form>
+  <ng-container dialogActions>
+    <button appButton type="button" (click)="ref.close()">
+      {{ 'common.cancel' | transloco }}
+    </button>
+    <button
+      appButton
+      type="submit"
+      variant="primary"
+      icon="check"
+      [attr.form]="formId"
+      [loading]="saving()"
+    >
+      {{ 'common.save' | transloco }}
+    </button>
+  </ng-container>
+</app-dialog-shell>

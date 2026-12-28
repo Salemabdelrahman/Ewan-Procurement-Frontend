@@ -24,6 +24,17 @@ import {
   StockWarehouse,
 } from '../domain/inventory.model';
 import {
+  AdjustmentInput,
+  CountInput,
+  InspectionCondition,
+  InventoryQueues,
+  ReturnInput,
+  ReviewedDocument,
+  TransferAction,
+  TransferInput,
+} from '../domain/inventory-operations.model';
+import { toQueues } from './inventory-queues.mapper';
+import {
   BalanceDto,
   IssueDto,
   MovementDto,
@@ -191,6 +202,86 @@ export class InventoryApiGateway extends InventoryGateway {
   override acknowledge(issueId: string, reference: string): Observable<void> {
     const url = `${this.url}/issues/${issueId}/acknowledge`;
     return this.http.post<void>(url, { reference }, this.local);
+  }
+
+  override queues(): Observable<InventoryQueues> {
+    return this.http.get<OperationsDto>(`${this.url}/operations`).pipe(map(toQueues));
+  }
+
+  override createTransfer(input: TransferInput): Observable<void> {
+    const body = {
+      sourceWarehouseId: input.sourceWarehouseId,
+      destinationWarehouseId: input.destinationWarehouseId,
+      operationKey: input.operationKey,
+      lines: input.lines.map((line) => ({
+        sourceStockBalanceId: line.balanceId,
+        destinationLocationId: input.destinationLocationId,
+        quantity: line.quantity,
+      })),
+    };
+    return this.http.post<void>(`${this.url}/transfers`, body, this.local);
+  }
+
+  override moveTransfer(
+    transferId: string,
+    action: TransferAction,
+    operationKey: string,
+  ): Observable<void> {
+    const url = `${this.url}/transfers/${transferId}/${action}`;
+    return this.http.post<void>(url, { operationKey }, this.local);
+  }
+
+  override requestAdjustment(input: AdjustmentInput): Observable<void> {
+    const body = {
+      stockBalanceId: input.balanceId,
+      quantityDelta: input.delta,
+      reasonCode: input.reasonCode,
+      reason: input.reason.trim(),
+      operationKey: input.operationKey,
+    };
+    return this.http.post<void>(`${this.url}/adjustments`, body, this.local);
+  }
+
+  override recordCount(input: CountInput): Observable<void> {
+    const body = {
+      stockBalanceId: input.balanceId,
+      countedQuantity: input.counted,
+      reason: input.reason.trim(),
+      operationKey: input.operationKey,
+    };
+    return this.http.post<void>(`${this.url}/cycle-counts`, body, this.local);
+  }
+
+  override requestReturn(input: ReturnInput): Observable<void> {
+    const body = {
+      stockIssueLineId: input.issueLineId,
+      quantity: input.quantity,
+      reason: input.reason.trim(),
+      operationKey: input.operationKey,
+    };
+    return this.http.post<void>(`${this.url}/returns`, body, this.local);
+  }
+
+  override approve(
+    document: 'adjustments' | 'cycle-counts',
+    id: string,
+    operationKey: string,
+  ): Observable<void> {
+    const url = `${this.url}/${document}/${id}/approve`;
+    return this.http.post<void>(url, { operationKey }, this.local);
+  }
+
+  override reject(document: ReviewedDocument, id: string): Observable<void> {
+    return this.http.post<void>(`${this.url}/${document}/${id}/reject`, {}, this.local);
+  }
+
+  override inspectReturn(
+    returnId: string,
+    condition: InspectionCondition,
+    operationKey: string,
+  ): Observable<void> {
+    const url = `${this.url}/returns/${returnId}/post`;
+    return this.http.post<void>(url, { condition, operationKey }, this.local);
   }
 }
 

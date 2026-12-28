@@ -43,6 +43,15 @@
   <ng-template appTab="issues" [label]="'inventory.tabs.issues' | transloco">
     <app-issues-tab [version]="version()" (changed)="refresh()" />
   </ng-template>
+  <ng-template appTab="transfers" [label]="'inventory.tabs.transfers' | transloco">
+    <app-transfers-tab [version]="version()" (changed)="refresh()" />
+  </ng-template>
+  <ng-template appTab="corrections" [label]="'inventory.tabs.corrections' | transloco">
+    <app-corrections-tab [version]="version()" (changed)="refresh()" />
+  </ng-template>
+  <ng-template appTab="returns" [label]="'inventory.tabs.returns' | transloco">
+    <app-returns-tab [version]="version()" (changed)="refresh()" />
+  </ng-template>
   <ng-template appTab="movements" [label]="'inventory.tabs.movements' | transloco">
     <app-movements-tab [version]="version()" />
   </ng-template>

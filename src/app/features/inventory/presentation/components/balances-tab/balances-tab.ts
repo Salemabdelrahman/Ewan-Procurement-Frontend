@@ -17,6 +17,7 @@ import { ToastService } from '@shared/ui/toast/toast-service';
 import { lastResult } from '@shared/utils/last-result';
 import { InventoryGateway } from '../../../application/inventory-gateway';
 import { CONDITION_KEYS, StockBalance } from '../../../domain/inventory.model';
+import { CorrectionDialog, CorrectionDialogData } from '../correction-dialog/correction-dialog';
 import { ReserveDialog, ReserveDialogData } from '../reserve-dialog/reserve-dialog';
 
 type BalanceColumn =
@@ -109,7 +110,7 @@ export class BalancesTab {
       { key: 'reserved', header: headers.reserved, align: 'end' },
       { key: 'blocked', header: headers.blocked, align: 'end' },
       { key: 'available', header: headers.available, align: 'end' },
-      { key: 'actions', header: headers.actions, align: 'end', width: '7rem' },
+      { key: 'actions', header: headers.actions, align: 'end', width: '14rem' },
     ],
   );
 
@@ -124,6 +125,21 @@ export class BalancesTab {
     this.warehouseId.set(null);
     this.availableOnly.set(false);
     this.search.set('');
+  }
+
+  protected correct(balance: StockBalance, mode: CorrectionDialogData['mode']): void {
+    this.dialogs
+      .open<boolean, CorrectionDialogData>(CorrectionDialog, {
+        data: { balance, mode },
+        disableClose: true,
+        size: 'sm',
+      })
+      .closed.subscribe((saved) => {
+        if (saved) {
+          this.toast.success(mode === 'count' ? 'inventory.count.saved' : 'inventory.adjust.saved');
+          this.changed.emit();
+        }
+      });
   }
 
   protected reserve(balance: StockBalance): void {
