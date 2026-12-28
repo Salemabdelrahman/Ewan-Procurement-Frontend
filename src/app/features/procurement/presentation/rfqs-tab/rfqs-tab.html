@@ -1,0 +1,50 @@
+@let headers =
+  {
+    number: 'procurement.fields.number' | transloco,
+    closes: 'procurement.fields.closesAt' | transloco,
+    counts: 'procurement.fields.quotations' | transloco,
+    status: 'procurement.fields.status' | transloco,
+    actions: 'procurement.fields.actions' | transloco,
+  };
+
+<app-data-table
+  [caption]="'procurement.tabs.rfqs' | transloco"
+  [columns]="columns(headers)"
+  [rows]="rows()"
+  [rowKey]="rowKey"
+  [loading]="rfqs.isLoading()"
+  [failed]="!!rfqs.error()"
+  [emptyHeading]="'procurement.rfqs.empty' | transloco"
+  [emptyMessage]="'procurement.rfqs.emptyHint' | transloco"
+  (retry)="rfqs.reload()"
+>
+  <ng-template appCell="number" [appCellOf]="rows()" let-row>
+    <span class="cell">
+      <span class="strong" dir="ltr">{{ row.number }}</span>
+      <small>{{ row.createdByName }}</small>
+    </span>
+  </ng-template>
+  <ng-template appCell="closes" [appCellOf]="rows()" let-row>
+    <span dir="ltr">{{ date(row.closesAtUtc) }}</span>
+  </ng-template>
+  <ng-template appCell="counts" [appCellOf]="rows()" let-row>
+    {{
+      'procurement.rfqs.received'
+        | transloco: { count: row.quotationCount, total: row.supplierCount }
+    }}
+  </ng-template>
+  <ng-template appCell="status" [appCellOf]="rows()" let-row>
+    @if (row.committeePending) {
+      <app-badge tone="warning">{{ 'procurement.rfqStatus.committee' | transloco }}</app-badge>
+    } @else {
+      <app-badge [tone]="statuses[row.status].tone">
+        {{ 'procurement.rfqStatus.' + statuses[row.status].key | transloco }}
+      </app-badge>
+    }
+  </ng-template>
+  <ng-template appCell="actions" [appCellOf]="rows()" let-row>
+    <a appButton size="sm" icon="eye" [routerLink]="['/procurement/rfqs', row.id]">
+      {{ 'procurement.open' | transloco }}
+    </a>
+  </ng-template>
+</app-data-table>

@@ -1,0 +1,161 @@
+{
+  "page": {
+    "title": "Procurement",
+    "subtitle": "From purchase demand to purchase order"
+  },
+  "tabs": {
+    "demands": "Purchase demands",
+    "rfqs": "Quotation requests",
+    "orders": "Purchase orders"
+  },
+  "open": "Open",
+  "back": "Back",
+  "approvals": "Approvals",
+  "fields": {
+    "pick": "Pick",
+    "product": "Product",
+    "quantity": "Quantity",
+    "requisition": "Requisition",
+    "requiredBy": "Required by",
+    "estimate": "Estimated price",
+    "suppliers": "Suppliers",
+    "supplier": "Supplier",
+    "closingDate": "Closing date",
+    "closingHour": "Closing hour",
+    "closesAt": "Closes at",
+    "unitPrice": "Unit price",
+    "taxRate": "Tax rate",
+    "leadTime": "Lead time (days)",
+    "compliant": "Meets the specification",
+    "validUntil": "Valid until",
+    "justification": "Direct purchase justification",
+    "total": "Total",
+    "selectionReason": "Selection reason",
+    "reason": "Reason",
+    "number": "Number",
+    "quotations": "Quotations",
+    "status": "Status",
+    "actions": "Actions",
+    "currency": "Currency",
+    "createdBy": "Created by",
+    "createdAt": "Created at",
+    "approvedBy": "Approved by",
+    "rfq": "Quotation request",
+    "accepted": "Accepted"
+  },
+  "demands": {
+    "policy": "Below {{ direct }} {{ currency }}: direct purchase. {{ direct }} to {{ committee }}: at least {{ middle }} quotations. Above {{ committee }}: {{ high }} quotations and a committee.",
+    "selected": "Selected: {{ count }}",
+    "requestQuotes": "Request quotations",
+    "buyDirect": "Direct purchase",
+    "pick": "Pick {{ product }} from {{ number }}",
+    "inRfq": "In an open quotation request",
+    "empty": "No purchase demands",
+    "emptyHint": "Requisition shortages appear here"
+  },
+  "rfqDialog": {
+    "title": "Request quotations",
+    "hint": "Quotations are recorded before closing and awarded after it."
+  },
+  "direct": {
+    "title": "Direct purchase order",
+    "overLimit": "The total is above the direct purchase limit. Request quotations instead."
+  },
+  "quote": {
+    "title": "Record a quotation"
+  },
+  "award": {
+    "title": "Award to supplier",
+    "propose": "Send to committee",
+    "committeeHint": "This amount needs a committee. The award happens after its approval."
+  },
+  "fromAward": {
+    "title": "Create order from award",
+    "hint": "Products and prices come from the winning quotation."
+  },
+  "revise": {
+    "title": "Revise purchase order",
+    "hint": "A revision returns the order to draft and needs approval again.",
+    "locked": "This order comes from an award: price and tax are fixed, only delivery dates can change."
+  },
+  "rfqs": {
+    "empty": "No quotation requests",
+    "emptyHint": "Pick purchase demands and request quotations",
+    "received": "{{ count }} of {{ total }}"
+  },
+  "orders": {
+    "empty": "No purchase orders",
+    "emptyHint": "Orders come from an award or a direct purchase",
+    "direct": "Direct",
+    "fromRfq": "From quotation"
+  },
+  "rfqStatus": {
+    "draft": "Draft",
+    "sent": "Sent",
+    "closed": "Closed",
+    "awarded": "Awarded",
+    "cancelled": "Cancelled",
+    "committee": "Waiting for committee"
+  },
+  "orderStatus": {
+    "draft": "Draft",
+    "pending": "Pending approval",
+    "approved": "Approved",
+    "sent": "Sent",
+    "partiallyReceived": "Partially received",
+    "fullyReceived": "Received",
+    "closed": "Closed",
+    "cancelled": "Cancelled",
+    "returned": "Returned",
+    "rejected": "Rejected"
+  },
+  "rfq": {
+    "subtitle": "Quotation request",
+    "info": "Request details",
+    "products": "Products",
+    "send": "Send to suppliers",
+    "addQuotation": "Record quotation",
+    "createOrder": "Create purchase order",
+    "openOrder": "Open purchase order",
+    "cancel": "Cancel request",
+    "cancelMessage": "{{ number }} will be cancelled and its demand released.",
+    "creatorHint": "Someone other than the creator awards it, after it closes.",
+    "committeeHint": "The award is waiting for committee approval.",
+    "quoted": "Quoted",
+    "waiting": "Waiting",
+    "noQuotations": "No quotations yet",
+    "selected": "Selected",
+    "notCompliant": "Not compliant",
+    "expired": "Expired",
+    "unitPrice": "Unit price {{ price }}",
+    "leadTime": "Delivery in {{ days }} days",
+    "needsQuotes": "Needs {{ count }} compliant quotations",
+    "needsCommittee": "Needs {{ count }} compliant quotations and a committee"
+  },
+  "order": {
+    "subtitle": "Purchase order — revision {{ revision }}",
+    "info": "Order details",
+    "products": "Order products",
+    "submit": "Submit for approval",
+    "send": "Send to supplier",
+    "revise": "Revise",
+    "print": "Print",
+    "cancel": "Cancel order",
+    "cancelMessage": "{{ number }} will be cancelled and its demand released.",
+    "revisions": "Previous revisions",
+    "revisionLine": "Revision {{ revision }} — previous total {{ total }}"
+  },
+  "toast": {
+    "rfqCreated": "Quotation request created",
+    "orderCreated": "Purchase order created",
+    "rfqSent": "Sent to suppliers",
+    "rfqCancelled": "Quotation request cancelled",
+    "quoted": "Quotation recorded",
+    "proposed": "Sent to the committee",
+    "awarded": "Awarded",
+    "submitted": "Submitted for approval",
+    "orderSent": "Sent to the supplier",
+    "orderCancelled": "Purchase order cancelled",
+    "revised": "Purchase order revised"
+  }
+}

@@ -20,6 +20,8 @@ import { WarehouseGateway } from '@features/warehouses/application/warehouse-gat
 import { WarehouseApiGateway } from '@features/warehouses/infrastructure/warehouse-api-gateway';
 import { InventoryGateway } from '@features/inventory/application/inventory-gateway';
 import { InventoryApiGateway } from '@features/inventory/infrastructure/inventory-api-gateway';
+import { ProcurementGateway } from '@features/procurement/application/procurement-gateway';
+import { ProcurementApiGateway } from '@features/procurement/infrastructure/procurement-api-gateway';
 import { RequisitionGateway } from '@features/requisitions/application/requisition-gateway';
 import { RequisitionApiGateway } from '@features/requisitions/infrastructure/requisition-api-gateway';
 
@@ -34,4 +36,5 @@ export const GATEWAY_PROVIDERS: Provider[] = [
   { provide: WarehouseGateway, useClass: WarehouseApiGateway },
   { provide: InventoryGateway, useClass: InventoryApiGateway },
   { provide: RequisitionGateway, useClass: RequisitionApiGateway },
+  { provide: ProcurementGateway, useClass: ProcurementApiGateway },
 ];

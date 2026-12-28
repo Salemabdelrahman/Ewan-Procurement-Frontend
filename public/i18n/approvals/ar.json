@@ -1,7 +1,8 @@
 {
   "types": {
     "PurchaseRequisition": "طلب احتياج",
-    "PurchaseOrder": "أمر شراء"
+    "PurchaseOrder": "أمر شراء",
+    "RfqAward": "ترسية عرض سعر"
   },
   "pending": {
     "title": "الطلبات المعلقة",

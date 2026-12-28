@@ -1,0 +1,45 @@
+@let headers =
+  {
+    number: 'procurement.fields.number' | transloco,
+    supplier: 'procurement.fields.supplier' | transloco,
+    total: 'procurement.fields.total' | transloco,
+    status: 'procurement.fields.status' | transloco,
+    actions: 'procurement.fields.actions' | transloco,
+  };
+
+<app-data-table
+  [caption]="'procurement.tabs.orders' | transloco"
+  [columns]="columns(headers)"
+  [rows]="rows()"
+  [rowKey]="rowKey"
+  [loading]="orders.isLoading()"
+  [failed]="!!orders.error()"
+  [emptyHeading]="'procurement.orders.empty' | transloco"
+  [emptyMessage]="'procurement.orders.emptyHint' | transloco"
+  (retry)="orders.reload()"
+>
+  <ng-template appCell="number" [appCellOf]="rows()" let-row>
+    <span class="cell">
+      <span class="strong" dir="ltr">{{ row.number }}</span>
+      <small>
+        {{ date(row.createdAtUtc) }} —
+        {{
+          (row.isDirect ? 'procurement.orders.direct' : 'procurement.orders.fromRfq') | transloco
+        }}
+      </small>
+    </span>
+  </ng-template>
+  <ng-template appCell="supplier" [appCellOf]="rows()" let-row>
+    {{ row.supplierName }}
+  </ng-template>
+  <ng-template appCell="status" [appCellOf]="rows()" let-row>
+    <app-badge [tone]="statuses[row.status].tone">
+      {{ 'procurement.orderStatus.' + statuses[row.status].key | transloco }}
+    </app-badge>
+  </ng-template>
+  <ng-template appCell="actions" [appCellOf]="rows()" let-row>
+    <a appButton size="sm" icon="eye" [routerLink]="['/procurement/orders', row.id]">
+      {{ 'procurement.open' | transloco }}
+    </a>
+  </ng-template>
+</app-data-table>

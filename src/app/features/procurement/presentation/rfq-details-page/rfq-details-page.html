@@ -1,0 +1,183 @@
+@if (rfq.error()) {
+  <app-error-state (retry)="rfq.reload()" />
+} @else if (!rfq.hasValue()) {
+  <app-skeleton height="14rem" />
+} @else {
+  @let details = rfq.value();
+  <app-page-header [heading]="details.number" [subheading]="'procurement.rfq.subtitle' | transloco">
+    <a appButton routerLink="/procurement" [queryParams]="{ tab: 'rfqs' }">
+      {{ 'procurement.back' | transloco }}
+    </a>
+  </app-page-header>
+
+  <div class="actions">
+    <app-badge [tone]="details.committeePending ? 'warning' : statuses[details.status].tone">
+      {{
+        'procurement.rfqStatus.' +
+          (details.committeePending ? 'committee' : statuses[details.status].key) | transloco
+      }}
+    </app-badge>
+    <span class="spacer"></span>
+    @if (details.canSend) {
+      <button
+        appButton
+        type="button"
+        variant="primary"
+        icon="send"
+        [disabled]="busy()"
+        (click)="send(details)"
+      >
+        {{ 'procurement.rfq.send' | transloco }}
+      </button>
+    }
+    @if (details.canQuote) {
+      <button appButton type="button" variant="primary" icon="plus" (click)="quote(details)">
+        {{ 'procurement.rfq.addQuotation' | transloco }}
+      </button>
+    }
+    @if (details.status === 4 && !details.purchaseOrderId) {
+      <button
+        appButton
+        type="button"
+        variant="primary"
+        icon="procurement"
+        (click)="createOrder(details)"
+      >
+        {{ 'procurement.rfq.createOrder' | transloco }}
+      </button>
+    }
+    @if (details.purchaseOrderId) {
+      <a appButton icon="eye" [routerLink]="['/procurement/orders', details.purchaseOrderId]">
+        {{ 'procurement.rfq.openOrder' | transloco }}
+      </a>
+    }
+    @if (details.canCancel) {
+      <button appButton type="button" icon="close" [disabled]="busy()" (click)="cancel(details)">
+        {{ 'procurement.rfq.cancel' | transloco }}
+      </button>
+    }
+  </div>
+
+  @if (details.status === 2 && details.isCreator) {
+    <app-alert tone="info">{{ 'procurement.rfq.creatorHint' | transloco }}</app-alert>
+  }
+  @if (details.committeePending) {
+    <app-alert tone="warning">{{ 'procurement.rfq.committeeHint' | transloco }}</app-alert>
+  }
+
+  <app-card [heading]="'procurement.rfq.info' | transloco">
+    <app-key-value-list>
+      <app-key-value [label]="'procurement.fields.createdBy' | transloco">
+        {{ details.createdByName }}
+      </app-key-value>
+      <app-key-value [label]="'procurement.fields.closesAt' | transloco">
+        <span dir="ltr">{{ dateTime(details.closesAtUtc) }}</span>
+      </app-key-value>
+      <app-key-value [label]="'procurement.fields.currency' | transloco">
+        {{ details.currencyCode }}
+      </app-key-value>
+      @if (details.selectionReason) {
+        <app-key-value [label]="'procurement.fields.selectionReason' | transloco">
+          {{ details.selectionReason }}
+        </app-key-value>
+      }
+    </app-key-value-list>
+  </app-card>
+
+  <app-card [heading]="'procurement.rfq.products' | transloco">
+    @for (line of details.lines; track line.id) {
+      <p class="cell">
+        <span class="strong">
+          {{ line.productName }} —
+          <app-quantity [value]="line.quantity" [unit]="line.uomName" />
+        </span>
+        <small>{{ line.specification }}</small>
+        <small>
+          {{ 'procurement.fields.requisition' | transloco }}:
+          <bdi>{{ line.requisitionNumbers.join('، ') }}</bdi>
+        </small>
+      </p>
+    }
+  </app-card>
+
+  <app-card [heading]="'procurement.fields.suppliers' | transloco">
+    @for (supplier of details.suppliers; track supplier.supplierId) {
+      <p class="actions">
+        <span>{{ supplier.name }}</span>
+        <app-badge [tone]="supplier.hasQuoted ? 'success' : 'neutral'">
+          {{
+            (supplier.hasQuoted ? 'procurement.rfq.quoted' : 'procurement.rfq.waiting') | transloco
+          }}
+        </app-badge>
+      </p>
+    }
+  </app-card>
+
+  <app-card [heading]="'procurement.fields.quotations' | transloco">
+    @if (details.quotations.length === 0) {
+      <p class="hint">{{ 'procurement.rfq.noQuotations' | transloco }}</p>
+    }
+    <div class="quotes">
+      @for (quotation of details.quotations; track quotation.id) {
+        <section class="quote" [class.selected]="quotation.id === details.selectedQuotationId">
+          <p class="actions">
+            <span class="strong">{{ quotation.supplierName }}</span>
+            @if (quotation.id === details.selectedQuotationId) {
+              <app-badge tone="success">{{ 'procurement.rfq.selected' | transloco }}</app-badge>
+            }
+            @if (!quotation.compliant) {
+              <app-badge tone="danger">{{ 'procurement.rfq.notCompliant' | transloco }}</app-badge>
+            }
+            @if (quotation.expired) {
+              <app-badge tone="danger">{{ 'procurement.rfq.expired' | transloco }}</app-badge>
+            }
+          </p>
+          <p class="strong">
+            {{ quotation.total.toLocaleString('en') }} {{ details.currencyCode }}
+          </p>
+          @for (line of details.lines; track line.id) {
+            <p class="hint">
+              {{ line.productName }}:
+              {{ 'procurement.rfq.unitPrice' | transloco: { price: price(quotation, line.id) } }}
+            </p>
+          }
+          <p class="hint">
+            {{ 'procurement.rfq.leadTime' | transloco: { days: quotation.leadTimeDays } }} —
+            {{ 'procurement.fields.validUntil' | transloco }}:
+            <span dir="ltr">{{ date(quotation.validUntilUtc) }}</span>
+          </p>
+          <p class="hint">
+            {{
+              (quotation.committeeRequired
+                ? 'procurement.rfq.needsCommittee'
+                : 'procurement.rfq.needsQuotes'
+              ) | transloco: { count: quotation.minimumQuotations }
+            }}
+          </p>
+          @if (details.canAward && quotation.compliant && !quotation.expired) {
+            <button
+              appButton
+              type="button"
+              size="sm"
+              variant="primary"
+              (click)="award(details, quotation)"
+            >
+              {{
+                (quotation.committeeRequired
+                  ? 'procurement.award.propose'
+                  : 'procurement.award.title'
+                ) | transloco
+              }}
+            </button>
+          }
+        </section>
+      }
+    </div>
+  </app-card>
+
+  @if (steps().length > 0) {
+    <app-card [heading]="'procurement.approvals' | transloco">
+      <app-workflow-progress-timeline [steps]="steps()" />
+    </app-card>
+  }
+}

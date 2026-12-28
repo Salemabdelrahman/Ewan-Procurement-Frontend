@@ -1,0 +1,54 @@
+<app-dialog-shell icon="edit" [heading]="'procurement.revise.title' | transloco">
+  <form class="form" [id]="formId" [formRoot]="form">
+    @if (failure(); as message) {
+      <app-alert tone="danger">{{ message.text ?? (message.key | transloco) }}</app-alert>
+    }
+    <p class="hint">{{ 'procurement.revise.hint' | transloco }}</p>
+    @if (fromRfq) {
+      <app-alert tone="info">{{ 'procurement.revise.locked' | transloco }}</app-alert>
+    }
+    @for (line of form.lines; track $index) {
+      @let item = order.lines[$index];
+      <fieldset class="line">
+        <legend class="summary">
+          {{ item.productName }} —
+          <app-quantity [value]="item.orderedQuantity" [unit]="item.uomName" />
+        </legend>
+        <div class="row">
+          <app-number-input
+            [label]="'procurement.fields.unitPrice' | transloco"
+            [decimals]="4"
+            [formField]="line.unitPrice"
+          />
+          <app-number-input
+            [label]="'procurement.fields.taxRate' | transloco"
+            [decimals]="2"
+            suffix="%"
+            [formField]="line.taxRate"
+          />
+          <app-date-input
+            [label]="'procurement.fields.requiredBy' | transloco"
+            [earliest]="today"
+            [formField]="line.requiredBy"
+          />
+        </div>
+      </fieldset>
+    }
+    <app-text-area [label]="'procurement.fields.reason' | transloco" [formField]="form.reason" />
+  </form>
+  <ng-container dialogActions>
+    <button appButton type="button" (click)="ref.close()">
+      {{ 'common.cancel' | transloco }}
+    </button>
+    <button
+      appButton
+      type="submit"
+      variant="primary"
+      icon="check"
+      [attr.form]="formId"
+      [loading]="saving()"
+    >
+      {{ 'common.save' | transloco }}
+    </button>
+  </ng-container>
+</app-dialog-shell>

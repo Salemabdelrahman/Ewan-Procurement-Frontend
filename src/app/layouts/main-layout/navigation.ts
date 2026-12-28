@@ -43,7 +43,7 @@ export const NAVIGATION: readonly NavGroup[] = [
   {
     labelKey: 'nav.groups.purchasing',
     items: [
-      { labelKey: 'nav.procurement', icon: 'procurement', path: '/procurement', release: 'R2' },
+      { labelKey: 'nav.procurement', icon: 'procurement', path: '/procurement', release: 'R1' },
       { labelKey: 'nav.suppliers', icon: 'supplier', path: '/suppliers', release: 'R1' },
     ],
   },
