@@ -1,0 +1,127 @@
+@if (invoice.error()) {
+  <app-error-state (retry)="invoice.reload()" />
+} @else if (!invoice.hasValue()) {
+  <app-skeleton height="14rem" />
+} @else {
+  @let details = invoice.value();
+  <app-page-header
+    [heading]="details.number"
+    [subheading]="'finance.invoice.subtitle' | transloco: { supplier: details.supplierName }"
+  >
+    <a appButton data-no-print routerLink="/finance">{{ 'finance.back' | transloco }}</a>
+  </app-page-header>
+
+  <div class="actions">
+    <app-badge [tone]="statuses[details.status].tone">
+      {{ 'finance.invoiceStatus.' + statuses[details.status].key | transloco }}
+    </app-badge>
+    <span class="spacer"></span>
+    @if (details.canMatch) {
+      <button
+        appButton
+        type="button"
+        variant="primary"
+        icon="check"
+        [disabled]="busy()"
+        (click)="match(details)"
+      >
+        {{ 'finance.invoice.match' | transloco }}
+      </button>
+    }
+    @if (details.canOverride) {
+      <button appButton type="button" [disabled]="busy()" (click)="override(details)">
+        {{ 'finance.invoice.override' | transloco }}
+      </button>
+    }
+    @if (details.canPost) {
+      <button
+        appButton
+        type="button"
+        variant="primary"
+        icon="upload"
+        [disabled]="busy()"
+        (click)="post(details)"
+      >
+        {{ 'finance.invoice.post' | transloco }}
+      </button>
+    }
+    @if (details.canRequestPayment) {
+      <button appButton type="button" variant="primary" (click)="pay(details)">
+        {{ 'finance.invoice.pay' | transloco }}
+      </button>
+      <button appButton type="button" (click)="credit(details)">
+        {{ 'finance.invoice.credit' | transloco }}
+      </button>
+    }
+    @if (details.canCancel) {
+      <button appButton type="button" icon="close" [disabled]="busy()" (click)="cancel(details)">
+        {{ 'finance.invoice.cancel' | transloco }}
+      </button>
+    }
+  </div>
+
+  @if (details.exceptions.length > 0) {
+    <app-alert [tone]="details.matchOverriddenByName ? 'info' : 'danger'">
+      @for (item of exceptions(); track $index) {
+        <p class="cell">{{ item.line }}: {{ 'finance.exception.' + item.code | transloco }}</p>
+      }
+    </app-alert>
+  }
+
+  @if (details.status === 2) {
+    <app-alert tone="info">{{ 'finance.invoice.postHint' | transloco }}</app-alert>
+  }
+
+  <app-card [heading]="'finance.invoice.info' | transloco">
+    <app-key-value-list>
+      <app-key-value [label]="'finance.fields.total' | transloco">
+        {{ amount(details.total, details.currencyCode) }}
+      </app-key-value>
+      <app-key-value [label]="'finance.fields.paid' | transloco">
+        {{ amount(details.paidAmount, details.currencyCode) }}
+      </app-key-value>
+      <app-key-value [label]="'finance.fields.credited' | transloco">
+        {{ amount(details.creditedAmount, details.currencyCode) }}
+      </app-key-value>
+      <app-key-value [label]="'finance.fields.outstanding' | transloco">
+        {{ amount(details.outstandingAmount, details.currencyCode) }}
+      </app-key-value>
+      <app-key-value [label]="'finance.fields.available' | transloco">
+        {{ amount(details.availableToPay, details.currencyCode) }}
+      </app-key-value>
+      <app-key-value [label]="'finance.fields.invoiceDate' | transloco">
+        <span dir="ltr">{{ date(details.invoiceDateUtc) }}</span>
+      </app-key-value>
+      <app-key-value [label]="'finance.fields.dueDate' | transloco">
+        <span dir="ltr">{{ date(details.dueDateUtc) }}</span>
+      </app-key-value>
+      <app-key-value [label]="'finance.fields.registeredBy' | transloco">
+        {{ details.registeredByName }}
+      </app-key-value>
+      @if (details.matchOverriddenByName) {
+        <app-key-value [label]="'finance.fields.overriddenBy' | transloco">
+          {{ details.matchOverriddenByName }} — {{ details.matchOverrideReason }}
+        </app-key-value>
+      }
+    </app-key-value-list>
+  </app-card>
+
+  @let headers =
+    {
+      product: 'finance.fields.product' | transloco,
+      order: 'finance.fields.order' | transloco,
+      quantity: 'finance.fields.quantity' | transloco,
+      accepted: 'finance.fields.accepted' | transloco,
+      price: 'finance.fields.invoicePrice' | transloco,
+      ordered: 'finance.fields.orderPrice' | transloco,
+      tax: 'finance.fields.taxRate' | transloco,
+      total: 'finance.fields.total' | transloco,
+    };
+  <app-data-table
+    [caption]="'finance.invoice.lines' | transloco"
+    [columns]="columns(headers)"
+    [rows]="lines()"
+    [rowKey]="rowKey"
+    [emptyHeading]="'finance.invoice.lines' | transloco"
+  />
+}

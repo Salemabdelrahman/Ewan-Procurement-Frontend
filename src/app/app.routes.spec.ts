@@ -75,6 +75,7 @@ describe('Application routes', () => {
   });
 
   it('shows "not found" for a module whose release is off', async () => {
+    TestBed.overrideProvider(ENABLED_RELEASES, { useValue: [] });
     signIn();
     const harness = await RouterTestingHarness.create('/finance');
     await harness.fixture.whenStable();

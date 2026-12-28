@@ -68,7 +68,12 @@ const MODULES: readonly ModulePlan[] = [
     release: 'R1',
     load: () => import('@features/receiving/receiving.routes').then((m) => m.RECEIVING_ROUTES),
   },
-  { path: 'finance', titleKey: 'nav.finance', release: 'R3' },
+  {
+    path: 'finance',
+    titleKey: 'nav.finance',
+    release: 'R1',
+    load: () => import('@features/finance/finance.routes').then((m) => m.FINANCE_ROUTES),
+  },
   { path: 'custody-assets', titleKey: 'nav.custodyAssets', release: 'R3' },
   { path: 'reports', titleKey: 'nav.reporting', release: 'R3' },
 ];

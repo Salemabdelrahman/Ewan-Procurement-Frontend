@@ -50,7 +50,7 @@ export const NAVIGATION: readonly NavGroup[] = [
   {
     labelKey: 'nav.groups.finance',
     items: [
-      { labelKey: 'nav.finance', icon: 'finance', path: '/finance', release: 'R3' },
+      { labelKey: 'nav.finance', icon: 'finance', path: '/finance', release: 'R1' },
       { labelKey: 'nav.custodyAssets', icon: 'wallet', path: '/custody-assets', release: 'R3' },
       { labelKey: 'nav.reporting', icon: 'reports', path: '/reports', release: 'R3' },
     ],

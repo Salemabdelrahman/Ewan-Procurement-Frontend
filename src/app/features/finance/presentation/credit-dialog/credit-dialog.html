@@ -1,0 +1,30 @@
+<app-dialog-shell icon="file-text" [heading]="'finance.invoice.credit' | transloco">
+  <form class="form" [id]="formId" [formRoot]="form">
+    @if (failure(); as message) {
+      <app-alert tone="danger">{{ message.text ?? (message.key | transloco) }}</app-alert>
+    }
+    <p class="hint">{{ 'finance.invoice.creditHint' | transloco }}</p>
+    <app-text-input [label]="'finance.fields.creditNumber' | transloco" [formField]="form.number" />
+    <app-number-input
+      [label]="'finance.fields.amount' | transloco"
+      [decimals]="2"
+      [formField]="form.amount"
+    />
+    <app-text-area [label]="'finance.fields.reason' | transloco" [formField]="form.reason" />
+  </form>
+  <ng-container dialogActions>
+    <button appButton type="button" (click)="ref.close()">
+      {{ 'common.cancel' | transloco }}
+    </button>
+    <button
+      appButton
+      type="submit"
+      variant="primary"
+      icon="check"
+      [attr.form]="formId"
+      [loading]="saving()"
+    >
+      {{ 'common.save' | transloco }}
+    </button>
+  </ng-container>
+</app-dialog-shell>

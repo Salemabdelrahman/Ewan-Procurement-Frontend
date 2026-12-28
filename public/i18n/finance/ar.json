@@ -1,0 +1,167 @@
+{
+  "page": {
+    "title": "المالية",
+    "subtitle": "فواتير الموردين ومطابقتها ودفعها وقيودها"
+  },
+  "tabs": {
+    "invoices": "فواتير الموردين",
+    "payments": "طلبات الدفع",
+    "accounting": "المحاسبة"
+  },
+  "open": "فتح",
+  "back": "رجوع",
+  "fields": {
+    "invoice": "الفاتورة",
+    "supplier": "المورد",
+    "total": "الإجمالي",
+    "outstanding": "المتبقي",
+    "paid": "المدفوع",
+    "credited": "المخصوم بإشعارات",
+    "available": "المتاح لطلب دفع",
+    "dueDate": "تاريخ الاستحقاق",
+    "invoiceDate": "تاريخ الفاتورة",
+    "status": "الحالة",
+    "actions": "الإجراءات",
+    "amount": "المبلغ",
+    "document": "المستند",
+    "creditNumber": "رقم الإشعار الدائن",
+    "order": "أمر الشراء",
+    "product": "المنتج",
+    "quantity": "الكمية",
+    "accepted": "المقبول استلامه",
+    "invoicePrice": "سعر الفاتورة",
+    "orderPrice": "سعر الأمر",
+    "taxRate": "الضريبة",
+    "supplierNumber": "رقم فاتورة المورد",
+    "registeredBy": "سجلها",
+    "overriddenBy": "اعتمد الفرق",
+    "reason": "السبب",
+    "bankReference": "رقم العملية البنكية",
+    "journalReference": "رقم القيد في النظام المحاسبي"
+  },
+  "invoices": {
+    "register": "تسجيل فاتورة مورد",
+    "empty": "لا توجد فواتير",
+    "emptyHint": "سجل فاتورة المورد بعد استلام البضاعة أو قبول الخدمة",
+    "nothing": "لا توجد كميات مستلمة بدون فاتورة",
+    "uninvoiced": "بدون فاتورة {{quantity}} {{unit}}",
+    "total": "إجمالي الفاتورة شامل الضريبة: {{total}}",
+    "noLines": "أدخل كمية لسطر واحد على الأقل",
+    "dueBefore": "الاستحقاق لا يكون قبل تاريخ الفاتورة"
+  },
+  "invoice": {
+    "subtitle": "فاتورة المورد {{supplier}}",
+    "info": "بيانات الفاتورة",
+    "lines": "سطور الفاتورة",
+    "match": "مطابقة",
+    "override": "اعتماد الفرق",
+    "overrideMessage": "الفاتورة ستعتبر مطابقة رغم الفروق. اكتب سبب القبول.",
+    "post": "ترحيل للمحاسبة",
+    "postHint": "لا يمكن طلب الدفع قبل قبول القيد من تبويب المحاسبة.",
+    "pay": "طلب دفع",
+    "credit": "إشعار دائن",
+    "creditHint": "خصم من المورد على هذه الفاتورة، ويحتاج اعتماد شخص آخر.",
+    "cancel": "إلغاء الفاتورة",
+    "cancelMessage": "ستلغى الفاتورة {{number}} ويمكن تسجيلها من جديد.",
+    "available": "المتاح {{amount}}"
+  },
+  "exception": {
+    "MissingAcceptedReceipt": "لا يوجد استلام مقبول",
+    "CurrencyMismatch": "العملة مختلفة عن أمر الشراء",
+    "QuantityMismatch": "الكمية أكبر من المستلم المقبول",
+    "ServiceAmountMismatch": "المبلغ أكبر من الخدمة المقبولة",
+    "PriceMismatch": "سعر الوحدة مختلف عن أمر الشراء",
+    "TaxMismatch": "نسبة الضريبة مختلفة عن أمر الشراء"
+  },
+  "invoiceStatus": {
+    "registered": "مسجلة",
+    "matched": "مطابقة",
+    "exception": "فيها فروق",
+    "posted": "مرحلة، لم تدفع",
+    "partiallyPaid": "مدفوعة جزئياً",
+    "paid": "مدفوعة",
+    "cancelled": "ملغاة",
+    "partiallyCredited": "مخصومة جزئياً",
+    "credited": "مخصومة بالكامل"
+  },
+  "payments": {
+    "hint": "من يطلب الدفع لا يعتمده، ومن ينفذه شخص ثالث.",
+    "empty": "لا توجد طلبات دفع",
+    "emptyHint": "اطلب الدفع من صفحة الفاتورة المرحلة",
+    "approve": "اعتماد",
+    "execute": "إرسال للبنك",
+    "confirm": "تأكيد الدفع",
+    "fail": "فشل التنفيذ",
+    "retry": "إعادة المحاولة",
+    "cancel": "إلغاء"
+  },
+  "paymentStatus": {
+    "pendingApproval": "بانتظار الاعتماد",
+    "approved": "معتمد",
+    "executing": "عند البنك",
+    "paid": "مدفوع",
+    "failed": "فشل",
+    "cancelled": "ملغي"
+  },
+  "accounting": {
+    "postings": "القيود المحاسبية",
+    "hint": "لا يوجد ربط آلي بعد: سجل هنا رد النظام المحاسبي.",
+    "noPostings": "لا توجد قيود",
+    "noPostingsHint": "يظهر القيد بعد ترحيل فاتورة أو إشعار دائن",
+    "source": {
+      "SupplierInvoice": "فاتورة مورد",
+      "SupplierCreditNote": "إشعار دائن"
+    },
+    "dispatch": "إرسال",
+    "accept": "تم القيد",
+    "fail": "تعذر القيد",
+    "retry": "إعادة المحاولة",
+    "credits": "الإشعارات الدائنة",
+    "noCredits": "لا توجد إشعارات دائنة",
+    "noCreditsHint": "تسجل من صفحة الفاتورة المرحلة",
+    "approve": "اعتماد",
+    "reject": "رفض",
+    "post": "ترحيل للمحاسبة"
+  },
+  "postingStatus": {
+    "pending": "في الانتظار",
+    "accepted": "تم القيد",
+    "failed": "تعذر",
+    "reversed": "معكوس"
+  },
+  "creditStatus": {
+    "pendingApproval": "بانتظار الاعتماد",
+    "approved": "معتمد",
+    "posting": "جار ترحيله",
+    "posted": "مرحل",
+    "rejected": "مرفوض"
+  },
+  "toast": {
+    "registered": "تم تسجيل الفاتورة",
+    "matched": "تمت المطابقة",
+    "overridden": "تم اعتماد الفرق",
+    "cancelled": "تم إلغاء الفاتورة",
+    "postingCreated": "تم إنشاء القيد",
+    "paymentRequested": "تم تسجيل طلب الدفع",
+    "creditRequested": "تم تسجيل الإشعار الدائن",
+    "payment": {
+      "approve": "تم اعتماد طلب الدفع",
+      "execute": "تم الإرسال للبنك",
+      "confirm": "تم تأكيد الدفع",
+      "fail": "تم تسجيل الفشل",
+      "retry": "تمت إعادة الإرسال",
+      "cancel": "تم إلغاء طلب الدفع"
+    },
+    "posting": {
+      "dispatch": "تم الإرسال",
+      "accept": "تم تسجيل القيد",
+      "fail": "تم تسجيل التعذر",
+      "retry": "جاهز لإعادة الإرسال"
+    },
+    "credit": {
+      "approve": "تم اعتماد الإشعار",
+      "reject": "تم رفض الإشعار",
+      "post": "تم إنشاء قيد الإشعار"
+    }
+  }
+}

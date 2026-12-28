@@ -1,0 +1,78 @@
+<app-dialog-shell icon="file-text" [heading]="'finance.invoices.register' | transloco">
+  <form class="form" [id]="formId" [formRoot]="form">
+    @if (failure(); as message) {
+      <app-alert tone="danger">{{ message.text ?? (message.key | transloco) }}</app-alert>
+    }
+    @if (orderOptions.length === 0) {
+      <app-alert tone="info">{{ 'finance.invoices.nothing' | transloco }}</app-alert>
+    }
+    <app-select
+      [label]="'finance.fields.order' | transloco"
+      [options]="orderOptions"
+      [formField]="form.orderId"
+    />
+    <div class="row">
+      <app-text-input
+        [label]="'finance.fields.supplierNumber' | transloco"
+        [formField]="form.number"
+      />
+      <app-date-input
+        [label]="'finance.fields.invoiceDate' | transloco"
+        [formField]="form.invoiceDate"
+      />
+      <app-date-input [label]="'finance.fields.dueDate' | transloco" [formField]="form.dueDate" />
+    </div>
+    @if (order(); as selected) {
+      @for (line of form.lines; track $index) {
+        @let item = selected.lines[$index];
+        @if (item) {
+          <fieldset class="line">
+            <legend class="summary">
+              {{ item.productName }} —
+              {{
+                'finance.invoices.uninvoiced'
+                  | transloco: { quantity: item.quantity, unit: item.uomName }
+              }}
+            </legend>
+            <div class="row">
+              <app-number-input
+                [label]="'finance.fields.quantity' | transloco"
+                [decimals]="6"
+                [formField]="line.quantity"
+              />
+              <app-number-input
+                [label]="'finance.fields.invoicePrice' | transloco"
+                [decimals]="4"
+                [formField]="line.unitPrice"
+              />
+              <app-number-input
+                [label]="'finance.fields.taxRate' | transloco"
+                [decimals]="2"
+                suffix="%"
+                [formField]="line.taxRate"
+              />
+            </div>
+          </fieldset>
+        }
+      }
+      <p class="summary">
+        {{ 'finance.invoices.total' | transloco: { total: total() } }}
+      </p>
+    }
+  </form>
+  <ng-container dialogActions>
+    <button appButton type="button" (click)="ref.close()">
+      {{ 'common.cancel' | transloco }}
+    </button>
+    <button
+      appButton
+      type="submit"
+      variant="primary"
+      icon="check"
+      [attr.form]="formId"
+      [loading]="saving()"
+    >
+      {{ 'common.save' | transloco }}
+    </button>
+  </ng-container>
+</app-dialog-shell>
