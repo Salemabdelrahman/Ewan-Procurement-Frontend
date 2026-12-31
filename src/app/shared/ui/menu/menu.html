@@ -1,0 +1,20 @@
+<ng-template #template>
+  <div class="app-menu-panel" cdkMenu>
+    <ng-content />
+    @for (item of items(); track item.id) {
+      <button
+        class="app-menu-item"
+        type="button"
+        cdkMenuItem
+        [class.app-menu-item--danger]="item.danger"
+        [cdkMenuItemDisabled]="item.disabled ?? false"
+        (cdkMenuItemTriggered)="selected.emit(item.id)"
+      >
+        @if (item.icon; as icon) {
+          <app-icon [name]="icon" [size]="16" />
+        }
+        {{ item.label }}
+      </button>
+    }
+  </div>
+</ng-template>

@@ -1,0 +1,47 @@
+<app-dialog-shell icon="wallet" [heading]="'suppliers.bank.requestTitle' | transloco">
+  <form class="form" [id]="formId" [formRoot]="form">
+    @if (failure(); as message) {
+      <app-alert tone="danger">{{ message.text ?? (message.key | transloco) }}</app-alert>
+    }
+    @if (requestId() === null) {
+      <p class="note">
+        {{ 'suppliers.bank.requestHint' | transloco: { code: data.supplierCode } }}
+      </p>
+      <app-text-input
+        ltr
+        placeholder="SA00 0000 0000 0000 0000 0000"
+        [label]="'suppliers.bank.iban' | transloco"
+        [formField]="form.iban"
+      />
+      <app-text-input [label]="'suppliers.bank.bankName' | transloco" [formField]="form.bankName" />
+    } @else if (!saving()) {
+      <app-alert tone="warning">{{ 'suppliers.bank.filesLeft' | transloco }}</app-alert>
+    }
+    <app-file-upload
+      [label]="'suppliers.bank.proofFiles' | transloco"
+      [extensions]="['pdf', 'jpg', 'jpeg', 'png']"
+      [maxFiles]="3"
+      [disabled]="saving()"
+      [(value)]="files"
+    />
+    @if (showProofError() && missingProof()) {
+      <app-alert tone="danger">{{ 'suppliers.bank.proofRequired' | transloco }}</app-alert>
+    }
+  </form>
+  <ng-container dialogActions>
+    <button appButton type="button" (click)="ref.close(requestId() !== null)">
+      {{ (requestId() === null ? 'common.cancel' : 'common.close') | transloco }}
+    </button>
+    <button
+      appButton
+      type="submit"
+      variant="primary"
+      icon="check"
+      [attr.form]="formId"
+      [loading]="saving()"
+      (click)="showProofError.set(true)"
+    >
+      {{ 'suppliers.bank.send' | transloco }}
+    </button>
+  </ng-container>
+</app-dialog-shell>

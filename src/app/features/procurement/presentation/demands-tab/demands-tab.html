@@ -1,0 +1,97 @@
+@if (policy.hasValue()) {
+  @let rules = policy.value();
+  <app-alert tone="info">
+    {{
+      'procurement.demands.policy'
+        | transloco
+          : {
+              direct: rules.directPurchaseBelow,
+              committee: rules.committeeAbove,
+              middle: rules.middleMinimumQuotes,
+              high: rules.highMinimumQuotes,
+              currency: rules.currencyCode,
+            }
+    }}
+  </app-alert>
+}
+
+<div class="toolbar">
+  <span class="hint">
+    {{ 'procurement.demands.selected' | transloco: { count: selection().length } }}
+  </span>
+  <button
+    *appCan="'PUR-Procurement-Manage'"
+    appButton
+    type="button"
+    variant="primary"
+    icon="send"
+    [disabled]="selection().length === 0"
+    (click)="requestQuotes()"
+  >
+    {{ 'procurement.demands.requestQuotes' | transloco }}
+  </button>
+  <button
+    *appCan="'PUR-Procurement-Manage'"
+    appButton
+    type="button"
+    [disabled]="selection().length === 0"
+    (click)="buyDirect()"
+  >
+    {{ 'procurement.demands.buyDirect' | transloco }}
+  </button>
+</div>
+
+@let headers =
+  {
+    pick: 'procurement.fields.pick' | transloco,
+    product: 'procurement.fields.product' | transloco,
+    quantity: 'procurement.fields.quantity' | transloco,
+    requisition: 'procurement.fields.requisition' | transloco,
+    required: 'procurement.fields.requiredBy' | transloco,
+    estimate: 'procurement.fields.estimate' | transloco,
+  };
+
+<app-data-table
+  [caption]="'procurement.tabs.demands' | transloco"
+  [columns]="columns(headers)"
+  [rows]="rows()"
+  [rowKey]="rowKey"
+  [loading]="demands.isLoading()"
+  [failed]="!!demands.error()"
+  [emptyHeading]="'procurement.demands.empty' | transloco"
+  [emptyMessage]="'procurement.demands.emptyHint' | transloco"
+  (retry)="demands.reload()"
+>
+  <ng-template appCell="pick" [appCellOf]="rows()" let-row>
+    <app-checkbox
+      [ariaLabel]="
+        'procurement.demands.pick'
+          | transloco: { product: row.productName, number: row.requisitionNumber }
+      "
+      [disabled]="row.inOpenRfq"
+      [checked]="picked().has(row.demandLineId) && !row.inOpenRfq"
+      (checkedChange)="toggle(row, $event)"
+    />
+  </ng-template>
+  <ng-template appCell="product" [appCellOf]="rows()" let-row>
+    <span class="cell">
+      <span class="strong">{{ row.productName }}</span>
+      <small>{{ row.specification }}</small>
+      @if (row.inOpenRfq) {
+        <app-badge tone="warning">{{ 'procurement.demands.inRfq' | transloco }}</app-badge>
+      }
+    </span>
+  </ng-template>
+  <ng-template appCell="quantity" [appCellOf]="rows()" let-row>
+    <app-quantity [value]="row.quantity" [unit]="row.uomName" />
+  </ng-template>
+  <ng-template appCell="requisition" [appCellOf]="rows()" let-row>
+    <span dir="ltr">{{ row.requisitionNumber }}</span>
+  </ng-template>
+  <ng-template appCell="required" [appCellOf]="rows()" let-row>
+    <span dir="ltr">{{ row.requiredByUtc ? date(row.requiredByUtc) : '—' }}</span>
+  </ng-template>
+  <ng-template appCell="estimate" [appCellOf]="rows()" let-row>
+    {{ row.estimatedUnitPrice === null ? '—' : row.estimatedUnitPrice.toLocaleString('en') }}
+  </ng-template>
+</app-data-table>

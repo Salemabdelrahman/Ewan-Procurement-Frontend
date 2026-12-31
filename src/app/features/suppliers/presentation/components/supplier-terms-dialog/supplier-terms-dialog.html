@@ -1,0 +1,39 @@
+<app-dialog-shell icon="wallet" [heading]="'suppliers.terms.title' | transloco">
+  <form class="form" [id]="formId" [formRoot]="form">
+    @if (failure(); as message) {
+      <app-alert tone="danger">{{ message.text ?? (message.key | transloco) }}</app-alert>
+    }
+    <div class="row">
+      <app-number-input
+        [decimals]="0"
+        [label]="'suppliers.terms.paymentTermDays' | transloco"
+        [formField]="form.paymentTermDays"
+      />
+      <app-number-input
+        [decimals]="0"
+        [label]="'suppliers.terms.defaultLeadTimeDays' | transloco"
+        [formField]="form.defaultLeadTimeDays"
+      />
+    </div>
+    <app-number-input
+      [label]="'suppliers.terms.creditLimit' | transloco"
+      [formField]="form.creditLimit"
+    />
+    <p class="hint">{{ 'suppliers.terms.hint' | transloco }}</p>
+  </form>
+  <ng-container dialogActions>
+    <button appButton type="button" (click)="ref.close(false)">
+      {{ 'common.cancel' | transloco }}
+    </button>
+    <button
+      appButton
+      type="submit"
+      variant="primary"
+      icon="check"
+      [attr.form]="formId"
+      [loading]="saving()"
+    >
+      {{ 'common.save' | transloco }}
+    </button>
+  </ng-container>
+</app-dialog-shell>

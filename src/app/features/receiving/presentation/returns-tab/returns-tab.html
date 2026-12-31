@@ -1,0 +1,106 @@
+@let headers =
+  {
+    number: 'receiving.fields.receipt' | transloco,
+    product: 'receiving.fields.product' | transloco,
+    supplier: 'receiving.fields.supplier' | transloco,
+    quantity: 'receiving.fields.returnable' | transloco,
+    reason: 'receiving.fields.defect' | transloco,
+    actions: 'receiving.fields.actions' | transloco,
+  };
+
+<h2 class="section">{{ 'receiving.returns.pending' | transloco }}</h2>
+<app-data-table
+  [caption]="'receiving.returns.pending' | transloco"
+  [columns]="lineColumns(headers)"
+  [rows]="lines()"
+  [rowKey]="lineKey"
+  [loading]="data.isLoading()"
+  [failed]="!!data.error()"
+  [emptyHeading]="'receiving.returns.noPending' | transloco"
+  [emptyMessage]="'receiving.returns.noPendingHint' | transloco"
+  (retry)="data.reload()"
+>
+  <ng-template appCell="number" [appCellOf]="lines()" let-row>
+    <span class="strong" dir="ltr">{{ row.goodsReceiptNumber }}</span>
+  </ng-template>
+  <ng-template appCell="actions" [appCellOf]="lines()" let-row>
+    <button
+      *appCan="'PUR-Receiving-Receive'"
+      appButton
+      type="button"
+      size="sm"
+      (click)="create(row)"
+    >
+      {{ 'receiving.returns.create' | transloco }}
+    </button>
+  </ng-template>
+</app-data-table>
+
+@let returnHeaders =
+  {
+    number: 'receiving.fields.receipt' | transloco,
+    product: 'receiving.fields.product' | transloco,
+    supplier: 'receiving.fields.supplier' | transloco,
+    quantity: 'receiving.fields.quantity' | transloco,
+    status: 'receiving.fields.status' | transloco,
+    actions: 'receiving.fields.actions' | transloco,
+  };
+
+<h2 class="section">{{ 'receiving.returns.list' | transloco }}</h2>
+<app-data-table
+  [caption]="'receiving.returns.list' | transloco"
+  [columns]="returnColumns(returnHeaders)"
+  [rows]="returns()"
+  [rowKey]="returnKey"
+  [loading]="data.isLoading()"
+  [failed]="!!data.error()"
+  [emptyHeading]="'receiving.returns.empty' | transloco"
+  [emptyMessage]="'receiving.returns.emptyHint' | transloco"
+  (retry)="data.reload()"
+>
+  <ng-template appCell="number" [appCellOf]="returns()" let-row>
+    <span class="cell">
+      <span class="strong" dir="ltr">{{ row.goodsReceiptNumber }}</span>
+      <small>{{ date(row.createdAtUtc) }} — {{ row.createdBy }}</small>
+    </span>
+  </ng-template>
+  <ng-template appCell="product" [appCellOf]="returns()" let-row>
+    <span class="cell">
+      {{ row.productName }}
+      <small>{{ row.reason }}</small>
+    </span>
+  </ng-template>
+  <ng-template appCell="status" [appCellOf]="returns()" let-row>
+    <app-badge [tone]="statuses[row.status].tone">
+      {{ 'receiving.returnStatus.' + statuses[row.status].key | transloco }}
+    </app-badge>
+  </ng-template>
+  <ng-template appCell="actions" [appCellOf]="returns()" let-row>
+    <span class="row-actions">
+      @if (row.canApprove) {
+        <button
+          *appCan="'PUR-Receiving-Inspect'"
+          appButton
+          type="button"
+          size="sm"
+          [disabled]="busy()"
+          (click)="approve(row)"
+        >
+          {{ 'receiving.returns.approve' | transloco }}
+        </button>
+      }
+      @if (row.canDispatch) {
+        <button
+          *appCan="'PUR-Receiving-Receive'"
+          appButton
+          type="button"
+          size="sm"
+          [disabled]="busy()"
+          (click)="ship(row)"
+        >
+          {{ 'receiving.returns.dispatch' | transloco }}
+        </button>
+      }
+    </span>
+  </ng-template>
+</app-data-table>

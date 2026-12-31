@@ -1,0 +1,35 @@
+:host {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  padding-block-start: var(--space-4);
+}
+
+.cell {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-1);
+
+  small {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+}
+
+.strong {
+  font-weight: 700;
+}
+
+.row-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.section {
+  margin: 0;
+  color: var(--color-title);
+  font-size: var(--text-lg);
+}

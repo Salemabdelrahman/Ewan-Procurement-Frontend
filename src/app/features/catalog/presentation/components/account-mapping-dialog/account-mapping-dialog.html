@@ -1,0 +1,49 @@
+@let purposeLabels =
+  {
+    inventory: 'catalog.accounts.purposes.inventory' | transloco,
+    expense: 'catalog.accounts.purposes.expense' | transloco,
+    asset: 'catalog.accounts.purposes.asset' | transloco,
+    grni: 'catalog.accounts.purposes.grni' | transloco,
+    projectCost: 'catalog.accounts.purposes.projectCost' | transloco,
+  };
+
+<app-dialog-shell icon="finance" [heading]="'catalog.accounts.add' | transloco">
+  <form class="form" [id]="formId" [formRoot]="form">
+    @if (failure(); as message) {
+      <app-alert tone="danger">{{ message.text ?? (message.key | transloco) }}</app-alert>
+    }
+    <app-select
+      [label]="'catalog.accounts.purpose' | transloco"
+      [options]="purposeOptions(purposeLabels)"
+      [formField]="form.purpose"
+    />
+    <div class="row">
+      <app-text-input
+        ltr
+        [label]="'catalog.accounts.accountCode' | transloco"
+        [formField]="form.accountCode"
+      />
+      <app-text-input
+        ltr
+        [label]="'catalog.accounts.costCenterOptional' | transloco"
+        [formField]="form.costCenter"
+      />
+    </div>
+    <p class="hint">{{ 'catalog.accounts.hint' | transloco }}</p>
+  </form>
+  <ng-container dialogActions>
+    <button appButton type="button" (click)="ref.close(false)">
+      {{ 'common.cancel' | transloco }}
+    </button>
+    <button
+      appButton
+      type="submit"
+      variant="primary"
+      icon="check"
+      [attr.form]="formId"
+      [loading]="saving()"
+    >
+      {{ 'common.save' | transloco }}
+    </button>
+  </ng-container>
+</app-dialog-shell>

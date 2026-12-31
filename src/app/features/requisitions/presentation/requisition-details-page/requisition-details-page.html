@@ -1,0 +1,137 @@
+@if (requisition.error()) {
+  <app-error-state (retry)="requisition.reload()" />
+} @else if (!requisition.hasValue()) {
+  <app-skeleton height="14rem" />
+} @else {
+  @let details = requisition.value();
+  <app-page-header
+    [heading]="details.number"
+    [subheading]="'requisition.details.subtitle' | transloco"
+  >
+    <a appButton routerLink="/requisitions">{{ 'requisition.details.back' | transloco }}</a>
+  </app-page-header>
+
+  <div class="actions">
+    <app-badge [tone]="tone(details.status)">
+      {{ 'requisition.status.' + statusKeys[details.status] | transloco }}
+    </app-badge>
+    <span class="spacer"></span>
+    @if (details.canEdit) {
+      <a appButton icon="edit" [routerLink]="['/requisitions', details.id, 'edit']">
+        {{ 'requisition.details.edit' | transloco }}
+      </a>
+      <button
+        *appCan="'PUR-Requisitions-Create'"
+        appButton
+        type="button"
+        variant="primary"
+        icon="upload"
+        [disabled]="busy()"
+        (click)="submit(details)"
+      >
+        {{ 'requisition.details.submit' | transloco }}
+      </button>
+    }
+    @if (details.canAllocate) {
+      <button
+        *appCan="'PUR-Requisitions-Allocate'"
+        appButton
+        type="button"
+        variant="primary"
+        icon="inventory"
+        [disabled]="busy()"
+        (click)="allocate(details)"
+      >
+        {{ 'requisition.details.allocate' | transloco }}
+      </button>
+    }
+    @if (details.canWithdraw) {
+      <button
+        *appCan="'PUR-Requisitions-Create'"
+        appButton
+        type="button"
+        icon="close"
+        [disabled]="busy()"
+        (click)="cancel(details, false)"
+      >
+        {{ 'requisition.details.withdraw' | transloco }}
+      </button>
+    }
+    @if (details.canCancelRemainder) {
+      <button
+        *appCan="'PUR-Requisitions-Create'"
+        appButton
+        type="button"
+        icon="close"
+        [disabled]="busy()"
+        (click)="cancel(details, true)"
+      >
+        {{ 'requisition.details.cancelRemainder' | transloco }}
+      </button>
+    }
+  </div>
+
+  @if (hasReserved()) {
+    <app-alert tone="info">
+      {{ 'requisition.details.issueHint' | transloco }}
+      <a routerLink="/inventory">{{ 'requisition.details.goInventory' | transloco }}</a>
+    </app-alert>
+  }
+
+  <app-card [heading]="'requisition.form.header' | transloco">
+    <app-key-value-list>
+      <app-key-value [label]="'requisition.fields.requester' | transloco">
+        {{ details.requesterName }}
+      </app-key-value>
+      <app-key-value [label]="'requisition.fields.beneficiary' | transloco">
+        {{ details.beneficiaryName }}
+      </app-key-value>
+      <app-key-value [label]="'requisition.fields.department' | transloco">
+        {{ details.departmentName }}
+      </app-key-value>
+      <app-key-value [label]="'requisition.fields.warehouse' | transloco">
+        {{ details.warehouseName }}
+      </app-key-value>
+      <app-key-value [label]="'requisition.fields.priority' | transloco">
+        {{ 'requisition.priority.' + priorityKeys[details.priority] | transloco }}
+      </app-key-value>
+      <app-key-value [label]="'requisition.fields.date' | transloco">
+        <span dir="ltr">{{ date(details.requestDateUtc) }}</span>
+      </app-key-value>
+      <app-key-value [label]="'requisition.fields.total' | transloco">
+        {{ details.estimatedTotal.toLocaleString('en') }}
+      </app-key-value>
+      <app-key-value [label]="'requisition.fields.purpose' | transloco">
+        {{ details.purpose }}
+      </app-key-value>
+    </app-key-value-list>
+  </app-card>
+
+  @let headers =
+    {
+      product: 'requisition.fields.product' | transloco,
+      requested: 'requisition.fields.requested' | transloco,
+      available: 'requisition.fields.available' | transloco,
+      reserved: 'requisition.fields.reserved' | transloco,
+      issued: 'requisition.fields.issued' | transloco,
+      received: 'requisition.fields.received' | transloco,
+      demanded: 'requisition.fields.demanded' | transloco,
+      cancelled: 'requisition.fields.cancelled' | transloco,
+      outstanding: 'requisition.fields.outstanding' | transloco,
+    };
+  <app-data-table
+    [caption]="'requisition.form.products' | transloco"
+    [columns]="columns(headers)"
+    [rows]="lines()"
+    [rowKey]="rowKey"
+    [emptyHeading]="'requisition.form.noProducts' | transloco"
+  />
+
+  <app-card [heading]="'requisition.details.approvals' | transloco">
+    @if (steps().length === 0) {
+      <p class="hint">{{ 'requisition.details.noApprovals' | transloco }}</p>
+    } @else {
+      <app-workflow-progress-timeline [steps]="steps()" />
+    }
+  </app-card>
+}

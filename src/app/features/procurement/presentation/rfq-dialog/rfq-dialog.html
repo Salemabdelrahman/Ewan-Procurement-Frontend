@@ -1,0 +1,49 @@
+<app-dialog-shell icon="send" [heading]="'procurement.rfqDialog.title' | transloco">
+  <form class="form" [id]="formId" [formRoot]="form">
+    @if (failure(); as message) {
+      <app-alert tone="danger">{{ message.text ?? (message.key | transloco) }}</app-alert>
+    }
+    @for (group of data.groups; track group.key) {
+      <div class="line">
+        <p class="summary">
+          {{ group.productName }} — <app-quantity [value]="group.quantity" [unit]="group.uomName" />
+        </p>
+        <p class="hint">{{ group.specification }}</p>
+      </div>
+    }
+    <app-multi-select
+      [label]="'procurement.fields.suppliers' | transloco"
+      [options]="supplierOptions()"
+      [loading]="suppliers.isLoading()"
+      [formField]="form.suppliers"
+    />
+    <div class="row">
+      <app-date-input
+        [label]="'procurement.fields.closingDate' | transloco"
+        [earliest]="today"
+        [formField]="form.date"
+      />
+      <app-select
+        [label]="'procurement.fields.closingHour' | transloco"
+        [options]="hours"
+        [formField]="form.hour"
+      />
+    </div>
+    <p class="hint">{{ 'procurement.rfqDialog.hint' | transloco }}</p>
+  </form>
+  <ng-container dialogActions>
+    <button appButton type="button" (click)="ref.close()">
+      {{ 'common.cancel' | transloco }}
+    </button>
+    <button
+      appButton
+      type="submit"
+      variant="primary"
+      icon="check"
+      [attr.form]="formId"
+      [loading]="saving()"
+    >
+      {{ 'common.save' | transloco }}
+    </button>
+  </ng-container>
+</app-dialog-shell>

@@ -1,0 +1,73 @@
+{
+  "page": {
+    "title": "Custody and assets",
+    "subtitle": "Employee cash advances and the fixed assets in their custody"
+  },
+  "tabs": {
+    "advances": "Cash advances",
+    "assets": "Fixed assets"
+  },
+  "fields": {
+    "employee": "Employee",
+    "searchEmployee": "Search by employee name",
+    "amount": "Amount",
+    "outstanding": "Outstanding",
+    "currency": "Currency",
+    "purpose": "Purpose",
+    "status": "Status",
+    "actions": "Actions",
+    "documented": "Spent with documents",
+    "returned": "Cash returned",
+    "evidence": "Document reference",
+    "product": "Product",
+    "receipt": "Goods receipt",
+    "serials": "Available serial numbers",
+    "serial": "Serial number",
+    "cost": "Cost",
+    "custodian": "Custodian",
+    "newCustodian": "New custodian",
+    "registeredAt": "Registered on"
+  },
+  "advances": {
+    "add": "Request advance",
+    "hint": "The requester cannot approve, the approver cannot issue, and the employee can do neither.",
+    "empty": "No advances",
+    "emptyHint": "Request an advance for an employee",
+    "chooseEmployee": "Choose the employee",
+    "approve": "Approve",
+    "issue": "Issue",
+    "settle": "Settle",
+    "settleHint": "{{amount}} is outstanding. Record what was spent with documents and/or returned.",
+    "reject": "Reject",
+    "rejectMessage": "The advance request of {{name}} will be rejected.",
+    "settlement": "Settlement: spent {{documented}}, returned {{returned}}, document {{evidence}} — {{name}}"
+  },
+  "status": {
+    "pendingApproval": "Awaiting approval",
+    "approved": "Approved, not issued",
+    "issued": "Issued",
+    "partiallySettled": "Partly settled",
+    "settled": "Settled",
+    "rejected": "Rejected"
+  },
+  "assets": {
+    "waiting": "Received assets not yet registered",
+    "noWaiting": "Nothing is waiting",
+    "noWaitingHint": "Fixed asset products show here after their receipt is posted",
+    "title": "Asset register",
+    "empty": "No registered assets",
+    "emptyHint": "Register an asset from the table above",
+    "register": "Register asset",
+    "transfer": "Transfer",
+    "transferHint": "{{product}} ({{serial}}) is held by {{name}}"
+  },
+  "toast": {
+    "created": "Advance requested",
+    "approve": "Advance approved",
+    "reject": "Advance rejected",
+    "issue": "Advance issued",
+    "settled": "Settlement recorded",
+    "registered": "Asset registered",
+    "transferred": "Custody transferred"
+  }
+}

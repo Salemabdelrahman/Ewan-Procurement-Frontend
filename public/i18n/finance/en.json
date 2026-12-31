@@ -1,0 +1,167 @@
+{
+  "page": {
+    "title": "Finance",
+    "subtitle": "Supplier invoices, matching, payments and postings"
+  },
+  "tabs": {
+    "invoices": "Supplier invoices",
+    "payments": "Payment requests",
+    "accounting": "Accounting"
+  },
+  "open": "Open",
+  "back": "Back",
+  "fields": {
+    "invoice": "Invoice",
+    "supplier": "Supplier",
+    "total": "Total",
+    "outstanding": "Outstanding",
+    "paid": "Paid",
+    "credited": "Credited",
+    "available": "Available to request",
+    "dueDate": "Due date",
+    "invoiceDate": "Invoice date",
+    "status": "Status",
+    "actions": "Actions",
+    "amount": "Amount",
+    "document": "Document",
+    "creditNumber": "Credit note number",
+    "order": "Purchase order",
+    "product": "Product",
+    "quantity": "Quantity",
+    "accepted": "Accepted on receipt",
+    "invoicePrice": "Invoice price",
+    "orderPrice": "Order price",
+    "taxRate": "Tax",
+    "supplierNumber": "Supplier invoice number",
+    "registeredBy": "Registered by",
+    "overriddenBy": "Difference approved by",
+    "reason": "Reason",
+    "bankReference": "Bank reference",
+    "journalReference": "Journal number in the accounting system"
+  },
+  "invoices": {
+    "register": "Register supplier invoice",
+    "empty": "No invoices yet",
+    "emptyHint": "Register the supplier invoice after receiving the goods or accepting the service",
+    "nothing": "There is nothing received and not yet invoiced",
+    "uninvoiced": "{{quantity}} {{unit}} not invoiced",
+    "total": "Invoice total with tax: {{total}}",
+    "noLines": "Enter a quantity for at least one line",
+    "dueBefore": "The due date cannot be before the invoice date"
+  },
+  "invoice": {
+    "subtitle": "Invoice from {{supplier}}",
+    "info": "Invoice details",
+    "lines": "Invoice lines",
+    "match": "Match",
+    "override": "Approve the difference",
+    "overrideMessage": "The invoice will count as matched despite the differences. Write why.",
+    "post": "Send to accounting",
+    "postHint": "Payment can be requested only after the posting is accepted in the Accounting tab.",
+    "pay": "Request payment",
+    "credit": "Credit note",
+    "creditHint": "A supplier discount on this invoice. Another person must approve it.",
+    "cancel": "Cancel invoice",
+    "cancelMessage": "Invoice {{number}} will be cancelled and can be registered again.",
+    "available": "{{amount}} available"
+  },
+  "exception": {
+    "MissingAcceptedReceipt": "No accepted receipt",
+    "CurrencyMismatch": "The currency differs from the order",
+    "QuantityMismatch": "The quantity is more than what was accepted",
+    "ServiceAmountMismatch": "The amount is more than the accepted service",
+    "PriceMismatch": "The unit price differs from the order",
+    "TaxMismatch": "The tax rate differs from the order"
+  },
+  "invoiceStatus": {
+    "registered": "Registered",
+    "matched": "Matched",
+    "exception": "Has differences",
+    "posted": "Posted, unpaid",
+    "partiallyPaid": "Partly paid",
+    "paid": "Paid",
+    "cancelled": "Cancelled",
+    "partiallyCredited": "Partly credited",
+    "credited": "Credited"
+  },
+  "payments": {
+    "hint": "The requester cannot approve, and a third person executes.",
+    "empty": "No payment requests",
+    "emptyHint": "Request a payment from a posted invoice",
+    "approve": "Approve",
+    "execute": "Send to bank",
+    "confirm": "Confirm payment",
+    "fail": "Mark as failed",
+    "retry": "Retry",
+    "cancel": "Cancel"
+  },
+  "paymentStatus": {
+    "pendingApproval": "Awaiting approval",
+    "approved": "Approved",
+    "executing": "At the bank",
+    "paid": "Paid",
+    "failed": "Failed",
+    "cancelled": "Cancelled"
+  },
+  "accounting": {
+    "postings": "Accounting postings",
+    "hint": "There is no automatic link yet: record the answer of the accounting system here.",
+    "noPostings": "No postings",
+    "noPostingsHint": "A posting shows after an invoice or credit note is sent to accounting",
+    "source": {
+      "SupplierInvoice": "Supplier invoice",
+      "SupplierCreditNote": "Credit note"
+    },
+    "dispatch": "Send",
+    "accept": "Accepted",
+    "fail": "Rejected",
+    "retry": "Retry",
+    "credits": "Credit notes",
+    "noCredits": "No credit notes",
+    "noCreditsHint": "Record one from a posted invoice",
+    "approve": "Approve",
+    "reject": "Reject",
+    "post": "Send to accounting"
+  },
+  "postingStatus": {
+    "pending": "Pending",
+    "accepted": "Accepted",
+    "failed": "Failed",
+    "reversed": "Reversed"
+  },
+  "creditStatus": {
+    "pendingApproval": "Awaiting approval",
+    "approved": "Approved",
+    "posting": "Posting",
+    "posted": "Posted",
+    "rejected": "Rejected"
+  },
+  "toast": {
+    "registered": "Invoice registered",
+    "matched": "Matching finished",
+    "overridden": "Difference approved",
+    "cancelled": "Invoice cancelled",
+    "postingCreated": "Posting created",
+    "paymentRequested": "Payment requested",
+    "creditRequested": "Credit note recorded",
+    "payment": {
+      "approve": "Payment approved",
+      "execute": "Sent to the bank",
+      "confirm": "Payment confirmed",
+      "fail": "Failure recorded",
+      "retry": "Sent again",
+      "cancel": "Payment cancelled"
+    },
+    "posting": {
+      "dispatch": "Sent",
+      "accept": "Posting accepted",
+      "fail": "Failure recorded",
+      "retry": "Ready to send again"
+    },
+    "credit": {
+      "approve": "Credit note approved",
+      "reject": "Credit note rejected",
+      "post": "Credit posting created"
+    }
+  }
+}

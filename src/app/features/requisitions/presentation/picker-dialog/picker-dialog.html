@@ -1,0 +1,35 @@
+<app-dialog-shell icon="search" [heading]="data.titleKey | transloco">
+  <app-search-input
+    [label]="data.searchKey | transloco"
+    [placeholder]="data.searchKey | transloco"
+    [(value)]="term"
+  />
+  @if (items.isLoading()) {
+    <app-skeleton height="6rem" />
+  } @else if (items.error()) {
+    <app-error-state (retry)="items.reload()" />
+  } @else if (items.hasValue() && items.value().length === 0) {
+    <app-empty-state [heading]="'requisition.picker.empty' | transloco" />
+  } @else if (items.hasValue()) {
+    <ul class="items">
+      @for (item of items.value(); track item.id) {
+        <li>
+          <button
+            type="button"
+            class="item"
+            [disabled]="item.disabled"
+            (click)="ref.close(item.id)"
+          >
+            <span class="title">{{ item.title }}</span>
+            <small>{{ item.detail }}</small>
+          </button>
+        </li>
+      }
+    </ul>
+  }
+  <ng-container dialogActions>
+    <button appButton type="button" (click)="ref.close()">
+      {{ 'common.cancel' | transloco }}
+    </button>
+  </ng-container>
+</app-dialog-shell>

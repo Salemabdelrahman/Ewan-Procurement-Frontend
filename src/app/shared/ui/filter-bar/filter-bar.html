@@ -1,0 +1,28 @@
+<form [id]="formId" (submit)="onSubmit($event)" (reset)="onReset($event)">
+  <div class="row">
+    <div class="search"><ng-content select="[filterSearch]" /></div>
+    <button
+      appButton
+      type="button"
+      icon="filter"
+      [attr.aria-expanded]="open()"
+      [attr.aria-controls]="panelId"
+      (click)="open.set(!open())"
+    >
+      {{ 'ui.filter.title' | transloco }}
+      @if (activeCount() > 0) {
+        <span class="count u-numeric">{{ activeCount() }}</span>
+      }
+    </button>
+    <ng-content select="[filterActions]" />
+  </div>
+  <div class="panel" [id]="panelId" [hidden]="!open()">
+    <div class="fields"><ng-content /></div>
+    <div class="buttons">
+      <button appButton type="submit" variant="primary" icon="search">
+        {{ 'ui.filter.apply' | transloco }}
+      </button>
+      <button appButton type="reset">{{ 'ui.filter.reset' | transloco }}</button>
+    </div>
+  </div>
+</form>

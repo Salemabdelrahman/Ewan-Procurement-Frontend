@@ -1,0 +1,244 @@
+{
+  "types": {
+    "stockItem": "Stock item",
+    "directExpense": "Direct expense",
+    "fixedAsset": "Fixed asset",
+    "service": "Service",
+    "projectItem": "Project item"
+  },
+  "status": {
+    "pending": "Pending activation",
+    "active": "Active",
+    "inactive": "Inactive",
+    "rejected": "Rejected"
+  },
+  "fields": {
+    "code": "Code",
+    "nameAr": "Arabic name",
+    "nameEn": "English name",
+    "type": "Product type",
+    "baseUom": "Base unit of measure",
+    "decimalPlaces": "Decimal places",
+    "category": "Category",
+    "aliases": "Other names",
+    "description": "Description"
+  },
+  "products": {
+    "title": "Products",
+    "subtitle": "Approved products for requests, purchasing and stock",
+    "add": "Add product",
+    "search": "Search",
+    "searchHint": "Search by code or name",
+    "empty": "No products",
+    "noUnits": "Add at least one unit of measure before adding products.",
+    "pendingHint": "The product is added as \"Pending activation\" and cannot be used until it is activated.",
+    "created": "Product added",
+    "activate": "Activate product",
+    "deactivate": "Deactivate product",
+    "activated": "Product activated",
+    "deactivated": "Product deactivated",
+    "deactivateTitle": "Deactivate product",
+    "deactivateMessage": "Product {{ code }} will no longer appear in new requests. Continue?",
+    "columns": {
+      "code": "Code",
+      "name": "Name",
+      "type": "Type",
+      "baseUom": "Unit",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "edit": "Edit product",
+    "updated": "Product saved",
+    "editHint": "The code, type and base unit cannot be changed after the product is added.",
+    "aliasesHint": "Names people search for, separated by commas. At most 10."
+  },
+  "units": {
+    "title": "Units of measure",
+    "subtitle": "Units available as the base unit of products",
+    "add": "Add unit of measure",
+    "empty": "No units of measure",
+    "created": "Unit of measure added",
+    "codeHint": "The unit code is unique across the whole system, for example PCS, BOX or KG."
+  },
+  "details": {
+    "basics": "Basic information"
+  },
+  "conversions": {
+    "title": "Other units of the product",
+    "add": "Add unit",
+    "unit": "Unit",
+    "equals": "Equals",
+    "empty": "No other units",
+    "emptyHint": "The product is used in its base unit only.",
+    "hint": "Example: a box equals 12 pieces. Check the number carefully; it cannot be changed after saving.",
+    "created": "Unit added"
+  },
+  "limits": {
+    "title": "Stock limits",
+    "add": "Add warehouse",
+    "edit": "Edit warehouse limits",
+    "warehouse": "Warehouse",
+    "minimum": "Minimum",
+    "reorderPoint": "Reorder point",
+    "maximum": "Maximum",
+    "empty": "No limits for any warehouse",
+    "emptyHint": "Add a warehouse to set when the product is ordered again.",
+    "noWarehouses": "Your branch has no active warehouses, so stock limits cannot be set now.",
+    "hint": "Quantities are in the base unit of the product.",
+    "saved": "Stock limits saved"
+  },
+  "accounts": {
+    "title": "Finance accounts",
+    "add": "Link account",
+    "purpose": "Purpose",
+    "accountCode": "Account code",
+    "costCenter": "Cost center",
+    "costCenterOptional": "Cost center (optional)",
+    "effectiveFrom": "Effective from",
+    "empty": "No linked accounts",
+    "emptyHint": "Link the product to its accounts before financial posting.",
+    "activeOnly": "Activate the product first to link accounts.",
+    "hint": "An existing account with the same purpose and cost center is replaced by the new one.",
+    "saved": "Account saved",
+    "purposes": {
+      "inventory": "Inventory",
+      "expense": "Expense",
+      "asset": "Fixed asset",
+      "grni": "Goods received, not invoiced",
+      "projectCost": "Project cost"
+    }
+  },
+  "requests": {
+    "title": "New product requests",
+    "subtitle": "Request a product that is not in the list, or review the requests of others",
+    "add": "Request a product",
+    "send": "Send request",
+    "name": "Requested product",
+    "reason": "Reason",
+    "requestedBy": "Requester number",
+    "requestedAt": "Requested at",
+    "empty": "No requests",
+    "noUnits": "Add at least one unit of measure before requesting a product.",
+    "mine": "Your request",
+    "review": "Review",
+    "reviewTitle": "Review product request",
+    "searchProduct": "Find the matching product",
+    "product": "Matching product",
+    "notFound": "No active product has this name. Try another name, or add and activate the product on the products page and come back to the request.",
+    "approve": "Link and approve",
+    "created": "Request sent",
+    "approved": "Request approved",
+    "status": {
+      "pending": "Waiting for review",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    },
+    "category": "Proposed category",
+    "specifications": "Specifications",
+    "specificationsHint": "Size, color, model or any details that help the reviewer.",
+    "files": "Attachments (optional)",
+    "filesLeft": "The request was sent, but some files were not uploaded. Press “Send request” to upload them again, or close the window.",
+    "filesFailed": "The attachments could not be loaded.",
+    "reject": "Reject request",
+    "rejectHint": "The requester will see the reason.",
+    "rejectionReason": "Rejection reason",
+    "rejected": "Request rejected"
+  },
+  "similar": {
+    "title": "Products with a similar name exist",
+    "hint": "Check that the product was not added before:"
+  },
+  "categories": {
+    "title": "Product categories",
+    "subtitle": "Arrange products in main and sub-categories",
+    "add": "Add category",
+    "edit": "Edit category",
+    "name": "Category name",
+    "parent": "Parent category",
+    "parentHint": "Leave it empty for a main category.",
+    "isActive": "Category is active",
+    "empty": "No categories",
+    "emptyHint": "Add a main category such as “Stationery”.",
+    "saved": "Category saved"
+  },
+  "storage": {
+    "title": "Storage",
+    "edit": "Edit storage",
+    "tracksExpiry": "Has an expiry date",
+    "tracksSerials": "Has a serial number for each piece",
+    "locations": "Allowed storage locations",
+    "locationsHint": "Leave it empty to allow every location.",
+    "anyLocation": "Every location",
+    "noLocations": "There are no active storage locations in your branch.",
+    "saved": "Storage saved"
+  },
+  "images": {
+    "title": "Product images",
+    "add": "Add images",
+    "empty": "This product has no images.",
+    "waiting": "Files still being security checked and not shown yet: {{ count }}"
+  },
+  "history": {
+    "title": "Change history",
+    "at": "Date",
+    "action": "Action",
+    "changes": "Changes",
+    "user": "User number",
+    "empty": "No recorded changes",
+    "actions": {
+      "Created": "Product added",
+      "Imported": "Imported from a file",
+      "StatusChanged": "Status changed",
+      "DetailsUpdated": "Details edited",
+      "StorageUpdated": "Storage edited",
+      "AlternativeUomAdded": "Unit added",
+      "WarehousePolicySet": "Stock limits",
+      "AccountMappingSet": "Account linked"
+    },
+    "fields": {
+      "arabicName": "Arabic name",
+      "englishName": "English name",
+      "description": "Description",
+      "category": "Category",
+      "aliases": "Other names",
+      "tracksExpiry": "Expiry date",
+      "tracksSerials": "Serial number",
+      "locations": "Storage locations",
+      "status": "Status",
+      "type": "Type",
+      "code": "Code",
+      "uomId": "Unit",
+      "unitsInBaseUom": "In base units",
+      "warehouseId": "Warehouse",
+      "minimum": "Minimum",
+      "maximum": "Maximum",
+      "reorderPoint": "Reorder point",
+      "accountCode": "Account code",
+      "purpose": "Purpose",
+      "costCenterId": "Cost center"
+    }
+  },
+  "import": {
+    "title": "Import from Excel",
+    "hint": "Download the template, fill it in Excel, save it as CSV UTF-8 and upload it here. Nothing is saved until you press the import button.",
+    "template": "Download the template",
+    "file": "Products file",
+    "row": "Row",
+    "notes": "Notes",
+    "summary": "Products ready to import: {{ valid }}. Rows with errors that will not be imported: {{ rejected }}.",
+    "commit": "Import ({{ count }})",
+    "done": "Imported products: {{ count }}",
+    "errors": {
+      "InvalidCode": "The code is empty or longer than 50 characters",
+      "DuplicateCode": "The code is already used",
+      "InvalidName": "A name is empty or longer than 200 characters",
+      "LongDescription": "The description is longer than 2000 characters",
+      "InvalidType": "Unknown product type",
+      "UnknownUnit": "The unit code does not exist",
+      "UnknownCategory": "The category code does not exist or is inactive"
+    },
+    "warnings": {
+      "SimilarName": "A product with the same name exists; this row will still be imported"
+    }
+  }
+}

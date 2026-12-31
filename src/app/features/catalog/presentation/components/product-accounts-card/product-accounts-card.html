@@ -1,0 +1,41 @@
+@let headers =
+  {
+    purpose: 'catalog.accounts.purpose' | transloco,
+    accountCode: 'catalog.accounts.accountCode' | transloco,
+    costCenter: 'catalog.accounts.costCenter' | transloco,
+    effectiveFrom: 'catalog.accounts.effectiveFrom' | transloco,
+  };
+
+<app-card flush [heading]="'catalog.accounts.title' | transloco">
+  @if (canManage()) {
+    <button
+      cardActions
+      appButton
+      type="button"
+      size="sm"
+      icon="plus"
+      [disabled]="!active()"
+      (click)="openSet()"
+    >
+      {{ 'catalog.accounts.add' | transloco }}
+    </button>
+  }
+  @if (!active()) {
+    <app-alert tone="info">{{ 'catalog.accounts.activeOnly' | transloco }}</app-alert>
+  }
+  <app-data-table
+    [caption]="'catalog.accounts.title' | transloco"
+    [columns]="columns(headers)"
+    [rows]="rows()"
+    [rowKey]="rowKey"
+    [loading]="mappings.isLoading()"
+    [failed]="!!mappings.error()"
+    [emptyHeading]="'catalog.accounts.empty' | transloco"
+    [emptyMessage]="'catalog.accounts.emptyHint' | transloco"
+    (retry)="mappings.reload()"
+  >
+    <ng-template appCell="purpose" [appCellOf]="rows()" let-row>
+      {{ 'catalog.accounts.purposes.' + purposeKeys[row.purpose] | transloco }}
+    </ng-template>
+  </app-data-table>
+</app-card>

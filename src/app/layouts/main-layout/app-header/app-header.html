@@ -1,0 +1,26 @@
+<button
+  appIconButton
+  icon="menu"
+  [iconSize]="22"
+  [label]="'nav.toggle' | transloco"
+  [attr.aria-expanded]="expanded()"
+  aria-controls="app-sidebar"
+  (click)="toggled.emit()"
+></button>
+<a class="logo" routerLink="/">
+  <img src="assets/images/authlogo.png" [alt]="'common.companyName' | transloco" />
+</a>
+<span class="system">{{ 'common.systemName' | transloco }}</span>
+<span class="spacer"></span>
+<app-language-switcher />
+<button
+  class="user"
+  type="button"
+  [cdkMenuTriggerFor]="menu.template()"
+  [attr.aria-label]="'nav.userMenu' | transloco: { name: name() }"
+>
+  <app-avatar [name]="name()" />
+  <span class="user-name">{{ name() }}</span>
+  <app-icon name="chevron-down" [size]="16" />
+</button>
+<app-menu #menu [items]="items()" (selected)="onSelected($event)" />

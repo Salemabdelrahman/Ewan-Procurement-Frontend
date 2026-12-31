@@ -1,0 +1,48 @@
+<app-dialog-shell
+  icon="inventory"
+  [heading]="(data.limit ? 'catalog.limits.edit' : 'catalog.limits.add') | transloco"
+>
+  <form class="form" [id]="formId" [formRoot]="form">
+    @if (failure(); as message) {
+      <app-alert tone="danger">{{ message.text ?? (message.key | transloco) }}</app-alert>
+    }
+    <app-select
+      [label]="'catalog.limits.warehouse' | transloco"
+      [options]="warehouseOptions"
+      [formField]="form.warehouseId"
+    />
+    <div class="row">
+      <app-number-input
+        [decimals]="6"
+        [label]="'catalog.limits.minimum' | transloco"
+        [formField]="form.minimum"
+      />
+      <app-number-input
+        [decimals]="6"
+        [label]="'catalog.limits.reorderPoint' | transloco"
+        [formField]="form.reorderPoint"
+      />
+      <app-number-input
+        [decimals]="6"
+        [label]="'catalog.limits.maximum' | transloco"
+        [formField]="form.maximum"
+      />
+    </div>
+    <p class="hint">{{ 'catalog.limits.hint' | transloco }}</p>
+  </form>
+  <ng-container dialogActions>
+    <button appButton type="button" (click)="ref.close(false)">
+      {{ 'common.cancel' | transloco }}
+    </button>
+    <button
+      appButton
+      type="submit"
+      variant="primary"
+      icon="check"
+      [attr.form]="formId"
+      [loading]="saving()"
+    >
+      {{ 'common.save' | transloco }}
+    </button>
+  </ng-container>
+</app-dialog-shell>

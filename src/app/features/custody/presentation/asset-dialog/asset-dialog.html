@@ -1,0 +1,39 @@
+<app-dialog-shell icon="wallet" [heading]="'custody.assets.register' | transloco">
+  <form class="form" [id]="formId" [formRoot]="form">
+    @if (failure(); as message) {
+      <app-alert tone="danger">{{ message.text ?? (message.key | transloco) }}</app-alert>
+    }
+    <p class="hint">{{ candidate.productName }} — {{ candidate.receiptNumber }}</p>
+    <div class="row">
+      <app-select
+        [label]="'custody.fields.serial' | transloco"
+        [options]="serials"
+        [formField]="form.serialNumber"
+      />
+      <app-number-input
+        [label]="'custody.fields.cost' | transloco"
+        [decimals]="2"
+        [formField]="form.cost"
+      />
+    </div>
+    <app-employee-picker [label]="'custody.fields.custodian' | transloco" [(value)]="custodianId" />
+    @if (missingCustodian() && !custodianId()) {
+      <app-alert tone="danger">{{ 'custody.advances.chooseEmployee' | transloco }}</app-alert>
+    }
+  </form>
+  <ng-container dialogActions>
+    <button appButton type="button" (click)="ref.close()">
+      {{ 'common.cancel' | transloco }}
+    </button>
+    <button
+      appButton
+      type="submit"
+      variant="primary"
+      icon="check"
+      [attr.form]="formId"
+      [loading]="saving()"
+    >
+      {{ 'common.save' | transloco }}
+    </button>
+  </ng-container>
+</app-dialog-shell>

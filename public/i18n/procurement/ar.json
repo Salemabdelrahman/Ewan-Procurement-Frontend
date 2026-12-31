@@ -1,0 +1,161 @@
+{
+  "page": {
+    "title": "المشتريات",
+    "subtitle": "من احتياج الشراء لحد أمر الشراء"
+  },
+  "tabs": {
+    "demands": "احتياجات الشراء",
+    "rfqs": "طلبات عروض الأسعار",
+    "orders": "أوامر الشراء"
+  },
+  "open": "عرض",
+  "back": "رجوع",
+  "approvals": "الموافقات",
+  "fields": {
+    "pick": "اختيار",
+    "product": "المنتج",
+    "quantity": "الكمية",
+    "requisition": "طلب الاحتياج",
+    "requiredBy": "تاريخ التوريد المطلوب",
+    "estimate": "السعر التقديري",
+    "suppliers": "الموردين",
+    "supplier": "المورد",
+    "closingDate": "آخر يوم لاستلام العروض",
+    "closingHour": "ساعة الإقفال",
+    "closesAt": "إقفال العروض",
+    "unitPrice": "سعر الوحدة",
+    "taxRate": "الضريبة",
+    "leadTime": "مدة التوريد بالأيام",
+    "compliant": "مطابق للمواصفات",
+    "validUntil": "العرض ساري حتى",
+    "justification": "سبب الشراء المباشر",
+    "total": "الإجمالي",
+    "selectionReason": "سبب اختيار المورد",
+    "reason": "السبب",
+    "number": "الرقم",
+    "quotations": "عروض الأسعار",
+    "status": "الحالة",
+    "actions": "إجراءات",
+    "currency": "العملة",
+    "createdBy": "أنشأه",
+    "createdAt": "تاريخ الإنشاء",
+    "approvedBy": "اعتمده",
+    "rfq": "طلب العروض",
+    "accepted": "المقبول"
+  },
+  "demands": {
+    "policy": "أقل من {{ direct }} {{ currency }}: شراء مباشر. من {{ direct }} إلى {{ committee }}: {{ middle }} عروض على الأقل. أكثر من {{ committee }}: {{ high }} عروض ولجنة.",
+    "selected": "المختار: {{ count }}",
+    "requestQuotes": "طلب عروض أسعار",
+    "buyDirect": "شراء مباشر",
+    "pick": "اختيار {{ product }} من {{ number }}",
+    "inRfq": "في طلب عروض مفتوح",
+    "empty": "مفيش احتياجات شراء",
+    "emptyHint": "الناقص من طلبات الاحتياج بيظهر هنا"
+  },
+  "rfqDialog": {
+    "title": "طلب عروض أسعار",
+    "hint": "العروض بتتسجل قبل الإقفال، والترسية بعده."
+  },
+  "direct": {
+    "title": "أمر شراء مباشر",
+    "overLimit": "الإجمالي تعدى حد الشراء المباشر. اطلب عروض أسعار."
+  },
+  "quote": {
+    "title": "تسجيل عرض سعر"
+  },
+  "award": {
+    "title": "ترسية على المورد",
+    "propose": "رفع للجنة",
+    "committeeHint": "القيمة محتاجة لجنة. الترسية بتتم بعد موافقتها."
+  },
+  "fromAward": {
+    "title": "إنشاء أمر شراء من الترسية",
+    "hint": "المنتجات والأسعار بتتاخد من العرض الفائز."
+  },
+  "revise": {
+    "title": "تعديل أمر الشراء",
+    "hint": "التعديل بيرجع الأمر مسودة ومحتاج اعتماد من جديد.",
+    "locked": "الأمر جاي من ترسية: السعر والضريبة ثابتين، وبتتعدل مواعيد التوريد بس."
+  },
+  "rfqs": {
+    "empty": "مفيش طلبات عروض",
+    "emptyHint": "اختار احتياجات شراء واطلب عروض",
+    "received": "{{ count }} من {{ total }}"
+  },
+  "orders": {
+    "empty": "مفيش أوامر شراء",
+    "emptyHint": "الأوامر بتتعمل من الترسية أو بالشراء المباشر",
+    "direct": "شراء مباشر",
+    "fromRfq": "من عرض سعر"
+  },
+  "rfqStatus": {
+    "draft": "مسودة",
+    "sent": "مرسل",
+    "closed": "مقفول",
+    "awarded": "تمت الترسية",
+    "cancelled": "ملغي",
+    "committee": "بانتظار اللجنة"
+  },
+  "orderStatus": {
+    "draft": "مسودة",
+    "pending": "بانتظار الاعتماد",
+    "approved": "معتمد",
+    "sent": "مرسل للمورد",
+    "partiallyReceived": "مستلم جزئياً",
+    "fullyReceived": "مستلم بالكامل",
+    "closed": "مقفول",
+    "cancelled": "ملغي",
+    "returned": "مرجع للتعديل",
+    "rejected": "مرفوض"
+  },
+  "rfq": {
+    "subtitle": "طلب عروض أسعار",
+    "info": "بيانات الطلب",
+    "products": "المنتجات",
+    "send": "إرسال للموردين",
+    "addQuotation": "تسجيل عرض",
+    "createOrder": "إنشاء أمر شراء",
+    "openOrder": "فتح أمر الشراء",
+    "cancel": "إلغاء طلب العروض",
+    "cancelMessage": "هيتلغي {{ number }} والاحتياجات ترجع متاحة.",
+    "creatorHint": "الترسية لازم يعملها شخص غير اللي أنشأ الطلب، وبعد الإقفال.",
+    "committeeHint": "الترسية مرفوعة للجنة ومستنية موافقتها.",
+    "quoted": "قدّم عرض",
+    "waiting": "لسه",
+    "noQuotations": "لسه مفيش عروض",
+    "selected": "الفائز",
+    "notCompliant": "غير مطابق",
+    "expired": "منتهي",
+    "unitPrice": "سعر الوحدة {{ price }}",
+    "leadTime": "التوريد خلال {{ days }} يوم",
+    "needsQuotes": "محتاج {{ count }} عروض مطابقة",
+    "needsCommittee": "محتاج {{ count }} عروض مطابقة ولجنة"
+  },
+  "order": {
+    "subtitle": "أمر شراء — المراجعة {{ revision }}",
+    "info": "بيانات الأمر",
+    "products": "منتجات الأمر",
+    "submit": "إرسال للاعتماد",
+    "send": "إرسال للمورد",
+    "revise": "تعديل",
+    "print": "طباعة",
+    "cancel": "إلغاء الأمر",
+    "cancelMessage": "هيتلغي {{ number }} والاحتياجات ترجع متاحة.",
+    "revisions": "المراجعات السابقة",
+    "revisionLine": "المراجعة {{ revision }} — الإجمالي قبل التعديل {{ total }}"
+  },
+  "toast": {
+    "rfqCreated": "اتعمل طلب العروض",
+    "orderCreated": "اتعمل أمر الشراء",
+    "rfqSent": "اتبعت للموردين",
+    "rfqCancelled": "اتلغى طلب العروض",
+    "quoted": "اتسجل العرض",
+    "proposed": "اترفع للجنة",
+    "awarded": "تمت الترسية",
+    "submitted": "اتبعت للاعتماد",
+    "orderSent": "اتبعت للمورد",
+    "orderCancelled": "اتلغى أمر الشراء",
+    "revised": "اتعدل أمر الشراء"
+  }
+}

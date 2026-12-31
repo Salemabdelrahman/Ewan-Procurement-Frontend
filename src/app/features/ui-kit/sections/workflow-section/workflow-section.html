@@ -1,0 +1,29 @@
+<app-card heading="List page: <app-workflow-panel>" flush>
+  <div class="panel">
+    <app-workflow-panel
+      definitionKey="Requisition"
+      listId="workflow-demo-list"
+      [selection]="selectedRefs()"
+      (stageChange)="onStage($event)"
+      (completed)="onCompleted($event)"
+    />
+  </div>
+  <app-data-table
+    id="workflow-demo-list"
+    caption="Requisitions"
+    selectable
+    [columns]="columns"
+    [rows]="rows()"
+    [rowKey]="rowKey"
+    [(selection)]="selection"
+  />
+  <p class="log" dir="ltr">criteria: {{ criteria() }} | last result: {{ last() }}</p>
+</app-card>
+
+<app-card heading="Details page: <app-document-workflow>">
+  <app-document-workflow [entity]="document" (decided)="last.set($event.code)" />
+</app-card>
+
+<app-card heading="Workflow that cannot be loaded">
+  <app-workflow-panel definitionKey="unknown" />
+</app-card>

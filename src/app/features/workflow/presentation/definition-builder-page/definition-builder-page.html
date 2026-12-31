@@ -1,0 +1,130 @@
+<app-page-header
+  [heading]="'approvals.builder.title' | transloco: { type: typeKey() | transloco }"
+  [subheading]="'approvals.builder.subtitle' | transloco"
+>
+  <a appButton routerLink="/approvals/definitions">{{ 'common.cancel' | transloco }}</a>
+</app-page-header>
+
+@if (data.isLoading()) {
+  <div class="center"><app-spinner [size]="36" /></div>
+} @else if (data.error() || !type()) {
+  <app-error-state (retry)="data.reload()" />
+} @else {
+  @if (!roles().length) {
+    <app-alert tone="warning">{{ 'approvals.builder.noRoles' | transloco }}</app-alert>
+  }
+
+  <app-card>
+    <app-text-input
+      [label]="'approvals.builder.name' | transloco"
+      [value]="name()"
+      [readonly]="!!existing()"
+      (valueChange)="rename($event)"
+    />
+  </app-card>
+
+  <app-card [heading]="'approvals.builder.selected' | transloco">
+    @if (!steps().length) {
+      <app-empty-state
+        icon="info"
+        [heading]="'approvals.builder.problems.noSteps' | transloco"
+        [message]="'approvals.builder.emptyHint' | transloco"
+      />
+    }
+    <ol
+      class="selected"
+      cdkDropList
+      [cdkDropListData]="steps()"
+      (cdkDropListDropped)="drop($event)"
+    >
+      @for (step of steps(); track step.key; let index = $index) {
+        <li class="step" cdkDrag cdkDragLockAxis="y">
+          <div class="step-head">
+            <button
+              class="handle"
+              type="button"
+              cdkDragHandle
+              [attr.aria-label]="'approvals.builder.drag' | transloco: { number: index + 1 }"
+            >
+              <app-icon name="grip" />
+            </button>
+            <span class="order u-numeric">{{ index + 1 }}</span>
+            <span class="step-name">{{ step.name }}</span>
+            <button
+              appIconButton
+              icon="delete"
+              danger
+              [label]="'approvals.builder.remove' | transloco: { number: index + 1 }"
+              (click)="remove(index)"
+            ></button>
+          </div>
+          <div class="step-fields">
+            <app-text-input
+              [label]="'approvals.builder.stepName' | transloco"
+              [value]="step.name"
+              (valueChange)="patch(index, { name: $event })"
+            />
+            <app-select
+              [label]="'approvals.builder.role' | transloco"
+              [options]="roleOptions()"
+              [value]="step.role"
+              (valueChange)="patch(index, { role: $event })"
+            />
+            <app-number-input
+              [label]="'approvals.builder.required' | transloco"
+              [decimals]="0"
+              [value]="step.requiredApprovals"
+              (valueChange)="patch(index, { requiredApprovals: $event })"
+            />
+            <app-number-input
+              [label]="'approvals.builder.sla' | transloco"
+              [decimals]="0"
+              [suffix]="'approvals.builder.hoursSuffix' | transloco"
+              [value]="step.slaHours"
+              (valueChange)="patch(index, { slaHours: $event })"
+            />
+            <app-number-input
+              [label]="'approvals.builder.minimumAmount' | transloco"
+              [hint]="'approvals.builder.minimumHint' | transloco"
+              [value]="step.minimumAmount"
+              (valueChange)="patch(index, { minimumAmount: $event })"
+            />
+          </div>
+        </li>
+      }
+    </ol>
+    <button
+      appButton
+      type="button"
+      icon="plus"
+      [disabled]="steps().length >= maximumSteps"
+      (click)="add()"
+    >
+      {{ 'approvals.builder.add' | transloco }}
+    </button>
+  </app-card>
+
+  @if (failure(); as message) {
+    <app-alert tone="danger">{{ message.text ?? (message.key | transloco) }}</app-alert>
+  }
+
+  <div class="footer">
+    @if (problem(); as problem) {
+      @if (steps().length) {
+        <p class="problem">{{ 'approvals.builder.problems.' + problem | transloco }}</p>
+      }
+    }
+    <button
+      appButton
+      type="button"
+      variant="primary"
+      size="lg"
+      icon="check"
+      [loading]="saving()"
+      [disabled]="!name().trim() || !!problem()"
+      (click)="save()"
+    >
+      {{ 'approvals.builder.save' | transloco }}
+    </button>
+  </div>
+}

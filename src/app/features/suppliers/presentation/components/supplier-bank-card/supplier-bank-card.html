@@ -1,0 +1,86 @@
+@let headers =
+  {
+    requestedAt: 'suppliers.bank.requestedAt' | transloco,
+    iban: 'suppliers.bank.iban' | transloco,
+    bankName: 'suppliers.bank.bankName' | transloco,
+    requestedBy: 'suppliers.bank.requestedBy' | transloco,
+    status: 'suppliers.fields.status' | transloco,
+    actions: 'suppliers.list.actions' | transloco,
+  };
+
+<app-card flush [heading]="'suppliers.bank.title' | transloco">
+  <button
+    cardActions
+    appButton
+    type="button"
+    size="sm"
+    icon="plus"
+    [disabled]="supplier().hasPendingBankChange"
+    (click)="openRequest()"
+  >
+    {{ 'suppliers.bank.request' | transloco }}
+  </button>
+  <app-key-value-list class="current">
+    <app-key-value [label]="'suppliers.bank.current' | transloco">
+      @if (supplier().currentMaskedIban; as iban) {
+        <span dir="ltr">{{ iban }}</span> — {{ supplier().bankName }}
+      } @else {
+        <app-badge tone="warning">{{ 'suppliers.bank.none' | transloco }}</app-badge>
+      }
+    </app-key-value>
+  </app-key-value-list>
+  @if (supplier().hasPendingBankChange) {
+    <app-alert tone="warning">{{ 'suppliers.bank.pendingAlert' | transloco }}</app-alert>
+  }
+  <app-data-table
+    [caption]="'suppliers.bank.history' | transloco"
+    [columns]="columns(headers)"
+    [rows]="rows()"
+    [rowKey]="rowKey"
+    [loading]="history.isLoading()"
+    [failed]="!!history.error()"
+    [emptyHeading]="'suppliers.bank.empty' | transloco"
+    (retry)="history.reload()"
+  >
+    <ng-template appCell="iban" [appCellOf]="rows()" let-row>
+      <span dir="ltr">{{ row.previousMaskedIban ?? '—' }} ← {{ row.maskedIban }}</span>
+    </ng-template>
+    <ng-template appCell="status" [appCellOf]="rows()" let-row>
+      <app-badge [tone]="tones[row.status]">
+        {{ 'suppliers.bank.status.' + statusKeys[row.status] | transloco }}
+      </app-badge>
+      @if (row.reviewedBy) {
+        <span class="sub">{{
+          'suppliers.bank.reviewedBy' | transloco: { user: row.reviewedBy }
+        }}</span>
+      }
+      @if (row.rejectionReason) {
+        <span class="sub">{{ row.rejectionReason }}</span>
+      }
+    </ng-template>
+    <ng-template appCell="actions" [appCellOf]="rows()" let-row>
+      <button
+        appIconButton
+        icon="attachment"
+        [label]="'suppliers.bank.proof' | transloco: { count: row.proofCount }"
+        [disabled]="!row.proofCount"
+        (click)="files.open('SupplierBankChange', row.id)"
+      ></button>
+      @if (row.status === 1 && access.canManage() && !access.isMine(row.requestedBy)) {
+        <button
+          appIconButton
+          icon="check"
+          [label]="'suppliers.bank.approve' | transloco"
+          (click)="approve(row)"
+        ></button>
+        <button
+          appIconButton
+          danger
+          icon="close"
+          [label]="'suppliers.bank.reject' | transloco"
+          (click)="reject(row)"
+        ></button>
+      }
+    </ng-template>
+  </app-data-table>
+</app-card>

@@ -1,0 +1,66 @@
+<app-page-header
+  [heading]="'approvals.definitions.title' | transloco"
+  [subheading]="'approvals.definitions.subtitle' | transloco"
+>
+  @if (canManage()) {
+    @for (missing of missingTypes(); track missing.type) {
+      <a
+        appButton
+        variant="primary"
+        icon="plus"
+        routerLink="new"
+        [queryParams]="{ type: missing.type }"
+      >
+        {{ 'approvals.definitions.createFor' | transloco: { type: missing.labelKey | transloco } }}
+      </a>
+    }
+  }
+</app-page-header>
+
+@if (definitions.isLoading()) {
+  <div class="center"><app-spinner [size]="36" /></div>
+} @else if (definitions.error()) {
+  <app-error-state (retry)="definitions.reload()" />
+} @else {
+  <div class="cards">
+    @for (definition of cards(); track definition.id) {
+      <article class="card">
+        <header class="head">
+          <div class="top">
+            <span class="badge">
+              <app-icon name="requisition" [size]="16" />{{ definition.typeKey | transloco }}
+            </span>
+            <app-badge [tone]="definition.effectiveVersion ? 'success' : 'neutral'">
+              {{
+                definition.effectiveVersion
+                  ? ('approvals.definitions.version'
+                    | transloco: { number: definition.effectiveVersion })
+                  : ('approvals.definitions.inactive' | transloco)
+              }}
+            </app-badge>
+          </div>
+          <h2 class="name">{{ definition.name }}</h2>
+        </header>
+
+        <div class="actions">
+          <button appButton type="button" icon="network" (click)="openSteps(definition)">
+            {{ 'approvals.definitions.steps' | transloco }}
+          </button>
+          @if (canManage()) {
+            <a
+              appButton
+              variant="primary"
+              icon="edit"
+              routerLink="new"
+              [queryParams]="{ type: definition.documentType }"
+            >
+              {{ 'approvals.definitions.newVersion' | transloco }}
+            </a>
+          }
+        </div>
+      </article>
+    } @empty {
+      <app-empty-state icon="network" [heading]="'approvals.definitions.empty' | transloco" />
+    }
+  </div>
+}

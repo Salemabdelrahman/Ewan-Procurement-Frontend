@@ -1,0 +1,87 @@
+@let typeLabels =
+  {
+    stockItem: 'warehouses.types.stockItem' | transloco,
+    fixedAsset: 'warehouses.types.fixedAsset' | transloco,
+    projectItem: 'warehouses.types.projectItem' | transloco,
+  };
+
+<app-dialog-shell
+  icon="building"
+  [heading]="(warehouse ? 'warehouses.form.editTitle' : 'warehouses.form.addTitle') | transloco"
+>
+  <form class="form" [id]="formId" [formRoot]="form">
+    @if (failure(); as message) {
+      <app-alert tone="danger">{{ message.text ?? (message.key | transloco) }}</app-alert>
+    }
+    <div class="row">
+      @if (!warehouse) {
+        <app-text-input
+          ltr
+          [label]="'warehouses.fields.code' | transloco"
+          [formField]="form.code"
+        />
+      }
+      <app-text-input [label]="'warehouses.fields.name' | transloco" [formField]="form.name" />
+    </div>
+    <app-select
+      clearable
+      [searchable]="true"
+      [label]="'warehouses.fields.manager' | transloco"
+      [options]="managerOptions()"
+      [loading]="managers.isLoading()"
+      [formField]="form.managerId"
+    />
+    <app-multi-select
+      [label]="'warehouses.fields.productTypes' | transloco"
+      [options]="typeOptions(typeLabels)"
+      [formField]="form.productTypes"
+    />
+    <p class="hint">{{ 'warehouses.form.typesHint' | transloco }}</p>
+
+    @if (!warehouse) {
+      <fieldset class="locations">
+        <legend>{{ 'warehouses.locations.title' | transloco }}</legend>
+        @for (location of form.locations; track location; let index = $index) {
+          <div class="location">
+            <app-text-input
+              ltr
+              [label]="'warehouses.locations.code' | transloco"
+              [formField]="location.code"
+            />
+            <app-text-input
+              [label]="'warehouses.locations.name' | transloco"
+              [formField]="location.name"
+            />
+            <button
+              appIconButton
+              danger
+              type="button"
+              icon="delete"
+              [label]="'warehouses.locations.remove' | transloco"
+              [disabled]="form.locations().value().length === 1"
+              (click)="removeRow(index)"
+            ></button>
+          </div>
+        }
+        <button appButton class="add" type="button" size="sm" icon="plus" (click)="addRow()">
+          {{ 'warehouses.locations.add' | transloco }}
+        </button>
+      </fieldset>
+    }
+  </form>
+  <ng-container dialogActions>
+    <button appButton type="button" (click)="ref.close()">
+      {{ 'common.cancel' | transloco }}
+    </button>
+    <button
+      appButton
+      type="submit"
+      variant="primary"
+      icon="check"
+      [attr.form]="formId"
+      [loading]="saving()"
+    >
+      {{ 'common.save' | transloco }}
+    </button>
+  </ng-container>
+</app-dialog-shell>

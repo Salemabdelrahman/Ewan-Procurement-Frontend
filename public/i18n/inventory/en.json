@@ -1,0 +1,226 @@
+{
+  "page": {
+    "title": "Inventory",
+    "subtitle": "Branch stock balances, reservations, issues and every movement"
+  },
+  "tabs": {
+    "balances": "Balances",
+    "reservations": "Reservations",
+    "issues": "Stock issues",
+    "movements": "Movements",
+    "transfers": "Transfers",
+    "corrections": "Adjustments and counts",
+    "returns": "Returns"
+  },
+  "summary": {
+    "products": "Products in stock",
+    "reservations": "Open reservations",
+    "pending": "Awaiting your receipt",
+    "expired": "Expired balances"
+  },
+  "fields": {
+    "product": "Product",
+    "warehouse": "Warehouse",
+    "location": "Location",
+    "lot": "Lot or serial number",
+    "expiry": "Expiry date",
+    "condition": "Condition",
+    "onHand": "On hand",
+    "reserved": "Reserved",
+    "blocked": "Blocked",
+    "available": "Available",
+    "quantity": "Quantity",
+    "requested": "Requested",
+    "issued": "Issued",
+    "remaining": "Remaining",
+    "source": "Source",
+    "date": "Date",
+    "beneficiary": "Beneficiary",
+    "status": "Status",
+    "type": "Movement type",
+    "actions": "Actions",
+    "route": "From and to",
+    "items": "Products",
+    "reason": "Reason",
+    "reasonCode": "Reason type",
+    "kind": "Kind",
+    "delta": "Difference",
+    "after": "After approval",
+    "requestedBy": "Submitted by",
+    "returned": "Returned"
+  },
+  "conditions": {
+    "usable": "Usable",
+    "inspection": "Under inspection",
+    "damaged": "Damaged",
+    "expired": "Expired"
+  },
+  "movementTypes": {
+    "opening": "Opening balance",
+    "receipt": "Receipt",
+    "reserve": "Reservation",
+    "release": "Release",
+    "issue": "Issue",
+    "return": "Return",
+    "block": "Block",
+    "unblock": "Unblock",
+    "adjustment": "Adjustment",
+    "transferOut": "Transfer out",
+    "transferIn": "Transfer in"
+  },
+  "balances": {
+    "search": "Search",
+    "searchHint": "Product code, name or lot number",
+    "availableOnly": "Available only",
+    "empty": "No balances",
+    "emptyHint": "Record the opening balance of the first product",
+    "expiredTag": "Expired",
+    "reserve": "Reserve",
+    "adjust": "Adjust",
+    "count": "Count"
+  },
+  "opening": {
+    "title": "Opening balance",
+    "hint": "Recorded once per product, location, lot and condition.",
+    "expiryRequired": "This product requires an expiry date.",
+    "serialRequired": "This product is serial tracked: one unit per record.",
+    "noWarehouses": "Your branch has no active warehouse. Add one first.",
+    "saved": "Balance recorded"
+  },
+  "reserve": {
+    "title": "Reserve quantity",
+    "hint": "Reserved quantity cannot be used by anything else.",
+    "available": "Available: {{ quantity }} {{ unit }}",
+    "tooMuch": "The quantity exceeds what is available.",
+    "saved": "Reserved"
+  },
+  "reservations": {
+    "empty": "No open reservations",
+    "emptyHint": "Reserve from the balances tab or from a requisition",
+    "manual": "Manual",
+    "requisition": "Requisition",
+    "issue": "Issue",
+    "release": "Release",
+    "releaseTitle": "Release reservation",
+    "releaseMessage": "{{ quantity }} of {{ product }} will become available again.",
+    "released": "Reservation released"
+  },
+  "issue": {
+    "title": "Issue stock",
+    "hint": "Stock leaves the warehouse now; the beneficiary then confirms receipt.",
+    "remaining": "Remaining on the reservation: {{ quantity }}",
+    "tooMuch": "The quantity exceeds the reservation.",
+    "saved": "Stock issued"
+  },
+  "issues": {
+    "empty": "No stock issues",
+    "emptyHint": "They appear after issuing a reservation",
+    "pending": "Awaiting receipt",
+    "acknowledged": "Received",
+    "acknowledge": "Confirm receipt",
+    "acknowledgeTitle": "Confirm receipt",
+    "acknowledgeMessage": "You confirm you received the products on this issue.",
+    "reference": "Note or receipt reference",
+    "acknowledgedToast": "Receipt confirmed"
+  },
+  "movements": {
+    "export": "Export CSV",
+    "empty": "No movements",
+    "emptyHint": "Every balance, reservation and issue appears here"
+  },
+  "reasons": {
+    "DAMAGE": "Damage",
+    "LOSS": "Loss or shortage",
+    "FOUND": "Surplus found",
+    "CORRECTION": "Entry correction",
+    "EXPIRY": "Expiry"
+  },
+  "adjust": {
+    "title": "Request adjustment",
+    "direction": "Direction",
+    "decrease": "Decrease",
+    "increase": "Increase",
+    "current": "On hand: {{ onHand }} {{ unit }}, available: {{ available }}",
+    "hint": "The balance changes only after another person approves.",
+    "saved": "Adjustment sent for approval"
+  },
+  "count": {
+    "title": "Record count",
+    "counted": "Counted quantity",
+    "saved": "Count recorded and waiting for approval"
+  },
+  "transfer": {
+    "title": "New transfer",
+    "source": "From warehouse",
+    "destination": "To warehouse",
+    "location": "Destination location",
+    "pickSource": "Choose the source warehouse to list its balances.",
+    "addLine": "Add product",
+    "removeLine": "Remove",
+    "warehousesRequired": "Choose the source and destination warehouses.",
+    "incomplete": "Choose a product and a quantity above zero.",
+    "tooMuch": "The quantity exceeds what is available.",
+    "duplicate": "This balance is repeated on more than one line.",
+    "hint": "Saved as a draft. Stock leaves only on dispatch.",
+    "saved": "Transfer saved"
+  },
+  "transfers": {
+    "empty": "No open transfers",
+    "emptyHint": "Received transfers appear under stock movements",
+    "to": "to {{ warehouse }}",
+    "status": {
+      "draft": "Draft",
+      "inTransit": "In transit",
+      "received": "Received",
+      "cancelled": "Cancelled"
+    },
+    "dispatch": "Dispatch",
+    "dispatchMessage": "Quantities leave {{ source }} and stay in transit until {{ destination }} receives them.",
+    "dispatchDone": "Dispatched",
+    "receive": "Receive",
+    "receiveMessage": "Quantities enter the balance of {{ destination }}.",
+    "receiveDone": "Received",
+    "cancel": "Cancel transfer",
+    "cancelMessage": "The transfer from {{ source }} to {{ destination }} is cancelled and anything dispatched returns to the source.",
+    "cancelDone": "Transfer cancelled"
+  },
+  "corrections": {
+    "hint": "Whoever submits an adjustment or count cannot approve it.",
+    "empty": "Nothing waiting for approval",
+    "emptyHint": "Start from the balances tab",
+    "adjustment": "Adjustment",
+    "count": "Count",
+    "stale": "Balance changed, count again",
+    "approve": "Approve",
+    "approveMessage": "The balance of {{ product }} becomes {{ quantity }} {{ unit }}.",
+    "approved": "Approved",
+    "reject": "Reject",
+    "rejectMessage": "The request for {{ product }} is rejected and the balance stays.",
+    "rejected": "Rejected",
+    "waiting": "Waiting for another reviewer"
+  },
+  "returns": {
+    "mine": "What you received and can return",
+    "mineEmpty": "Nothing to return",
+    "mineEmptyHint": "What you acknowledged appears here",
+    "pending": "Returns waiting for inspection",
+    "pendingEmpty": "No returns waiting for inspection",
+    "pendingEmptyHint": "They appear after a return is requested",
+    "giveBack": "Return",
+    "inspect": "Inspect and receive",
+    "reject": "Reject",
+    "rejectMessage": "The return of {{ product }} is rejected and the quantity stays with the beneficiary.",
+    "rejected": "Return rejected"
+  },
+  "return": {
+    "title": "Return to warehouse",
+    "returnable": "Returnable: {{ quantity }} {{ unit }}",
+    "hint": "Stock increases only after the storekeeper inspects it.",
+    "saved": "Return requested"
+  },
+  "inspect": {
+    "title": "Inspect return",
+    "hint": "Only usable stock can be reserved and issued again.",
+    "saved": "Return received"
+  }
+}

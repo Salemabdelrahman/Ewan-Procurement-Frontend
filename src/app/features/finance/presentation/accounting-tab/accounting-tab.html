@@ -1,0 +1,171 @@
+@let headers =
+  {
+    source: 'finance.fields.document' | transloco,
+    amount: 'finance.fields.amount' | transloco,
+    status: 'finance.fields.status' | transloco,
+    actions: 'finance.fields.actions' | transloco,
+  };
+
+<h2 class="section">{{ 'finance.accounting.postings' | transloco }}</h2>
+<p class="hint">{{ 'finance.accounting.hint' | transloco }}</p>
+<app-data-table
+  [caption]="'finance.accounting.postings' | transloco"
+  [columns]="postingColumns(headers)"
+  [rows]="postings()"
+  [rowKey]="postingKey"
+  [loading]="data.isLoading()"
+  [failed]="!!data.error()"
+  [emptyHeading]="'finance.accounting.noPostings' | transloco"
+  [emptyMessage]="'finance.accounting.noPostingsHint' | transloco"
+  (retry)="data.reload()"
+>
+  <ng-template appCell="source" [appCellOf]="postings()" let-row>
+    <span class="cell">
+      <span class="strong" dir="ltr">{{ row.sourceReference }}</span>
+      <small>{{ 'finance.accounting.source.' + row.sourceType | transloco }}</small>
+    </span>
+  </ng-template>
+  <ng-template appCell="status" [appCellOf]="postings()" let-row>
+    <span class="cell">
+      <app-badge [tone]="postingStatuses[row.status].tone">
+        {{ 'finance.postingStatus.' + postingStatuses[row.status].key | transloco }}
+      </app-badge>
+      @if (row.failureReason) {
+        <small>{{ row.failureReason }}</small>
+      }
+      @if (row.externalReference) {
+        <small dir="ltr">{{ row.externalReference }}</small>
+      }
+    </span>
+  </ng-template>
+  <ng-template appCell="actions" [appCellOf]="postings()" let-row>
+    <span class="row-actions">
+      @if (row.canDispatch) {
+        <button
+          *appCan="'PUR-Finance-Manage'"
+          appButton
+          type="button"
+          size="sm"
+          [disabled]="busy()"
+          (click)="move(row, 'dispatch')"
+        >
+          {{ 'finance.accounting.dispatch' | transloco }}
+        </button>
+      }
+      @if (row.canAccept) {
+        <button
+          *appCan="'PUR-Finance-Manage'"
+          appButton
+          type="button"
+          size="sm"
+          [disabled]="busy()"
+          (click)="accept(row)"
+        >
+          {{ 'finance.accounting.accept' | transloco }}
+        </button>
+      }
+      @if (row.canFail) {
+        <button
+          *appCan="'PUR-Finance-Manage'"
+          appButton
+          type="button"
+          size="sm"
+          [disabled]="busy()"
+          (click)="fail(row)"
+        >
+          {{ 'finance.accounting.fail' | transloco }}
+        </button>
+      }
+      @if (row.canRetry) {
+        <button
+          *appCan="'PUR-Finance-Manage'"
+          appButton
+          type="button"
+          size="sm"
+          [disabled]="busy()"
+          (click)="move(row, 'retry')"
+        >
+          {{ 'finance.accounting.retry' | transloco }}
+        </button>
+      }
+    </span>
+  </ng-template>
+</app-data-table>
+
+@let creditHeaders =
+  {
+    number: 'finance.fields.creditNumber' | transloco,
+    source: 'finance.fields.invoice' | transloco,
+    amount: 'finance.fields.amount' | transloco,
+    status: 'finance.fields.status' | transloco,
+    actions: 'finance.fields.actions' | transloco,
+  };
+
+<h2 class="section">{{ 'finance.accounting.credits' | transloco }}</h2>
+<app-data-table
+  [caption]="'finance.accounting.credits' | transloco"
+  [columns]="creditColumns(creditHeaders)"
+  [rows]="credits()"
+  [rowKey]="creditKey"
+  [loading]="data.isLoading()"
+  [failed]="!!data.error()"
+  [emptyHeading]="'finance.accounting.noCredits' | transloco"
+  [emptyMessage]="'finance.accounting.noCreditsHint' | transloco"
+  (retry)="data.reload()"
+>
+  <ng-template appCell="number" [appCellOf]="credits()" let-row>
+    <span class="cell">
+      <span class="strong" dir="ltr">{{ row.creditNoteNumber }}</span>
+      <small>{{ row.reason }} — {{ row.requestedBy }}</small>
+    </span>
+  </ng-template>
+  <ng-template appCell="source" [appCellOf]="credits()" let-row>
+    <span class="cell">
+      <span dir="ltr">{{ row.supplierInvoiceNumber }}</span>
+      <small>{{ row.supplierName }}</small>
+    </span>
+  </ng-template>
+  <ng-template appCell="status" [appCellOf]="credits()" let-row>
+    <app-badge [tone]="creditStatuses[row.status].tone">
+      {{ 'finance.creditStatus.' + creditStatuses[row.status].key | transloco }}
+    </app-badge>
+  </ng-template>
+  <ng-template appCell="actions" [appCellOf]="credits()" let-row>
+    <span class="row-actions">
+      @if (row.canApprove) {
+        <button
+          *appCan="'PUR-Finance-Approve'"
+          appButton
+          type="button"
+          size="sm"
+          [disabled]="busy()"
+          (click)="review(row, 'approve')"
+        >
+          {{ 'finance.accounting.approve' | transloco }}
+        </button>
+        <button
+          *appCan="'PUR-Finance-Approve'"
+          appButton
+          type="button"
+          size="sm"
+          [disabled]="busy()"
+          (click)="review(row, 'reject')"
+        >
+          {{ 'finance.accounting.reject' | transloco }}
+        </button>
+      }
+      @if (row.canPost) {
+        <button
+          *appCan="'PUR-Finance-Manage'"
+          appButton
+          type="button"
+          size="sm"
+          [disabled]="busy()"
+          (click)="post(row)"
+        >
+          {{ 'finance.accounting.post' | transloco }}
+        </button>
+      }
+    </span>
+  </ng-template>
+</app-data-table>

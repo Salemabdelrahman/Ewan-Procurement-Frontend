@@ -1,0 +1,39 @@
+<app-dialog-shell icon="send" [heading]="'inventory.issue.title' | transloco">
+  <form class="form" [id]="formId" [formRoot]="form">
+    @if (failure(); as message) {
+      <app-alert tone="danger">{{ message.text ?? (message.key | transloco) }}</app-alert>
+    }
+    <p class="summary">{{ reservation.productName }} — {{ reservation.warehouseCode }}</p>
+    <p class="hint">
+      {{ 'inventory.issue.remaining' | transloco: { quantity: reservation.remaining } }}
+    </p>
+    <app-select
+      [searchable]="true"
+      [label]="'inventory.fields.beneficiary' | transloco"
+      [options]="beneficiaryOptions()"
+      [loading]="beneficiaries.isLoading()"
+      [formField]="form.beneficiaryId"
+    />
+    <app-number-input
+      [label]="'inventory.fields.quantity' | transloco"
+      [decimals]="6"
+      [formField]="form.quantity"
+    />
+    <p class="hint">{{ 'inventory.issue.hint' | transloco }}</p>
+  </form>
+  <ng-container dialogActions>
+    <button appButton type="button" (click)="ref.close()">
+      {{ 'common.cancel' | transloco }}
+    </button>
+    <button
+      appButton
+      type="submit"
+      variant="primary"
+      icon="send"
+      [attr.form]="formId"
+      [loading]="saving()"
+    >
+      {{ 'inventory.reservations.issue' | transloco }}
+    </button>
+  </ng-container>
+</app-dialog-shell>

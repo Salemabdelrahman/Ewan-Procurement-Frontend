@@ -1,0 +1,16 @@
+<app-page-header
+  [heading]="'procurement.page.title' | transloco"
+  [subheading]="'procurement.page.subtitle' | transloco"
+/>
+
+<app-tabs [label]="'procurement.page.title' | transloco" [(selected)]="selected">
+  <ng-template appTab="demands" [label]="'procurement.tabs.demands' | transloco">
+    <app-demands-tab />
+  </ng-template>
+  <ng-template appTab="rfqs" [label]="'procurement.tabs.rfqs' | transloco">
+    <app-rfqs-tab />
+  </ng-template>
+  <ng-template appTab="orders" [label]="'procurement.tabs.orders' | transloco">
+    <app-orders-tab />
+  </ng-template>
+</app-tabs>

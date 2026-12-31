@@ -1,0 +1,129 @@
+@let headers =
+  {
+    product: 'inventory.fields.product' | transloco,
+    warehouse: 'inventory.fields.warehouse' | transloco,
+    lot: 'inventory.fields.lot' | transloco,
+    condition: 'inventory.fields.condition' | transloco,
+    onHand: 'inventory.fields.onHand' | transloco,
+    reserved: 'inventory.fields.reserved' | transloco,
+    blocked: 'inventory.fields.blocked' | transloco,
+    available: 'inventory.fields.available' | transloco,
+    actions: 'inventory.fields.actions' | transloco,
+  };
+
+<app-filter-bar
+  [activeCount]="(warehouseId() ? 1 : 0) + (availableOnly() ? 1 : 0)"
+  (applied)="applyFilters()"
+  (cleared)="clearFilters()"
+>
+  <app-search-input
+    filterSearch
+    [label]="'inventory.balances.search' | transloco"
+    [placeholder]="'inventory.balances.searchHint' | transloco"
+    [value]="search()"
+    (valueChange)="search.set($event)"
+  />
+  <app-select
+    clearable
+    [label]="'inventory.fields.warehouse' | transloco"
+    [options]="warehouseOptions()"
+    [(value)]="warehouseDraft"
+  />
+  <app-select
+    clearable
+    [label]="'inventory.fields.available' | transloco"
+    [options]="availabilityOptions('inventory.balances.availableOnly' | transloco)"
+    [(value)]="availableDraft"
+  />
+</app-filter-bar>
+
+<app-data-table
+  [caption]="'inventory.tabs.balances' | transloco"
+  [columns]="columns(headers)"
+  [rows]="rows()"
+  [rowKey]="rowKey"
+  [loading]="balances.isLoading()"
+  [failed]="!!balances.error()"
+  [emptyHeading]="'inventory.balances.empty' | transloco"
+  [emptyMessage]="'inventory.balances.emptyHint' | transloco"
+  (retry)="balances.reload()"
+>
+  <ng-template appCell="product" [appCellOf]="rows()" let-row>
+    <span class="cell">
+      <span class="strong">{{ row.productName }}</span>
+      <small dir="ltr">{{ row.productCode }}</small>
+    </span>
+  </ng-template>
+  <ng-template appCell="warehouse" [appCellOf]="rows()" let-row>
+    <span class="cell">
+      <span>{{ row.warehouseName }}</span>
+      <small dir="ltr">{{ row.locationCode ?? row.warehouseCode }}</small>
+    </span>
+  </ng-template>
+  <ng-template appCell="lot" [appCellOf]="rows()" let-row>
+    <span class="cell">
+      <span dir="ltr">{{ row.lotNumber ?? '—' }}</span>
+      @if (row.expiresOn) {
+        <small class="u-numeric" dir="ltr">{{ row.expiresOn }}</small>
+      }
+    </span>
+  </ng-template>
+  <ng-template appCell="condition" [appCellOf]="rows()" let-row>
+    @if (row.isExpired) {
+      <app-badge tone="danger">{{ 'inventory.balances.expiredTag' | transloco }}</app-badge>
+    } @else {
+      <app-badge [tone]="row.condition === 1 ? 'success' : 'warning'">
+        {{ 'inventory.conditions.' + conditionKeys[row.condition] | transloco }}
+      </app-badge>
+    }
+  </ng-template>
+  <ng-template appCell="onHand" [appCellOf]="rows()" let-row>
+    <app-quantity [value]="row.onHand" [unit]="row.unit" />
+  </ng-template>
+  <ng-template appCell="reserved" [appCellOf]="rows()" let-row>
+    <app-quantity [value]="row.reserved" />
+  </ng-template>
+  <ng-template appCell="blocked" [appCellOf]="rows()" let-row>
+    <app-quantity [value]="row.blocked" />
+  </ng-template>
+  <ng-template appCell="available" [appCellOf]="rows()" let-row>
+    <app-quantity class="strong" [value]="row.available" />
+  </ng-template>
+  <ng-template appCell="actions" [appCellOf]="rows()" let-row>
+    <span class="row-actions">
+      @if (row.available > 0 && row.condition === 1 && !row.isExpired) {
+        <button
+          *appCan="'PUR-Inventory-Operate'"
+          appButton
+          type="button"
+          size="sm"
+          variant="primary"
+          (click)="reserve(row)"
+        >
+          {{ 'inventory.balances.reserve' | transloco }}
+        </button>
+      }
+      <button
+        *appCan="'PUR-Inventory-Operate'"
+        appButton
+        type="button"
+        size="sm"
+        (click)="correct(row, 'adjustment')"
+      >
+        {{ 'inventory.balances.adjust' | transloco }}
+      </button>
+      <button
+        *appCan="'PUR-Inventory-Operate'"
+        appButton
+        type="button"
+        size="sm"
+        (click)="correct(row, 'count')"
+      >
+        {{ 'inventory.balances.count' | transloco }}
+      </button>
+    </span>
+  </ng-template>
+</app-data-table>
+@if (total() > 0) {
+  <app-paginator [(page)]="page" [(pageSize)]="pageSize" [total]="total()" />
+}

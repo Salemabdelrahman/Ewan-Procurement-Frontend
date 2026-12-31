@@ -1,0 +1,84 @@
+@let headers =
+  {
+    date: 'inventory.fields.date' | transloco,
+    type: 'inventory.fields.type' | transloco,
+    product: 'inventory.fields.product' | transloco,
+    warehouse: 'inventory.fields.warehouse' | transloco,
+    onHand: 'inventory.fields.onHand' | transloco,
+    reserved: 'inventory.fields.reserved' | transloco,
+    blocked: 'inventory.fields.blocked' | transloco,
+  };
+@let typeLabels =
+  {
+    opening: 'inventory.movementTypes.opening' | transloco,
+    receipt: 'inventory.movementTypes.receipt' | transloco,
+    reserve: 'inventory.movementTypes.reserve' | transloco,
+    release: 'inventory.movementTypes.release' | transloco,
+    issue: 'inventory.movementTypes.issue' | transloco,
+    return: 'inventory.movementTypes.return' | transloco,
+    block: 'inventory.movementTypes.block' | transloco,
+    unblock: 'inventory.movementTypes.unblock' | transloco,
+    adjustment: 'inventory.movementTypes.adjustment' | transloco,
+    transferOut: 'inventory.movementTypes.transferOut' | transloco,
+    transferIn: 'inventory.movementTypes.transferIn' | transloco,
+  };
+
+<app-filter-bar
+  [activeCount]="(warehouseId() ? 1 : 0) + (type() ? 1 : 0)"
+  (applied)="applyFilters()"
+  (cleared)="clearFilters()"
+>
+  <div filterSearch class="toolbar">
+    <button appButton type="button" icon="download" [loading]="exporting()" (click)="exportCsv()">
+      {{ 'inventory.movements.export' | transloco }}
+    </button>
+  </div>
+  <app-select
+    clearable
+    [label]="'inventory.fields.warehouse' | transloco"
+    [options]="warehouseOptions()"
+    [(value)]="warehouseDraft"
+  />
+  <app-select
+    clearable
+    [label]="'inventory.fields.type' | transloco"
+    [options]="typeOptions(typeLabels)"
+    [(value)]="typeDraft"
+  />
+</app-filter-bar>
+
+<app-data-table
+  [caption]="'inventory.tabs.movements' | transloco"
+  [columns]="columns(headers)"
+  [rows]="rows()"
+  [rowKey]="rowKey"
+  [loading]="movements.isLoading()"
+  [failed]="!!movements.error()"
+  [emptyHeading]="'inventory.movements.empty' | transloco"
+  [emptyMessage]="'inventory.movements.emptyHint' | transloco"
+  (retry)="movements.reload()"
+>
+  <ng-template appCell="type" [appCellOf]="rows()" let-row>
+    <app-badge tone="info">
+      {{ 'inventory.movementTypes.' + typeKeys[row.type] | transloco }}
+    </app-badge>
+  </ng-template>
+  <ng-template appCell="product" [appCellOf]="rows()" let-row>
+    <span class="cell">
+      <span class="strong">{{ row.productName }}</span>
+      <small dir="ltr">{{ row.productCode }}</small>
+    </span>
+  </ng-template>
+  <ng-template appCell="onHand" [appCellOf]="rows()" let-row>
+    <app-quantity [value]="row.onHandDelta" />
+  </ng-template>
+  <ng-template appCell="reserved" [appCellOf]="rows()" let-row>
+    <app-quantity [value]="row.reservedDelta" />
+  </ng-template>
+  <ng-template appCell="blocked" [appCellOf]="rows()" let-row>
+    <app-quantity [value]="row.blockedDelta" />
+  </ng-template>
+</app-data-table>
+@if (total() > 0) {
+  <app-paginator [(page)]="page" [(pageSize)]="pageSize" [total]="total()" />
+}

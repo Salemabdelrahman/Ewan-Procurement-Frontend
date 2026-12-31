@@ -1,0 +1,57 @@
+.count {
+  margin-block-end: var(--space-3);
+  color: var(--color-text-muted);
+}
+
+.people {
+  display: grid;
+  gap: var(--space-2);
+  margin-block-start: var(--space-4);
+}
+
+li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-md);
+}
+
+li.manager {
+  border-color: var(--color-warning-accent);
+  background: var(--color-warning-soft);
+}
+
+.avatar {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-primary-soft-strong);
+  color: var(--color-primary);
+}
+
+.who {
+  min-width: 0;
+}
+
+.name {
+  font-weight: 600;
+}
+
+.tag {
+  margin-inline-start: var(--space-2);
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-warning-accent);
+  color: var(--color-text-strong);
+  font-size: var(--text-xs);
+}
+
+.meta {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}

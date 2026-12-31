@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { ToastOutlet } from '@shared/ui/toast/toast-outlet/toast-outlet';
 
 @Component({
-  imports: [RouterOutlet],
   selector: 'app-root',
-  styleUrl: './app.scss',
+  imports: [RouterOutlet, ToastOutlet],
   templateUrl: './app.html',
 })
 export class App {}

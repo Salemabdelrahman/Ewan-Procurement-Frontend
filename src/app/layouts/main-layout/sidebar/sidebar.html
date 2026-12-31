@@ -1,0 +1,22 @@
+<nav [attr.aria-label]="'nav.label' | transloco">
+  @for (group of groups(); track group.labelKey) {
+    <p class="group">{{ group.labelKey | transloco }}</p>
+    <ul>
+      @for (item of group.items; track item.path) {
+        <li>
+          <a
+            class="link"
+            routerLinkActive="active"
+            ariaCurrentWhenActive="page"
+            [routerLinkActiveOptions]="{ exact: item.exact ?? false }"
+            [routerLink]="item.path"
+            [title]="collapsed() ? (item.labelKey | transloco) : ''"
+          >
+            <app-icon [name]="item.icon" [size]="20" />
+            <span class="label">{{ item.labelKey | transloco }}</span>
+          </a>
+        </li>
+      }
+    </ul>
+  }
+</nav>

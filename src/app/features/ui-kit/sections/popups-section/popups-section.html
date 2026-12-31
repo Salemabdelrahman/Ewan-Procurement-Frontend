@@ -1,0 +1,36 @@
+<app-card heading="Dialogs">
+  <div class="row">
+    <button appButton type="button" (click)="openDialog()">Dialog</button>
+    <button appButton type="button" (click)="openDrawer()">Drawer</button>
+    <button appButton type="button" (click)="confirm('brand')">Confirm</button>
+    <button appButton type="button" variant="danger" (click)="confirm('danger')">
+      Danger confirm
+    </button>
+    <button appButton type="button" (click)="reason()">Reason</button>
+    <button appButton type="button" (click)="conflict()">Conflict</button>
+  </div>
+  <p>Result: {{ result() }}</p>
+</app-card>
+
+<app-card heading="Toasts">
+  <div class="row">
+    <button appButton type="button" (click)="toasts.success('status.Approved')">Success</button>
+    <button appButton type="button" (click)="toasts.info('status.Sent')">Info</button>
+    <button appButton type="button" (click)="toasts.warning('errors.sessionExpired')">
+      Warning
+    </button>
+    <button appButton type="button" (click)="toasts.error('errors.codes.INSUFFICIENT_STOCK')">
+      Error
+    </button>
+  </div>
+</app-card>
+
+<app-card heading="Menu and tooltip">
+  <div class="row">
+    <button appButton type="button" icon="more" [cdkMenuTriggerFor]="menu.template()">Menu</button>
+    <app-menu #menu [items]="items" (selected)="result.set($event)" />
+    <button appButton type="button" appTooltip="Shown on hover and on keyboard focus">
+      Tooltip
+    </button>
+  </div>
+</app-card>

@@ -1,0 +1,49 @@
+<app-dialog-shell
+  icon="network"
+  [heading]="'approvals.definitions.stepsOf' | transloco: { name: data.definition.name }"
+>
+  @if (definition.isLoading()) {
+    <div class="center"><app-spinner [size]="32" /></div>
+  } @else if (definition.error()) {
+    <app-error-state (retry)="definition.reload()" />
+  } @else {
+    <ol>
+      @for (step of steps(); track step.order) {
+        <li>
+          <span class="marker u-numeric">{{ step.order }}</span>
+          <article class="card">
+            <h3>{{ step.name }}</h3>
+            <p class="meta">
+              <app-icon name="user" [size]="15" />
+              {{ step.role }}
+              @if (step.approvers) {
+                <span>({{ step.approvers }})</span>
+              }
+            </p>
+            <p class="meta">
+              <app-icon name="check" [size]="15" />
+              {{ 'approvals.definitions.required' | transloco: { count: step.requiredApprovals } }}
+            </p>
+            <p class="meta">
+              <app-icon name="clock" [size]="15" />
+              {{ 'approvals.builder.sla' | transloco }}:
+              <strong class="u-numeric">{{
+                'approvals.definitions.hours' | transloco: { count: step.slaHours }
+              }}</strong>
+            </p>
+            <p class="meta">
+              <app-icon name="info" [size]="15" />
+              @if (step.minimumAmount === null) {
+                {{ 'approvals.definitions.always' | transloco }}
+              } @else {
+                {{ 'approvals.definitions.fromAmount' | transloco: { amount: step.minimumAmount } }}
+              }
+            </p>
+          </article>
+        </li>
+      } @empty {
+        <app-empty-state icon="network" [heading]="'approvals.definitions.noSteps' | transloco" />
+      }
+    </ol>
+  }
+</app-dialog-shell>

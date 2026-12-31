@@ -1,0 +1,87 @@
+<app-page-header
+  [heading]="'organization.companies.title' | transloco"
+  [subheading]="'organization.companies.subtitle' | transloco"
+>
+  <button appButton type="button" variant="primary" icon="plus" (click)="open()">
+    {{ 'organization.companies.add' | transloco }}
+  </button>
+</app-page-header>
+
+@if (companies.isLoading()) {
+  <div class="center"><app-spinner [size]="36" /></div>
+} @else if (companies.error()) {
+  <app-error-state (retry)="companies.reload()" />
+} @else {
+  <div class="cards">
+    @for (company of companies.value(); track company.id) {
+      <article class="card" [class.inactive]="!company.isActive">
+        <header class="head">
+          <div class="top">
+            <span class="badge u-numeric"
+              ><app-icon name="building" [size]="16" />{{ company.id }}</span
+            >
+            <div class="tools">
+              <button
+                appIconButton
+                class="tool"
+                icon="edit"
+                [label]="'organization.companies.edit' | transloco"
+                (click)="open(company)"
+              ></button>
+              <a
+                class="tool link-tool"
+                [routerLink]="[company.id, 'units']"
+                [title]="'organization.units.title' | transloco"
+                [attr.aria-label]="'organization.units.title' | transloco"
+              >
+                <app-icon name="organization" />
+              </a>
+              <a
+                class="tool link-tool"
+                [routerLink]="[company.id, 'chart']"
+                [title]="'organization.chart.title' | transloco"
+                [attr.aria-label]="'organization.chart.title' | transloco"
+              >
+                <app-icon name="network" />
+              </a>
+              <button
+                *appCan="'admin.companyAccess'"
+                appIconButton
+                class="tool"
+                icon="users"
+                [label]="'organization.access.button' | transloco"
+                (click)="openAccess(company)"
+              ></button>
+            </div>
+          </div>
+          <h2 class="name">{{ name(company) }}</h2>
+          <p class="sub">{{ other(company) }}</p>
+        </header>
+        <div class="body">
+          <p class="person">
+            <app-icon name="user" />
+            {{ 'organization.companies.generalManager' | transloco }}:
+            <strong>{{
+              company.generalManager?.name ?? ('organization.notSet' | transloco)
+            }}</strong>
+          </p>
+          <p class="person">
+            <app-icon name="user" />
+            {{ 'organization.companies.executiveManager' | transloco }}:
+            <strong>{{
+              company.executiveManager?.name ?? ('organization.notSet' | transloco)
+            }}</strong>
+          </p>
+          <p class="status">
+            {{ 'organization.status' | transloco }}
+            <app-badge [tone]="company.isActive ? 'success' : 'neutral'">
+              {{ (company.isActive ? 'organization.active' : 'organization.inactive') | transloco }}
+            </app-badge>
+          </p>
+        </div>
+      </article>
+    } @empty {
+      <app-empty-state icon="building" [heading]="'organization.companies.empty' | transloco" />
+    }
+  </div>
+}

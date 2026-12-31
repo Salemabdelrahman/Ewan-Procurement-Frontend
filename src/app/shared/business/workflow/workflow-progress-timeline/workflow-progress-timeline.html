@@ -1,0 +1,92 @@
+@if (items().length) {
+  <ol>
+    @for (step of items(); track step.id) {
+      <li [class]="step.state" [class.current]="step.isCurrent">
+        <span class="marker">
+          @switch (step.state) {
+            @case ('approved') {
+              <app-icon name="check" [size]="20" />
+            }
+            @case ('rejected') {
+              <app-icon name="close" [size]="20" />
+            }
+            @default {
+              <span class="u-numeric">{{ step.order }}</span>
+            }
+          }
+        </span>
+
+        <article class="card">
+          <header class="head">
+            <h3 class="title">
+              @if (step.parallel) {
+                <app-icon class="parallel" name="network" [size]="16" />
+              }
+              {{ step.name }}
+            </h3>
+            <div class="side">
+              @if (step.parallel && step.tasks.length) {
+                <span class="progress u-numeric"
+                  >{{ step.doneTasks }} / {{ step.tasks.length }}</span
+                >
+              }
+              @if (step.isCurrent) {
+                <span
+                  class="now"
+                  [title]="'workflow.progress.current' | transloco"
+                  [attr.aria-label]="'workflow.progress.current' | transloco"
+                >
+                  <app-icon name="clock" [size]="14" />
+                </span>
+              }
+              <span class="pill">{{
+                step.statusLabel || ('workflow.progress.' + step.state | transloco)
+              }}</span>
+            </div>
+          </header>
+
+          @if (step.actor && !step.tasks.length) {
+            <p class="meta"><app-icon name="user" [size]="15" />{{ step.actor }}</p>
+          }
+          @if (step.date) {
+            <p class="meta">
+              <app-icon name="calendar" [size]="15" />
+              <time class="u-numeric u-ltr" [attr.datetime]="step.actedAt">{{ step.date }}</time>
+            </p>
+          }
+          @if (step.comment) {
+            <p class="meta"><app-icon name="comment" [size]="15" />{{ step.comment }}</p>
+          }
+          @if (step.parallel && step.openTasks > 0) {
+            <p class="notice">
+              {{ 'workflow.progress.openTasks' | transloco: { count: step.openTasks } }}
+            </p>
+          }
+
+          @if (step.tasks.length) {
+            <ul class="tasks">
+              @for (task of step.tasks; track task.id) {
+                <li class="task">
+                  <span class="who"><app-icon name="user" [size]="14" />{{ task.assignee }}</span>
+                  <span class="task-state" [class]="task.state">
+                    {{ 'workflow.progress.task.' + task.state | transloco }}
+                  </span>
+                  @if (task.date) {
+                    <span class="when u-numeric u-ltr">{{ task.date }}</span>
+                  }
+                  @if (task.comment) {
+                    <span class="note" [title]="task.comment"
+                      ><app-icon name="comment" [size]="14"
+                    /></span>
+                  }
+                </li>
+              }
+            </ul>
+          }
+        </article>
+      </li>
+    }
+  </ol>
+} @else {
+  <app-empty-state icon="clock" [heading]="'workflow.progress.empty' | transloco" />
+}

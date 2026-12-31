@@ -1,0 +1,101 @@
+{
+  "list": {
+    "title": "طلبات الاحتياج",
+    "subtitle": "اطلب المنتجات وتابع موافقتها وصرفها",
+    "create": "طلب جديد",
+    "search": "بحث برقم الطلب أو الغرض",
+    "scope": "عرض",
+    "mine": "طلباتي",
+    "all": "كل الطلبات",
+    "anyStatus": "كل الحالات",
+    "open": "عرض",
+    "empty": "مفيش طلبات",
+    "emptyHint": "ابدأ بطلب جديد"
+  },
+  "status": {
+    "draft": "مسودة",
+    "pending": "بانتظار الموافقة",
+    "approved": "معتمد",
+    "review": "مراجعة المخزون",
+    "inFulfillment": "قيد التنفيذ",
+    "partial": "منفذ جزئياً",
+    "fulfilled": "منفذ بالكامل",
+    "returned": "مرجع للتعديل",
+    "rejected": "مرفوض",
+    "cancelled": "ملغي"
+  },
+  "priority": {
+    "normal": "عادي",
+    "urgent": "عاجل",
+    "critical": "حرج"
+  },
+  "fields": {
+    "number": "رقم الطلب",
+    "requester": "صاحب الطلب",
+    "beneficiary": "المستفيد",
+    "department": "الإدارة",
+    "warehouse": "المخزن",
+    "priority": "الأولوية",
+    "purpose": "الغرض من الطلب",
+    "status": "الحالة",
+    "date": "تاريخ الطلب",
+    "total": "القيمة التقديرية",
+    "actions": "إجراءات",
+    "product": "المنتج",
+    "quantity": "الكمية",
+    "price": "السعر التقديري للوحدة",
+    "deliveryOn": "مطلوب بتاريخ",
+    "specifications": "المواصفات",
+    "requested": "المطلوب",
+    "available": "المتاح",
+    "reserved": "محجوز",
+    "issued": "مصروف",
+    "received": "مستلم",
+    "demanded": "للشراء",
+    "cancelled": "ملغي",
+    "outstanding": "المتبقي"
+  },
+  "form": {
+    "newTitle": "طلب احتياج جديد",
+    "editTitle": "تعديل طلب الاحتياج",
+    "subtitle": "حدد المخزن والمنتجات والكميات",
+    "header": "بيانات الطلب",
+    "products": "المنتجات",
+    "addProduct": "إضافة منتج",
+    "chooseBeneficiary": "تغيير المستفيد",
+    "warehouseFirst": "اختر المخزن الأول علشان تضيف منتجات",
+    "noProducts": "لسه مفيش منتجات",
+    "available": "المتاح {{quantity}} {{unit}}",
+    "remove": "حذف المنتج",
+    "saveDraft": "حفظ كمسودة",
+    "saveAndSubmit": "حفظ وإرسال للموافقة",
+    "incomplete": "اكمل المخزن والإدارة والغرض، وضيف منتج واحد على الأقل بكمية",
+    "locked": "الطلب ده مينفعش يتعدل"
+  },
+  "picker": {
+    "product": "بحث بالاسم أو الكود",
+    "person": "بحث بالاسم",
+    "empty": "مفيش نتائج"
+  },
+  "details": {
+    "subtitle": "تفاصيل طلب الاحتياج",
+    "back": "رجوع للقائمة",
+    "edit": "تعديل",
+    "submit": "إرسال للموافقة",
+    "allocate": "فحص المخزون وحجز",
+    "withdraw": "إلغاء الطلب",
+    "withdrawMessage": "الطلب هيتلغي ومش هيرجع",
+    "cancelRemainder": "إلغاء المتبقي",
+    "cancelRemainderMessage": "الكمية اللي لسه متصرفتش هتتلغي وحجزها هيتفك",
+    "issueHint": "فيه كمية محجوزة مستنية الصرف.",
+    "goInventory": "روح للمخزون",
+    "approvals": "خطوات الموافقة",
+    "noApprovals": "الطلب لسه متبعتش للموافقة"
+  },
+  "toast": {
+    "saved": "اتحفظ الطلب",
+    "submitted": "اتبعت الطلب للموافقة",
+    "allocated": "اتحجز {{reserved}}، ومطلوب شراء {{shortage}}",
+    "cancelled": "اتلغى"
+  }
+}

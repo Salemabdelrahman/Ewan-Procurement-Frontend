@@ -1,0 +1,96 @@
+<app-form-field [control]="this">
+  <div
+    class="zone"
+    [class.zone--dragging]="dragging()"
+    [class.zone--disabled]="disabled()"
+    (dragover)="onDragOver($event)"
+    (dragleave)="dragging.set(false)"
+    (drop)="onDrop($event)"
+  >
+    <app-icon name="upload" [size]="28" />
+    <p>
+      {{ 'ui.upload.drop' | transloco }}
+      <label class="browse" [for]="inputId()">{{ 'ui.upload.browse' | transloco }}</label>
+    </p>
+    <p class="rules">
+      {{ 'ui.upload.rules' | transloco: { types: extensionList(), size: maxSizeMb() } }}
+    </p>
+    <input
+      #picker
+      class="u-visually-hidden"
+      type="file"
+      [id]="inputId()"
+      [accept]="accept()"
+      [multiple]="multiple()"
+      [disabled]="disabled()"
+      [attr.aria-label]="label() || ('ui.upload.browse' | transloco)"
+      [attr.aria-describedby]="describedBy()"
+      (change)="onPicked(picker)"
+    />
+  </div>
+</app-form-field>
+
+@if (tooMany()) {
+  <p class="problem" role="alert">{{ 'ui.upload.tooMany' | transloco: { max: maxFiles() } }}</p>
+}
+
+@if (value().length) {
+  <ul class="files">
+    @for (item of value(); track item.id) {
+      <li class="file" [class.file--bad]="item.status === 'rejected' || item.status === 'failed'">
+        <app-icon [name]="icon(item.file.name)" [size]="22" />
+        <div class="info">
+          <p class="name">
+            <bdi>{{ item.file.name }}</bdi>
+          </p>
+          @switch (item.status) {
+            @case ('rejected') {
+              <p class="problem" role="alert">
+                {{ 'ui.upload.problem.' + item.problem | transloco: { size: maxSizeMb() } }}
+              </p>
+            }
+            @case ('failed') {
+              <p class="problem" role="alert">{{ 'ui.upload.failed' | transloco }}</p>
+            }
+            @case ('uploading') {
+              <app-progress-bar
+                [value]="item.percent"
+                [label]="'ui.upload.uploading' | transloco"
+              />
+            }
+            @default {
+              <p class="meta u-ltr">{{ bytes(item.file.size) }}</p>
+            }
+          }
+        </div>
+        @if (item.status === 'done') {
+          <app-icon class="done" name="success" [size]="20" />
+        }
+        @if (item.status === 'failed') {
+          <button
+            appIconButton
+            icon="refresh"
+            [label]="'common.retry' | transloco"
+            (click)="upload(item)"
+          ></button>
+        }
+        @if (item.status !== 'rejected') {
+          <button
+            appIconButton
+            icon="eye"
+            [label]="'ui.files.preview' | transloco"
+            (click)="open(item)"
+          ></button>
+        }
+        <button
+          appIconButton
+          icon="delete"
+          danger
+          [label]="'common.remove' | transloco"
+          [disabled]="disabled()"
+          (click)="remove(item)"
+        ></button>
+      </li>
+    }
+  </ul>
+}

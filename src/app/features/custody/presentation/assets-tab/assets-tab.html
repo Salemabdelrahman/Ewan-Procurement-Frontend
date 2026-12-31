@@ -1,0 +1,80 @@
+@let candidateHeaders =
+  {
+    product: 'custody.fields.product' | transloco,
+    receipt: 'custody.fields.receipt' | transloco,
+    serials: 'custody.fields.serials' | transloco,
+    actions: 'custody.fields.actions' | transloco,
+  };
+
+<h2 class="section">{{ 'custody.assets.waiting' | transloco }}</h2>
+<app-data-table
+  [caption]="'custody.assets.waiting' | transloco"
+  [columns]="candidateColumns(candidateHeaders)"
+  [rows]="candidates()"
+  [rowKey]="candidateKey"
+  [loading]="data.isLoading()"
+  [failed]="!!data.error()"
+  [emptyHeading]="'custody.assets.noWaiting' | transloco"
+  [emptyMessage]="'custody.assets.noWaitingHint' | transloco"
+  (retry)="data.reload()"
+>
+  <ng-template appCell="receipt" [appCellOf]="candidates()" let-row>
+    <span class="cell">
+      <span dir="ltr">{{ row.receiptNumber }}</span>
+      <small>{{ row.warehouseName }}</small>
+    </span>
+  </ng-template>
+  <ng-template appCell="actions" [appCellOf]="candidates()" let-row>
+    <button
+      *appCan="'PUR-Custody-Manage'"
+      appButton
+      type="button"
+      size="sm"
+      (click)="register(row)"
+    >
+      {{ 'custody.assets.register' | transloco }}
+    </button>
+  </ng-template>
+</app-data-table>
+
+@let headers =
+  {
+    product: 'custody.fields.product' | transloco,
+    custodian: 'custody.fields.custodian' | transloco,
+    cost: 'custody.fields.cost' | transloco,
+    date: 'custody.fields.registeredAt' | transloco,
+    actions: 'custody.fields.actions' | transloco,
+  };
+
+<h2 class="section">{{ 'custody.assets.title' | transloco }}</h2>
+<app-data-table
+  [caption]="'custody.assets.title' | transloco"
+  [columns]="assetColumns(headers)"
+  [rows]="assets()"
+  [rowKey]="assetKey"
+  [loading]="data.isLoading()"
+  [failed]="!!data.error()"
+  [emptyHeading]="'custody.assets.empty' | transloco"
+  [emptyMessage]="'custody.assets.emptyHint' | transloco"
+  (retry)="data.reload()"
+>
+  <ng-template appCell="product" [appCellOf]="assets()" let-row>
+    <span class="cell">
+      <span class="strong">{{ row.productName }}</span>
+      <small
+        ><span dir="ltr">{{ row.serialNumber }}</span> — {{ row.receiptNumber }}</small
+      >
+    </span>
+  </ng-template>
+  <ng-template appCell="actions" [appCellOf]="assets()" let-row>
+    <button
+      *appCan="'PUR-Custody-Manage'"
+      appButton
+      type="button"
+      size="sm"
+      (click)="transfer(row)"
+    >
+      {{ 'custody.assets.transfer' | transloco }}
+    </button>
+  </ng-template>
+</app-data-table>

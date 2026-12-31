@@ -1,0 +1,82 @@
+<app-dialog-shell icon="inventory" [heading]="'inventory.transfer.title' | transloco">
+  <form class="form" novalidate [id]="formId" (submit)="save($event)">
+    @if (failure(); as message) {
+      <app-alert tone="danger">{{ message.text ?? (message.key | transloco) }}</app-alert>
+    }
+    <div class="row">
+      <app-select
+        [label]="'inventory.transfer.source' | transloco"
+        [options]="warehouseOptions()"
+        [value]="sourceId()"
+        (valueChange)="changeSource($event)"
+      />
+      <app-select
+        [label]="'inventory.transfer.destination' | transloco"
+        [options]="destinationOptions()"
+        [value]="destinationId()"
+        (valueChange)="changeDestination($event)"
+      />
+    </div>
+    @if (locationOptions().length) {
+      <app-select
+        clearable
+        [label]="'inventory.transfer.location' | transloco"
+        [options]="locationOptions()"
+        [(value)]="locationId"
+      />
+    }
+    @if (submitted() && (!sourceId() || !destinationId())) {
+      <p class="error" role="alert">{{ 'inventory.transfer.warehousesRequired' | transloco }}</p>
+    }
+
+    @if (sourceId()) {
+      @for (line of lines(); track line.key) {
+        <fieldset class="line">
+          <app-select
+            [label]="'inventory.fields.product' | transloco"
+            [options]="balanceOptions()"
+            [loading]="balances.isLoading()"
+            [value]="line.balanceId"
+            (valueChange)="change(line.key, { balanceId: $event })"
+          />
+          <app-number-input
+            [label]="'inventory.fields.quantity' | transloco"
+            [decimals]="6"
+            [suffix]="unit(line)"
+            [value]="line.quantity"
+            (valueChange)="change(line.key, { quantity: $event })"
+          />
+          @if (lines().length > 1) {
+            <button appButton type="button" size="sm" (click)="remove(line.key)">
+              {{ 'inventory.transfer.removeLine' | transloco }}
+            </button>
+          }
+          @if (submitted() && problem(line); as kind) {
+            <p class="error" role="alert">{{ 'inventory.transfer.' + kind | transloco }}</p>
+          }
+        </fieldset>
+      }
+      <button appButton type="button" icon="plus" (click)="add()">
+        {{ 'inventory.transfer.addLine' | transloco }}
+      </button>
+    } @else {
+      <p class="hint">{{ 'inventory.transfer.pickSource' | transloco }}</p>
+    }
+    <p class="hint">{{ 'inventory.transfer.hint' | transloco }}</p>
+  </form>
+  <ng-container dialogActions>
+    <button appButton type="button" (click)="ref.close()">
+      {{ 'common.cancel' | transloco }}
+    </button>
+    <button
+      appButton
+      type="submit"
+      variant="primary"
+      icon="check"
+      [attr.form]="formId"
+      [loading]="saving()"
+    >
+      {{ 'common.save' | transloco }}
+    </button>
+  </ng-container>
+</app-dialog-shell>

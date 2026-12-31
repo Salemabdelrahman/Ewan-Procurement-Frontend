@@ -1,0 +1,30 @@
+﻿<app-card [heading]="'catalog.storage.title' | transloco">
+  @if (canManage()) {
+    <button
+      cardActions
+      appButton
+      type="button"
+      size="sm"
+      icon="edit"
+      [disabled]="!warehouses.hasValue()"
+      (click)="openEdit()"
+    >
+      {{ 'common.edit' | transloco }}
+    </button>
+  }
+  <app-key-value-list>
+    <app-key-value [label]="'catalog.storage.tracksExpiry' | transloco">
+      {{ (product().tracksExpiry ? 'common.yes' : 'common.no') | transloco }}
+    </app-key-value>
+    <app-key-value [label]="'catalog.storage.tracksSerials' | transloco">
+      {{ (product().tracksSerials ? 'common.yes' : 'common.no') | transloco }}
+    </app-key-value>
+    <app-key-value [label]="'catalog.storage.locations' | transloco">
+      @if (!product().allowedLocationIds.length) {
+        {{ 'catalog.storage.anyLocation' | transloco }}
+      } @else {
+        {{ allowedNames().join('، ') || '—' }}
+      }
+    </app-key-value>
+  </app-key-value-list>
+</app-card>

@@ -1,0 +1,71 @@
+<app-dialog-shell icon="requisition" [heading]="'catalog.requests.reviewTitle' | transloco">
+  <div class="form">
+    @if (failure(); as message) {
+      <app-alert tone="danger">{{ message.text ?? (message.key | transloco) }}</app-alert>
+    }
+    <app-key-value-list>
+      <app-key-value [label]="'catalog.requests.name' | transloco">
+        {{ data.request.name }}
+      </app-key-value>
+      <app-key-value [label]="'catalog.products.columns.baseUom' | transloco">
+        {{ data.unitName }}
+      </app-key-value>
+      <app-key-value [label]="'catalog.requests.reason' | transloco">
+        {{ data.request.reason }}
+      </app-key-value>
+      <app-key-value [label]="'catalog.requests.category' | transloco">
+        {{ data.categoryName }}
+      </app-key-value>
+      <app-key-value [label]="'catalog.requests.specifications' | transloco">
+        {{ data.request.specifications || '—' }}
+      </app-key-value>
+    </app-key-value-list>
+    @if (files().length) {
+      <app-attachment-list [files]="files()" />
+    }
+    @if (waiting()) {
+      <app-alert tone="info">
+        {{ 'catalog.images.waiting' | transloco: { count: waiting() } }}
+      </app-alert>
+    }
+    @if (attachments.error()) {
+      <app-alert tone="warning">{{ 'catalog.requests.filesFailed' | transloco }}</app-alert>
+    }
+    <app-search-input
+      [label]="'catalog.requests.searchProduct' | transloco"
+      [placeholder]="'catalog.products.searchHint' | transloco"
+      [value]="search()"
+      (valueChange)="onSearch($event)"
+    />
+    @if (notFound()) {
+      <app-alert tone="warning">{{ 'catalog.requests.notFound' | transloco }}</app-alert>
+    } @else {
+      <app-select
+        required
+        [label]="'catalog.requests.product' | transloco"
+        [options]="productOptions()"
+        [loading]="products.isLoading()"
+        [(value)]="productId"
+      />
+    }
+  </div>
+  <ng-container dialogActions>
+    <button appButton type="button" (click)="ref.close()">
+      {{ 'common.cancel' | transloco }}
+    </button>
+    <button appButton type="button" icon="close" [disabled]="saving()" (click)="reject()">
+      {{ 'catalog.requests.reject' | transloco }}
+    </button>
+    <button
+      appButton
+      type="button"
+      variant="primary"
+      icon="check"
+      [disabled]="productId() === null"
+      [loading]="saving()"
+      (click)="approve()"
+    >
+      {{ 'catalog.requests.approve' | transloco }}
+    </button>
+  </ng-container>
+</app-dialog-shell>

@@ -1,0 +1,71 @@
+﻿@let headers =
+  {
+    row: 'catalog.import.row' | transloco,
+    code: 'catalog.fields.code' | transloco,
+    name: 'catalog.products.columns.name' | transloco,
+    notes: 'catalog.import.notes' | transloco,
+  };
+
+<app-dialog-shell icon="file-sheet" [heading]="'catalog.import.title' | transloco">
+  <div class="form">
+    <p class="hint">{{ 'catalog.import.hint' | transloco }}</p>
+    <div>
+      <button appButton type="button" size="sm" icon="download" (click)="downloadTemplate()">
+        {{ 'catalog.import.template' | transloco }}
+      </button>
+    </div>
+    <app-file-upload
+      [label]="'catalog.import.file' | transloco"
+      [extensions]="['csv']"
+      [maxSizeMb]="2"
+      [multiple]="false"
+      [disabled]="busy()"
+      [value]="uploads()"
+      (valueChange)="onFiles($event)"
+    />
+    @if (failure(); as message) {
+      <app-alert tone="danger">{{ message.text ?? (message.key | transloco) }}</app-alert>
+    }
+    @if (preview(); as result) {
+      <app-alert [tone]="result.rejectedCount ? 'warning' : 'success'">
+        {{
+          'catalog.import.summary'
+            | transloco: { valid: result.validCount, rejected: result.rejectedCount }
+        }}
+      </app-alert>
+      @if (notes().length) {
+        <app-data-table
+          [caption]="'catalog.import.notes' | transloco"
+          [columns]="columns(headers)"
+          [rows]="notes()"
+          [rowKey]="rowKey"
+        >
+          <ng-template appCell="notes" [appCellOf]="notes()" let-row>
+            @for (code of row.errors; track code) {
+              <div>{{ 'catalog.import.errors.' + code | transloco }}</div>
+            }
+            @for (code of row.warnings; track code) {
+              <div>{{ 'catalog.import.warnings.' + code | transloco }}</div>
+            }
+          </ng-template>
+        </app-data-table>
+      }
+    }
+  </div>
+  <ng-container dialogActions>
+    <button appButton type="button" (click)="ref.close(0)">
+      {{ 'common.cancel' | transloco }}
+    </button>
+    <button
+      appButton
+      type="button"
+      variant="primary"
+      icon="check"
+      [disabled]="!preview()?.validCount"
+      [loading]="busy()"
+      (click)="commit()"
+    >
+      {{ 'catalog.import.commit' | transloco: { count: preview()?.validCount ?? 0 } }}
+    </button>
+  </ng-container>
+</app-dialog-shell>

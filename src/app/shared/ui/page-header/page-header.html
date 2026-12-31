@@ -1,0 +1,12 @@
+@if (crumbs().length) {
+  <app-breadcrumb [items]="crumbs()" />
+}
+<div class="row">
+  <div class="texts">
+    <h1>{{ heading() }}</h1>
+    @if (subheading()) {
+      <p>{{ subheading() }}</p>
+    }
+  </div>
+  <div class="actions"><ng-content /></div>
+</div>

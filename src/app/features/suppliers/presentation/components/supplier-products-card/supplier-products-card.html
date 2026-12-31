@@ -1,0 +1,64 @@
+@let headers =
+  {
+    product: 'suppliers.products.product' | transloco,
+    supplierSku: 'suppliers.products.supplierSku' | transloco,
+    leadTimeDays: 'suppliers.products.leadTimeDays' | transloco,
+    status: 'suppliers.fields.status' | transloco,
+    actions: 'suppliers.list.actions' | transloco,
+  };
+
+<app-card flush [heading]="'suppliers.products.title' | transloco">
+  <button
+    cardActions
+    appButton
+    type="button"
+    size="sm"
+    icon="plus"
+    [disabled]="supplier().status !== 2"
+    (click)="openAdd()"
+  >
+    {{ 'suppliers.products.add' | transloco }}
+  </button>
+  @if (supplier().status !== 2) {
+    <app-alert tone="info">{{ 'suppliers.products.activeOnly' | transloco }}</app-alert>
+  }
+  <app-data-table
+    [caption]="'suppliers.products.title' | transloco"
+    [columns]="columns(headers)"
+    [rows]="rows()"
+    [rowKey]="rowKey"
+    [loading]="items.isLoading()"
+    [failed]="!!items.error()"
+    [emptyHeading]="'suppliers.products.empty' | transloco"
+    (retry)="items.reload()"
+  >
+    <ng-template appCell="product" [appCellOf]="rows()" let-row>
+      <bdi>{{ row.productCode }}</bdi> — {{ productName(row) }}
+      @if (row.isPreferred) {
+        <app-badge tone="info">{{ 'suppliers.products.preferred' | transloco }}</app-badge>
+      }
+    </ng-template>
+    <ng-template appCell="status" [appCellOf]="rows()" let-row>
+      <app-badge [tone]="tones[row.status]">
+        {{ 'suppliers.products.status.' + statusKeys[row.status] | transloco }}
+      </app-badge>
+    </ng-template>
+    <ng-template appCell="actions" [appCellOf]="rows()" let-row>
+      @if (row.status === 1 && access.canManage() && !access.isMine(row.requestedBy)) {
+        <button
+          appIconButton
+          icon="check"
+          [label]="'suppliers.products.approve' | transloco"
+          (click)="review(row, true)"
+        ></button>
+        <button
+          appIconButton
+          danger
+          icon="close"
+          [label]="'suppliers.products.reject' | transloco"
+          (click)="review(row, false)"
+        ></button>
+      }
+    </ng-template>
+  </app-data-table>
+</app-card>

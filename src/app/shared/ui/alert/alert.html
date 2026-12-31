@@ -1,0 +1,7 @@
+<app-icon [name]="icon()" [size]="20" />
+<div class="content">
+  @if (heading()) {
+    <p class="heading">{{ heading() }}</p>
+  }
+  <ng-content />
+</div>

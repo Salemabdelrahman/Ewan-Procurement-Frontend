@@ -1,0 +1,15 @@
+:host {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+.name {
+  font-weight: 700;
+}
+
+.types {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}

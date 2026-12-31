@@ -1,0 +1,22 @@
+:host {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+.filter {
+  inline-size: min(16rem, 100%);
+}
+
+.mine,
+.reason {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.reason {
+  display: block;
+  max-inline-size: 20rem;
+  margin-block-start: var(--space-1);
+  white-space: normal;
+}

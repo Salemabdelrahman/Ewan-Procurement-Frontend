@@ -1,0 +1,92 @@
+@let headers =
+  {
+    number: 'receiving.fields.order' | transloco,
+    supplier: 'receiving.fields.supplier' | transloco,
+    products: 'receiving.fields.products' | transloco,
+    required: 'receiving.fields.requiredBy' | transloco,
+    actions: 'receiving.fields.actions' | transloco,
+  };
+
+<h2 class="section">{{ 'receiving.awaiting.goods' | transloco }}</h2>
+<app-data-table
+  [caption]="'receiving.awaiting.goods' | transloco"
+  [columns]="orderColumns(headers)"
+  [rows]="orders()"
+  [rowKey]="orderKey"
+  [loading]="data.isLoading()"
+  [failed]="!!data.error()"
+  [emptyHeading]="'receiving.awaiting.empty' | transloco"
+  [emptyMessage]="'receiving.awaiting.emptyHint' | transloco"
+  (retry)="data.reload()"
+>
+  <ng-template appCell="number" [appCellOf]="orders()" let-row>
+    <span class="strong" dir="ltr">{{ row.number }}</span>
+  </ng-template>
+  <ng-template appCell="supplier" [appCellOf]="orders()" let-row>
+    {{ row.supplierName }}
+  </ng-template>
+  <ng-template appCell="products" [appCellOf]="orders()" let-row>
+    <span class="cell">
+      @for (line of row.lines; track line.purchaseOrderLineId) {
+        <span>
+          {{ line.productName }}
+          <small>
+            {{
+              'receiving.awaiting.remaining'
+                | transloco: { open: line.openQuantity, unit: line.uomName }
+            }}
+          </small>
+        </span>
+      }
+    </span>
+  </ng-template>
+  <ng-template appCell="actions" [appCellOf]="orders()" let-row>
+    <button
+      *appCan="'PUR-Receiving-Receive'"
+      appButton
+      type="button"
+      size="sm"
+      variant="primary"
+      (click)="receive(row)"
+    >
+      {{ 'receiving.awaiting.receive' | transloco }}
+    </button>
+  </ng-template>
+</app-data-table>
+
+@let serviceHeaders =
+  {
+    number: 'receiving.fields.order' | transloco,
+    supplier: 'receiving.fields.supplier' | transloco,
+    service: 'receiving.fields.service' | transloco,
+    amount: 'receiving.fields.remainingAmount' | transloco,
+    actions: 'receiving.fields.actions' | transloco,
+  };
+
+<h2 class="section">{{ 'receiving.awaiting.services' | transloco }}</h2>
+<app-data-table
+  [caption]="'receiving.awaiting.services' | transloco"
+  [columns]="serviceColumns(serviceHeaders)"
+  [rows]="services()"
+  [rowKey]="serviceKey"
+  [loading]="data.isLoading()"
+  [failed]="!!data.error()"
+  [emptyHeading]="'receiving.awaiting.noServices' | transloco"
+  [emptyMessage]="'receiving.awaiting.noServicesHint' | transloco"
+  (retry)="data.reload()"
+>
+  <ng-template appCell="number" [appCellOf]="services()" let-row>
+    <span class="strong" dir="ltr">{{ row.purchaseOrderNumber }}</span>
+  </ng-template>
+  <ng-template appCell="actions" [appCellOf]="services()" let-row>
+    <button
+      *appCan="'PUR-Receiving-Receive'"
+      appButton
+      type="button"
+      size="sm"
+      (click)="accept(row)"
+    >
+      {{ 'receiving.awaiting.accept' | transloco }}
+    </button>
+  </ng-template>
+</app-data-table>

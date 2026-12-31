@@ -1,0 +1,107 @@
+@let headers =
+  {
+    code: 'suppliers.fields.code' | transloco,
+    name: 'suppliers.fields.name' | transloco,
+    taxNumber: 'suppliers.fields.taxNumber' | transloco,
+    category: 'suppliers.fields.category' | transloco,
+    bank: 'suppliers.fields.bankAccount' | transloco,
+    status: 'suppliers.fields.status' | transloco,
+    actions: 'suppliers.list.actions' | transloco,
+  };
+@let statusLabels =
+  {
+    pending: 'suppliers.status.pending' | transloco,
+    active: 'suppliers.status.active' | transloco,
+    held: 'suppliers.status.held' | transloco,
+    inactive: 'suppliers.status.inactive' | transloco,
+  };
+
+<app-page-header
+  [heading]="'suppliers.list.title' | transloco"
+  [subheading]="'suppliers.list.subtitle' | transloco"
+>
+  <a appButton routerLink="/suppliers/bank-changes" icon="wallet">
+    {{ 'suppliers.bank.queueTitle' | transloco }}
+  </a>
+  <a appButton routerLink="/suppliers/products" icon="product">
+    {{ 'suppliers.products.queueTitle' | transloco }}
+  </a>
+  @if (canManage()) {
+    <button appButton type="button" variant="primary" icon="plus" (click)="openLink()">
+      {{ 'suppliers.link.title' | transloco }}
+    </button>
+  }
+</app-page-header>
+
+<app-filter-bar
+  [activeCount]="status() === null ? 0 : 1"
+  (applied)="applyFilters()"
+  (cleared)="clearFilters()"
+>
+  <app-search-input
+    filterSearch
+    [label]="'suppliers.list.search' | transloco"
+    [placeholder]="'suppliers.list.searchHint' | transloco"
+    [value]="search()"
+    (valueChange)="onSearch($event)"
+  />
+  <app-select
+    clearable
+    [label]="'suppliers.fields.status' | transloco"
+    [options]="statusOptions(statusLabels)"
+    [(value)]="statusDraft"
+  />
+</app-filter-bar>
+
+<app-data-table
+  [caption]="'suppliers.list.title' | transloco"
+  [columns]="columns(headers)"
+  [rows]="rows()"
+  [rowKey]="rowKey"
+  [loading]="suppliers.isLoading()"
+  [failed]="!!suppliers.error()"
+  [emptyHeading]="'suppliers.list.empty' | transloco"
+  [emptyMessage]="'suppliers.list.emptyHint' | transloco"
+  (retry)="suppliers.reload()"
+>
+  <ng-template appCell="name" [appCellOf]="rows()" let-row>
+    <a class="name" [routerLink]="['/suppliers', row.id]">{{ name(row) }}</a>
+    <span class="sub">{{ other(row) }}</span>
+  </ng-template>
+  <ng-template appCell="bank" [appCellOf]="rows()" let-row>
+    <span dir="ltr">{{ row.currentMaskedIban ?? '—' }}</span>
+    @if (row.hasPendingBankChange) {
+      <app-badge tone="warning">{{ 'suppliers.bank.pendingBadge' | transloco }}</app-badge>
+    }
+  </ng-template>
+  <ng-template appCell="status" [appCellOf]="rows()" let-row>
+    <app-badge [tone]="tones[row.status]">
+      {{ 'suppliers.status.' + statusKeys[row.status] | transloco }}
+    </app-badge>
+    @if (row.isInactiveInHr) {
+      <app-badge tone="danger">{{ 'suppliers.hr.inactiveBadge' | transloco }}</app-badge>
+    }
+  </ng-template>
+  <ng-template appCell="actions" [appCellOf]="rows()" let-row>
+    @if (!canManage()) {
+      —
+    } @else if (row.status === 2) {
+      <button
+        appIconButton
+        danger
+        icon="lock"
+        [label]="'suppliers.status.hold' | transloco"
+        [disabled]="busyId() === row.id"
+        (click)="changeStatus(row, 3)"
+      ></button>
+    } @else {
+      <button
+        appIconButton
+        icon="check"
+        [label]="'suppliers.status.activate' | transloco"
+        [disabled]="busyId() === row.id || row.isInactiveInHr"
+        (click)="changeStatus(row, 2)"
+      ></button>
+    }
+  </ng-template>
+</app-data-table>

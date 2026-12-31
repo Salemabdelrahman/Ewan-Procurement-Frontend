@@ -1,0 +1,7 @@
+@if (heading()) {
+  <header class="header">
+    <h2 class="heading">{{ heading() }}</h2>
+    <ng-content select="[cardActions]" />
+  </header>
+}
+<div class="body" [class.body--flush]="flush()"><ng-content /></div>

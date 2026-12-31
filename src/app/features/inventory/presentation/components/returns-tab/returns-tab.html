@@ -1,0 +1,120 @@
+@let headers =
+  {
+    product: 'inventory.fields.product' | transloco,
+    warehouse: 'inventory.fields.warehouse' | transloco,
+    quantity: 'inventory.fields.quantity' | transloco,
+    reason: 'inventory.fields.reason' | transloco,
+    by: 'inventory.fields.requestedBy' | transloco,
+    issued: 'inventory.fields.issued' | transloco,
+    returned: 'inventory.fields.returned' | transloco,
+    date: 'inventory.fields.date' | transloco,
+    actions: 'inventory.fields.actions' | transloco,
+  };
+
+<h2 class="section">{{ 'inventory.returns.mine' | transloco }}</h2>
+<app-data-table
+  [caption]="'inventory.returns.mine' | transloco"
+  [columns]="returnableColumns(headers)"
+  [rows]="returnable()"
+  [rowKey]="lineKey"
+  [loading]="queues.isLoading()"
+  [failed]="!!queues.error()"
+  [emptyHeading]="'inventory.returns.mineEmpty' | transloco"
+  [emptyMessage]="'inventory.returns.mineEmptyHint' | transloco"
+  (retry)="queues.reload()"
+>
+  <ng-template appCell="product" [appCellOf]="returnable()" let-row>
+    <span class="cell">
+      <span class="strong">{{ row.productName }}</span>
+      <small dir="ltr"
+        >{{ row.productCode }}
+        @if (row.lotNumber) {
+          · {{ row.lotNumber }}
+        }
+      </small>
+    </span>
+  </ng-template>
+  <ng-template appCell="issued" [appCellOf]="returnable()" let-row>
+    <app-quantity [value]="row.issued" [unit]="row.unit" />
+  </ng-template>
+  <ng-template appCell="returned" [appCellOf]="returnable()" let-row>
+    <app-quantity [value]="row.returned" />
+  </ng-template>
+  <ng-template appCell="actions" [appCellOf]="returnable()" let-row>
+    <button
+      *appCan="'PUR-Inventory-Operate'"
+      appButton
+      type="button"
+      size="sm"
+      (click)="giveBack(row)"
+    >
+      {{ 'inventory.returns.giveBack' | transloco }}
+    </button>
+  </ng-template>
+</app-data-table>
+
+<h2 class="section">{{ 'inventory.returns.pending' | transloco }}</h2>
+<app-data-table
+  [caption]="'inventory.returns.pending' | transloco"
+  [columns]="pendingColumns(headers)"
+  [rows]="pending()"
+  [rowKey]="rowKey"
+  [loading]="queues.isLoading()"
+  [failed]="!!queues.error()"
+  [emptyHeading]="'inventory.returns.pendingEmpty' | transloco"
+  [emptyMessage]="'inventory.returns.pendingEmptyHint' | transloco"
+  (retry)="queues.reload()"
+>
+  <ng-template appCell="product" [appCellOf]="pending()" let-row>
+    <span class="cell">
+      <span class="strong">{{ row.productName }}</span>
+      <small dir="ltr"
+        >{{ row.productCode }}
+        @if (row.lotNumber) {
+          · {{ row.lotNumber }}
+        }
+      </small>
+    </span>
+  </ng-template>
+  <ng-template appCell="quantity" [appCellOf]="pending()" let-row>
+    <app-quantity [value]="row.quantity" [unit]="row.unit" />
+  </ng-template>
+  <ng-template appCell="reason" [appCellOf]="pending()" let-row>
+    {{ row.reason }}
+  </ng-template>
+  <ng-template appCell="by" [appCellOf]="pending()" let-row>
+    <span class="cell">
+      <span>{{ row.requestedBy }}</span>
+      <small>{{ dateTime(row.requestedAt) }}</small>
+    </span>
+  </ng-template>
+  <ng-template appCell="actions" [appCellOf]="pending()" let-row>
+    <span class="row-actions">
+      @if (row.canReview) {
+        <button
+          *appCan="'PUR-Inventory-Approve'"
+          appButton
+          type="button"
+          size="sm"
+          variant="primary"
+          [loading]="busyId() === row.id"
+          (click)="inspect(row)"
+        >
+          {{ 'inventory.returns.inspect' | transloco }}
+        </button>
+        <button
+          *appCan="'PUR-Inventory-Approve'"
+          appButton
+          type="button"
+          size="sm"
+          [disabled]="busyId() === row.id"
+          (click)="reject(row)"
+        >
+          {{ 'inventory.returns.reject' | transloco }}
+        </button>
+      } @else {
+        <small>{{ 'inventory.corrections.waiting' | transloco }}</small>
+      }
+    </span>
+  </ng-template>
+</app-data-table>

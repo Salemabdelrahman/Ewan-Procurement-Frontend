@@ -1,0 +1,64 @@
+<app-dialog-shell icon="procurement" [heading]="'procurement.direct.title' | transloco">
+  <form class="form" [id]="formId" [formRoot]="form">
+    @if (failure(); as message) {
+      <app-alert tone="danger">{{ message.text ?? (message.key | transloco) }}</app-alert>
+    }
+    <app-select
+      [label]="'procurement.fields.supplier' | transloco"
+      [options]="supplierOptions()"
+      [loading]="suppliers.isLoading()"
+      [formField]="form.supplierId"
+    />
+    <app-date-input
+      [label]="'procurement.fields.requiredBy' | transloco"
+      [earliest]="today"
+      [formField]="form.requiredBy"
+    />
+    @for (line of form.lines; track $index) {
+      @let group = data.groups[$index];
+      <fieldset class="line">
+        <legend class="summary">
+          {{ group.productName }} — <app-quantity [value]="group.quantity" [unit]="group.uomName" />
+        </legend>
+        <div class="row">
+          <app-number-input
+            [label]="'procurement.fields.unitPrice' | transloco"
+            [decimals]="4"
+            [formField]="line.unitPrice"
+          />
+          <app-number-input
+            [label]="'procurement.fields.taxRate' | transloco"
+            [decimals]="2"
+            suffix="%"
+            [formField]="line.taxRate"
+          />
+        </div>
+      </fieldset>
+    }
+    <app-text-area
+      [label]="'procurement.fields.justification' | transloco"
+      [formField]="form.justification"
+    />
+    <p class="summary">
+      {{ 'procurement.fields.total' | transloco }}: {{ total().toLocaleString('en') }}
+    </p>
+    @if (overLimit()) {
+      <app-alert tone="warning">{{ 'procurement.direct.overLimit' | transloco }}</app-alert>
+    }
+  </form>
+  <ng-container dialogActions>
+    <button appButton type="button" (click)="ref.close()">
+      {{ 'common.cancel' | transloco }}
+    </button>
+    <button
+      appButton
+      type="submit"
+      variant="primary"
+      icon="check"
+      [attr.form]="formId"
+      [loading]="saving()"
+    >
+      {{ 'common.save' | transloco }}
+    </button>
+  </ng-container>
+</app-dialog-shell>

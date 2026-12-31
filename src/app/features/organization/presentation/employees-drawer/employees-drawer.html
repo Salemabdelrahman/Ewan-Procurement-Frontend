@@ -1,0 +1,39 @@
+<app-dialog-shell icon="users" [heading]="data.unitName">
+  <p class="count u-numeric">
+    {{ 'organization.chart.employees' | transloco }}: {{ data.employees.length }}
+  </p>
+  <app-search-input
+    [placeholder]="'organization.chart.searchEmployees' | transloco"
+    [(value)]="query"
+  />
+  <ul class="people">
+    @for (person of people(); track person.id) {
+      <li [class.manager]="person.isManager">
+        <span class="avatar"
+          ><app-icon [name]="person.isManager ? 'star' : 'user'" [size]="16"
+        /></span>
+        <div class="who">
+          <p class="name">
+            {{ person.name }}
+            @if (person.isManager) {
+              <span class="tag">{{ 'organization.fields.manager' | transloco }}</span>
+            }
+          </p>
+          <p class="meta u-numeric">
+            {{ person.id }}
+            @if (person.jobTitle) {
+              · {{ person.jobTitle }}
+            }
+          </p>
+        </div>
+      </li>
+    } @empty {
+      <app-empty-state
+        icon="users"
+        [heading]="
+          (query() ? 'organization.chart.noResults' : 'organization.chart.noEmployees') | transloco
+        "
+      />
+    }
+  </ul>
+</app-dialog-shell>

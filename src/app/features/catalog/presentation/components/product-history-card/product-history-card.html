@@ -1,0 +1,38 @@
+﻿@let headers =
+  {
+    at: 'catalog.history.at' | transloco,
+    action: 'catalog.history.action' | transloco,
+    changes: 'catalog.history.changes' | transloco,
+    user: 'catalog.history.user' | transloco,
+  };
+
+<app-card flush [heading]="'catalog.history.title' | transloco">
+  <app-data-table
+    [caption]="'catalog.history.title' | transloco"
+    [columns]="columns(headers)"
+    [rows]="rows()"
+    [rowKey]="rowKey"
+    [loading]="history.isLoading()"
+    [failed]="!!history.error()"
+    [emptyHeading]="'catalog.history.empty' | transloco"
+    (retry)="history.reload()"
+  >
+    <ng-template appCell="action" [appCellOf]="rows()" let-row>
+      {{ 'catalog.history.actions.' + row.action | transloco }}
+    </ng-template>
+    <ng-template appCell="changes" [appCellOf]="rows()" let-row>
+      <ul>
+        @for (change of row.changes; track change.field) {
+          <li>
+            {{ 'catalog.history.fields.' + change.field | transloco }}:
+            @if (change.before) {
+              <span class="before">{{ show(change.field, change.before) }}</span>
+              {{ arrow() }}
+            }
+            <bdi>{{ show(change.field, change.after) }}</bdi>
+          </li>
+        }
+      </ul>
+    </ng-template>
+  </app-data-table>
+</app-card>

@@ -1,0 +1,6 @@
+<app-card heading="Upload (simulated server)">
+  <app-file-upload label="Attachments" [uploader]="uploader" [(value)]="uploads" />
+</app-card>
+<app-card heading="Attachments and preview">
+  <app-attachment-list removable [files]="files()" (removed)="remove($event)" />
+</app-card>

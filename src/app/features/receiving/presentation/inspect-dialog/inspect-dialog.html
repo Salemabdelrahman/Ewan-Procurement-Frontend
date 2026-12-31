@@ -1,0 +1,53 @@
+<app-dialog-shell icon="check" [heading]="'receiving.inspect.title' | transloco">
+  <form class="form" [id]="formId" [formRoot]="form">
+    @if (failure(); as message) {
+      <app-alert tone="danger">{{ message.text ?? (message.key | transloco) }}</app-alert>
+    }
+    <p class="hint">{{ 'receiving.inspect.hint' | transloco }}</p>
+    @for (line of form.lines; track $index) {
+      @let item = receipt.lines[$index];
+      <fieldset class="line">
+        <legend class="summary">
+          {{ item.productName }} —
+          {{
+            'receiving.inspect.delivered'
+              | transloco: { quantity: item.receivedQuantity, unit: item.uomName }
+          }}
+        </legend>
+        <div class="row">
+          <app-number-input
+            [label]="'receiving.fields.accepted' | transloco"
+            [decimals]="4"
+            [formField]="line.accepted"
+          />
+          <app-number-input
+            [label]="'receiving.fields.rejected' | transloco"
+            [decimals]="4"
+            [formField]="line.rejected"
+          />
+          <app-number-input
+            [label]="'receiving.fields.held' | transloco"
+            [decimals]="4"
+            [formField]="line.held"
+          />
+        </div>
+        <app-text-input [label]="'receiving.fields.defect' | transloco" [formField]="line.reason" />
+      </fieldset>
+    }
+  </form>
+  <ng-container dialogActions>
+    <button appButton type="button" (click)="ref.close()">
+      {{ 'common.cancel' | transloco }}
+    </button>
+    <button
+      appButton
+      type="submit"
+      variant="primary"
+      icon="check"
+      [attr.form]="formId"
+      [loading]="saving()"
+    >
+      {{ 'common.save' | transloco }}
+    </button>
+  </ng-container>
+</app-dialog-shell>

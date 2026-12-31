@@ -1,0 +1,21 @@
+<h2 class="heading">
+  <button
+    class="toggle"
+    type="button"
+    [attr.aria-expanded]="expanded()"
+    [attr.aria-controls]="panelId"
+    (click)="expanded.set(!expanded())"
+  >
+    <app-icon
+      class="chevron"
+      [class.u-flip-rtl]="!expanded()"
+      [name]="expanded() ? 'chevron-down' : 'chevron-right'"
+      [size]="18"
+    />
+    <span class="label">{{ heading() }}</span>
+    <span class="count u-numeric">{{ count() }}</span>
+  </button>
+</h2>
+<div class="panel" role="region" [id]="panelId" [hidden]="!expanded()">
+  <div class="cards"><ng-content /></div>
+</div>

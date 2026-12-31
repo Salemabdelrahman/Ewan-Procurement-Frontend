@@ -1,0 +1,57 @@
+@let headers =
+  {
+    type: 'suppliers.documents.type' | transloco,
+    number: 'suppliers.documents.number' | transloco,
+    expiresAt: 'suppliers.documents.expiresAt' | transloco,
+    state: 'suppliers.fields.status' | transloco,
+    actions: 'suppliers.list.actions' | transloco,
+  };
+
+<app-card flush [heading]="'suppliers.documents.title' | transloco">
+  <button cardActions appButton type="button" size="sm" icon="plus" (click)="openAdd()">
+    {{ 'suppliers.documents.add' | transloco }}
+  </button>
+  @if (missing().length) {
+    <app-alert tone="warning">
+      {{ 'suppliers.documents.missing' | transloco }}
+      @for (type of missing(); track type) {
+        <button appButton type="button" size="sm" variant="ghost" (click)="openAdd(type)">
+          {{ isKnown(type) ? (typeKey(type) | transloco) : type }}
+        </button>
+      }
+    </app-alert>
+  } @else if (compliance.hasValue() && compliance.value().isCompliant) {
+    <app-alert tone="success">{{ 'suppliers.documents.compliant' | transloco }}</app-alert>
+  }
+  <app-data-table
+    [caption]="'suppliers.documents.title' | transloco"
+    [columns]="columns(headers)"
+    [rows]="rows()"
+    [rowKey]="rowKey"
+    [loading]="compliance.isLoading()"
+    [failed]="!!compliance.error()"
+    [emptyHeading]="'suppliers.documents.empty' | transloco"
+    (retry)="compliance.reload()"
+  >
+    <ng-template appCell="type" [appCellOf]="rows()" let-row>
+      {{ isKnown(row.type) ? (typeKey(row.type) | transloco) : row.type }}
+    </ng-template>
+    <ng-template appCell="state" [appCellOf]="rows()" let-row>
+      @if (row.isExpired) {
+        <app-badge tone="danger">{{ 'suppliers.documents.expired' | transloco }}</app-badge>
+      } @else if (row.isExpiringSoon) {
+        <app-badge tone="warning">{{ 'suppliers.documents.expiringSoon' | transloco }}</app-badge>
+      } @else {
+        <app-badge tone="success">{{ 'suppliers.documents.valid' | transloco }}</app-badge>
+      }
+    </ng-template>
+    <ng-template appCell="actions" [appCellOf]="rows()" let-row>
+      <button
+        appIconButton
+        icon="eye"
+        [label]="'suppliers.documents.view' | transloco"
+        (click)="files.open('Supplier', supplierId(), row.evidenceId)"
+      ></button>
+    </ng-template>
+  </app-data-table>
+</app-card>

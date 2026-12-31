@@ -1,0 +1,41 @@
+@let title = 'reports.page.title' | transloco;
+<app-page-header [heading]="title" [subheading]="'reports.page.subtitle' | transloco">
+  <button appButton type="button" icon="upload" [loading]="exporting()" (click)="exportCsv()">
+    {{ 'reports.export' | transloco }}
+  </button>
+</app-page-header>
+
+<app-card>
+  <div class="filters">
+    <app-select
+      [label]="'reports.report' | transloco"
+      [options]="options(title)"
+      [value]="selected().key"
+      (valueChange)="choose($event)"
+    />
+    @if (selected().dateRange) {
+      <app-date-input [label]="'reports.from' | transloco" [(value)]="from" />
+      <app-date-input [label]="'reports.to' | transloco" [(value)]="to" />
+    }
+    @for (item of selected().toggles ?? []; track item) {
+      <app-checkbox
+        [label]="'reports.toggles.' + item | transloco"
+        [checked]="!!toggles()[item]"
+        (checkedChange)="toggle(item, $event)"
+      />
+    }
+  </div>
+</app-card>
+
+<app-data-table
+  [caption]="'reports.names.' + selected().key | transloco"
+  [columns]="columns(selected().key + '|' + title)"
+  [rows]="rows()"
+  [rowKey]="rowKey"
+  [loading]="data.isLoading()"
+  [failed]="!!data.error()"
+  [emptyHeading]="'reports.empty' | transloco"
+  [emptyMessage]="'reports.emptyHint' | transloco"
+  (retry)="data.reload()"
+/>
+<app-paginator [total]="total()" [(page)]="page" [(pageSize)]="pageSize" />

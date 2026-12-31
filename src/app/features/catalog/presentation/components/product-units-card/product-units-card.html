@@ -1,0 +1,37 @@
+@let headers =
+  {
+    code: 'catalog.fields.code' | transloco,
+    unit: 'catalog.conversions.unit' | transloco,
+    equals: 'catalog.conversions.equals' | transloco,
+  };
+
+<app-card flush [heading]="'catalog.conversions.title' | transloco">
+  @if (canManage()) {
+    <button
+      cardActions
+      appButton
+      type="button"
+      size="sm"
+      icon="plus"
+      [disabled]="loading() || failed() || !available().length"
+      (click)="openAdd()"
+    >
+      {{ 'catalog.conversions.add' | transloco }}
+    </button>
+  }
+  <app-data-table
+    [caption]="'catalog.conversions.title' | transloco"
+    [columns]="columns(headers)"
+    [rows]="conversions()"
+    [rowKey]="rowKey"
+    [loading]="loading()"
+    [failed]="failed()"
+    [emptyHeading]="'catalog.conversions.empty' | transloco"
+    [emptyMessage]="'catalog.conversions.emptyHint' | transloco"
+    (retry)="changed.emit()"
+  >
+    <ng-template appCell="equals" [appCellOf]="conversions()" let-row>
+      {{ row.unitsInBase }} {{ baseUnit() }}
+    </ng-template>
+  </app-data-table>
+</app-card>

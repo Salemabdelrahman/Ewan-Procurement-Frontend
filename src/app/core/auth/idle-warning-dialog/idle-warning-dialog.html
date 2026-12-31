@@ -1,0 +1,16 @@
+<app-dialog-shell
+  [heading]="'ui.idle.title' | transloco"
+  icon="clock"
+  tone="warning"
+  [closable]="false"
+>
+  <p>{{ 'ui.idle.message' | transloco: { seconds: seconds() } }}</p>
+  <ng-container dialogActions>
+    <button appButton type="button" (click)="ref.close(true)">
+      {{ 'ui.idle.logout' | transloco }}
+    </button>
+    <button appButton type="button" variant="primary" cdkFocusInitial (click)="ref.close(false)">
+      {{ 'ui.idle.stay' | transloco }}
+    </button>
+  </ng-container>
+</app-dialog-shell>

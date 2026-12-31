@@ -1,0 +1,142 @@
+@if (warehouse.hasValue()) {
+  @let item = warehouse.value();
+  <app-page-header
+    [heading]="item.name"
+    [subheading]="item.code"
+    [crumbs]="[
+      { label: 'warehouses.list.title' | transloco, link: '/warehouses' },
+      { label: item.code },
+    ]"
+  >
+    @if (canManage()) {
+      <button
+        appButton
+        type="button"
+        [icon]="item.isActive ? 'lock' : 'check'"
+        [disabled]="saving()"
+        (click)="toggle(item)"
+      >
+        {{
+          (item.isActive ? 'warehouses.status.deactivate' : 'warehouses.status.activate')
+            | transloco
+        }}
+      </button>
+      <button appButton type="button" variant="primary" icon="edit" (click)="openEdit(item)">
+        {{ 'warehouses.form.editTitle' | transloco }}
+      </button>
+    }
+  </app-page-header>
+
+  @if (!item.isActive) {
+    <app-alert tone="warning">{{ 'warehouses.details.inactiveAlert' | transloco }}</app-alert>
+  }
+
+  <ul class="stats">
+    <li class="stat">
+      <span class="stat-icon"><app-icon name="building" /></span>
+      <span class="stat-value">{{ activeLocations(item) }}</span>
+      <span class="stat-label">{{ 'warehouses.fields.activeLocations' | transloco }}</span>
+    </li>
+    <li class="stat">
+      <span class="stat-icon"><app-icon name="product" /></span>
+      <span class="stat-value">{{ item.stockedProducts }}</span>
+      <span class="stat-label">{{ 'warehouses.fields.stockedProducts' | transloco }}</span>
+    </li>
+    <li class="stat">
+      <span class="stat-icon"><app-icon name="user" /></span>
+      <span class="stat-value stat-value--text">{{ item.managerName ?? '—' }}</span>
+      <span class="stat-label">{{ 'warehouses.fields.manager' | transloco }}</span>
+    </li>
+  </ul>
+
+  <app-card [heading]="'warehouses.details.title' | transloco">
+    <app-key-value-list>
+      <app-key-value [label]="'warehouses.fields.code' | transloco">
+        <span dir="ltr">{{ item.code }}</span>
+      </app-key-value>
+      <app-key-value [label]="'warehouses.fields.branch' | transloco">
+        {{ item.branchId }}
+      </app-key-value>
+      <app-key-value [label]="'warehouses.fields.status' | transloco">
+        <app-badge [tone]="item.isActive ? 'success' : 'neutral'">
+          {{ 'warehouses.status.' + (item.isActive ? 'active' : 'inactive') | transloco }}
+        </app-badge>
+      </app-key-value>
+      <app-key-value [label]="'warehouses.fields.productTypes' | transloco">
+        <span class="types">
+          @for (type of item.productTypes; track type) {
+            <app-badge tone="info">
+              {{ 'warehouses.types.' + typeKeys[type] | transloco }}
+            </app-badge>
+          } @empty {
+            <app-badge tone="neutral">{{ 'warehouses.types.all' | transloco }}</app-badge>
+          }
+        </span>
+      </app-key-value>
+    </app-key-value-list>
+  </app-card>
+
+  @let headers =
+    {
+      code: 'warehouses.locations.code' | transloco,
+      name: 'warehouses.locations.name' | transloco,
+      products: 'warehouses.fields.stockedProducts' | transloco,
+      status: 'warehouses.fields.status' | transloco,
+      actions: 'warehouses.list.actions' | transloco,
+    };
+  <app-card flush [heading]="'warehouses.locations.title' | transloco">
+    @if (canManage()) {
+      <button
+        cardActions
+        appButton
+        type="button"
+        size="sm"
+        icon="plus"
+        (click)="openLocation(item, null)"
+      >
+        {{ 'warehouses.locations.add' | transloco }}
+      </button>
+    }
+    <app-data-table
+      [caption]="'warehouses.locations.title' | transloco"
+      [columns]="columns(headers)"
+      [rows]="item.locations"
+      [rowKey]="rowKey"
+      [emptyHeading]="'warehouses.locations.empty' | transloco"
+    >
+      <ng-template appCell="status" [appCellOf]="item.locations" let-row>
+        <app-badge [tone]="row.isActive ? 'success' : 'neutral'">
+          {{ 'warehouses.status.' + (row.isActive ? 'active' : 'inactive') | transloco }}
+        </app-badge>
+      </ng-template>
+      <ng-template appCell="actions" [appCellOf]="item.locations" let-row>
+        @if (!canManage()) {
+          —
+        } @else {
+          <button
+            appIconButton
+            icon="edit"
+            [label]="'warehouses.locations.renameTitle' | transloco"
+            (click)="openLocation(item, row)"
+          ></button>
+          <button
+            appIconButton
+            [danger]="row.isActive"
+            [icon]="row.isActive ? 'lock' : 'check'"
+            [label]="
+              (row.isActive ? 'warehouses.status.deactivate' : 'warehouses.status.activate')
+                | transloco
+            "
+            [disabled]="saving()"
+            (click)="toggleLocation(item, row)"
+          ></button>
+        }
+      </ng-template>
+    </app-data-table>
+  </app-card>
+} @else if (warehouse.error()) {
+  <app-error-state (retry)="warehouse.reload()" />
+} @else {
+  <app-skeleton height="3rem" />
+  <app-skeleton height="12rem" />
+}

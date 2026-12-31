@@ -1,0 +1,26 @@
+:host {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+  gap: var(--space-4);
+  align-items: end;
+}
+
+.cell {
+  display: grid;
+  gap: var(--space-1);
+
+  small {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+}
+
+.strong {
+  font-weight: 700;
+}

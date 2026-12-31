@@ -1,0 +1,15 @@
+﻿@if (items().length) {
+  <app-alert tone="warning" [heading]="'catalog.similar.title' | transloco">
+    {{ 'catalog.similar.hint' | transloco }}
+    <ul>
+      @for (item of items(); track item.id) {
+        <li>
+          <!-- A new tab, so that the form is not lost. -->
+          <a target="_blank" [routerLink]="['/catalog/products', item.id]">
+            <bdi>{{ item.code }}</bdi> — {{ label(item) }}
+          </a>
+        </li>
+      }
+    </ul>
+  </app-alert>
+}

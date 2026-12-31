@@ -1,0 +1,74 @@
+@if (visible()) {
+  <div
+    class="node"
+    role="button"
+    tabindex="0"
+    [class.inactive]="!unit().isActive"
+    [class.selected]="selectedId() === unit().id"
+    [class.matched]="search()?.matched?.has(unit().id)"
+    (click)="selected.emit(unit())"
+    (keydown.enter)="selected.emit(unit())"
+    (keydown.space)="$event.preventDefault(); selected.emit(unit())"
+  >
+    @if (unit().children.length) {
+      <button
+        class="toggle"
+        type="button"
+        [attr.aria-expanded]="open()"
+        [attr.aria-label]="
+          (open() ? 'organization.chart.collapse' : 'organization.chart.expand') | transloco
+        "
+        (click)="$event.stopPropagation(); toggled.emit(unit())"
+      >
+        <app-icon
+          [class.u-flip-rtl]="!open()"
+          [name]="open() ? 'chevron-down' : 'chevron-right'"
+          [size]="16"
+        />
+      </button>
+    } @else {
+      <span class="toggle placeholder"></span>
+    }
+    <div class="body">
+      <p class="title">
+        <app-icon name="organization" [size]="16" />
+        <strong>{{ name() }}</strong>
+        <span class="chip">{{ unit().type.name }}</span>
+        @if (unit().code) {
+          <span class="chip code u-numeric">{{ unit().code }}</span>
+        }
+        @if (!unit().isActive) {
+          <span class="chip off">{{ 'organization.inactive' | transloco }}</span>
+        }
+      </p>
+      <p class="manager">
+        <app-icon name="user" [size]="14" />
+        {{ 'organization.fields.manager' | transloco }}:
+        {{ unit().manager?.name ?? ('organization.notSet' | transloco) }}
+      </p>
+    </div>
+    <span class="count u-numeric" [title]="'organization.chart.ownCount' | transloco">
+      <app-icon name="users" [size]="14" />{{ index().ownCount.get(unit().id) ?? 0 }}
+    </span>
+    @if (total() !== own()) {
+      <span class="count total u-numeric" [title]="'organization.chart.totalCount' | transloco">
+        Σ {{ total() }}
+      </span>
+    }
+  </div>
+  @if (open() && unit().children.length) {
+    <div class="children">
+      @for (child of unit().children; track child.id) {
+        <app-chart-node
+          [unit]="child"
+          [index]="index()"
+          [expanded]="expanded()"
+          [search]="search()"
+          [selectedId]="selectedId()"
+          (selected)="selected.emit($event)"
+          (toggled)="toggled.emit($event)"
+        />
+      }
+    </div>
+  }
+}

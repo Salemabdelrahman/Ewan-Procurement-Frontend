@@ -1,0 +1,6 @@
+<app-dialog-shell heading="Sample">
+  <p>Focus stays inside, Esc closes, and focus returns to the button that opened it.</p>
+  <ng-container dialogActions>
+    <button appButton type="button" variant="primary" (click)="ref.close()">OK</button>
+  </ng-container>
+</app-dialog-shell>

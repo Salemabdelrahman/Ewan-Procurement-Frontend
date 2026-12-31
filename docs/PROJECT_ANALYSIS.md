@@ -1,218 +1,165 @@
-# Project Analysis: Ewan Procurement Frontend
+# Project analysis: Ewan Procurement web client
 
-> **Purpose:** a single, complete description of this project so that a developer or an AI
-> model can understand everything without scanning the codebase.
-> **How to extend:** add to the relevant section, add a row to the change log (section 12),
-> and update "Last updated". Keep facts verifiable; mark unknowns as _Open_.
+> The complete description of this project for a new developer, a reviewer or an AI assistant.
+> When something changes, update the section and add a row to the change log.
 
-**Last updated:** 2026-11-22 · **Phase:** 0 (Foundation) complete
-
----
+**Last updated:** 2026-11-24
 
 ## 1. Context
 
-- **Business:** frontend for the company's **procurement (المشتريات)** system, part of the
-  Ewan ERP family of apps.
-- **Origin of the task:** the manager asked for (1) an Angular project structure following
-  best practices, clean architecture and modular design; (2) shared components;
-  (3) a git repo, personal for now until a company repo exists; (4) a login component as
-  the first screen; (5) **first deliverable: the structure plus a full plan to review together.**
-- **Backend:** not available yet. The login is UI only and makes no API calls.
-- **Plan document:** [ARCHITECTURE_PLAN.md](ARCHITECTURE_PLAN.md) has the roadmap and the open decisions.
+- Frontend of the **Procurement & Inventory Management System**. The roadmap (phases 0-10,
+  releases R1-R3) is the manager's README for the whole system.
+- The manager asked for: a professional structure (clean architecture, modular), shared
+  components (login, file preview, interceptors, popups, ...), and a design close to the other
+  Ewan systems.
+- No backend exists yet. Development builds use in-memory gateways; production builds answer
+  "the sign-in service is not connected" and never fake a login.
 
-## 2. Tech stack and versions
+## 2. Architecture
 
-| Item                                                              | Version | Notes                                                                                                               |
-| ----------------------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------- |
-| Node.js                                                           | 24.19.0 |                                                                                                                     |
-| npm                                                               | 11.17.0 | pinned via `packageManager`                                                                                         |
-| Angular (core, common, forms, router, platform-browser, compiler) | 22.3.0  | standalone components, **zoneless** (no `zone.js` dependency)                                                       |
-| Angular CLI / `@angular/build`                                    | 22.3.0  | esbuild/Vite `application` builder                                                                                  |
-| TypeScript                                                        | 6.0.3   | `baseUrl` is deprecated in TS 6, so `paths` use `./`-relative entries                                               |
-| RxJS                                                              | 7.8.2   |                                                                                                                     |
-| PrimeNG                                                           | 22.1.5  | **installed but not used**. Showed a PrimeUI license warning, pending confirmation. No `@primeuix/themes` installed |
-| Vitest                                                            | 5.1.1   | via `@angular/build:unit-test`, jsdom 31 environment                                                                |
-| Prettier                                                          | 3.8.1   | `printWidth 100`, single quotes, Angular HTML parser                                                                |
+| Layer             | May import                     | Contains                                             |
+| ----------------- | ------------------------------ | ---------------------------------------------------- |
+| `shared/ui`, etc. | `shared` (not `business`)      | UI kit, utils, models. No application services       |
+| `shared/business` | `shared`                       | Display components with procurement meaning          |
+| `core`            | `shared/ui`, environments      | Auth, HTTP, errors, i18n, release switches           |
+| `layouts`         | `core`, `shared`               | Application shells and navigation                    |
+| `features/<name>` | `core`, `shared`, its own code | One module                                           |
+| `composition`     | everything                     | Gateway providers, module routes, development routes |
+| `app.*.ts`        | everything                     | Bootstrap                                            |
 
-Not installed yet: ESLint, Husky, commitlint, i18n library, state library, CI.
+Enforced by `eslint-plugin-boundaries` in `eslint.config.mjs`.
 
-## 3. Commands
+### Inside a feature
 
-```powershell
-npm.cmd install
-npm.cmd start                       # ng serve → http://localhost:4200 (development config)
-npm.cmd run build                   # production build → dist/angular-foundation-project
-npm.cmd test -- --watch=false       # Vitest, single run
-npx prettier --write .              # format
-```
+| Folder           | Contains                                                             |
+| ---------------- | -------------------------------------------------------------------- |
+| `domain`         | Types and rules in plain TypeScript                                  |
+| `application`    | Signal stores and flows, plus the gateway (abstract class) they need |
+| `infrastructure` | Gateway implementation: HTTP calls and mapping from the API model    |
+| `presentation`   | Pages and components                                                 |
 
-Verified on 2026-11-22: production and development builds succeed; 5/5 tests pass.
-Initial bundle is about 215 kB raw / 61 kB transferred. Login is a lazy chunk of about 47 kB.
+A small feature leaves out the folders it does not need.
 
-## 4. Folder structure (actual)
+### Add a module
 
-```text
-.
-├─ angular.json              Build config. Development swaps environment.ts → environment.development.ts
-├─ tsconfig.json             strict, strictTemplates, path aliases
-├─ tsconfig.app.json / tsconfig.spec.json
-├─ .prettierrc  .editorconfig  .gitignore  .vscode/
-├─ public/                   Served as-is at the site root
-│  ├─ favicon.ico
-│  └─ assets/images/         about_ewan.jpg (login background), authlogo.png (logo)
-├─ docs/
-│  ├─ ARCHITECTURE_PLAN.md   Plan, roadmap and decisions (for review with the manager)
-│  └─ PROJECT_ANALYSIS.md    This file
-└─ src/
-   ├─ index.html  main.ts  styles.scss
-   ├─ assets/fonts/CairoRegular.ttf      Copied to /assets via angular.json
-   ├─ environments/
-   │  ├─ environment.model.ts            AppEnvironment { production, apiBaseUrl }
-   │  ├─ environment.ts                  production: apiBaseUrl '/api'
-   │  └─ environment.development.ts      dev: apiBaseUrl 'http://localhost:5000/api' (placeholder)
-   └─ app/
-      ├─ app.ts / app.html / app.scss    Root component, only <router-outlet />
-      ├─ app.config.ts                   Providers: global error listeners, router, HttpClient
-      ├─ app.routes.ts                   Root routes
-      ├─ app.spec.ts
-      ├─ core/
-      │  ├─ README.md                    Layer rules
-      │  └─ config/api-base-url.token.ts API_BASE_URL InjectionToken (root, from environment)
-      ├─ shared/README.md                Layer rules. UI kit not built yet
-      ├─ layouts/
-      │  ├─ README.md
-      │  └─ auth-layout/                 Full-screen background image + centered <router-outlet />
-      └─ features/
-         ├─ README.md                    Feature anatomy and rules
-         └─ auth/
-            ├─ auth.routes.ts            AUTH_ROUTES: 'login' (lazy), '' → 'login'
-            └─ pages/login/              LoginPage component + spec
-```
+1. Create `features/<name>/<name>.routes.ts`.
+2. Set `load` for the module in `composition/module-routes.ts`. Until then it shows "coming soon".
+3. Add `public/i18n/<name>/ar.json` and `en.json` and `provideTranslocoScope('<name>')`.
+4. Provide its gateway in `composition/gateways.ts` and `gateways.development.ts`.
 
-Folders that are documented but have no files yet (git does not track empty folders):
-`core/interceptors|guards|services|models`, `shared/ui|directives|pipes|validators|utils|models`,
-`layouts/main-layout`, `features/auth/data-access|state|models`.
+The menu entry already exists in `layouts/main-layout/navigation.ts`.
 
-## 5. Architecture
+## 3. HTTP
 
-### 5.1 Layers and allowed imports
+Interceptors, outermost first. All of them act on our API only; no header reaches another host.
 
-| Layer        | Alias         | Contains                                                       | May import                         |
-| ------------ | ------------- | -------------------------------------------------------------- | ---------------------------------- |
-| core         | `@core/*`     | Singletons: config tokens, interceptors, guards, root services | Angular, libs, `@env`              |
-| shared       | `@shared/*`   | Stateless, business-agnostic UI, pipes, directives, utils      | Angular, UI lib, `@shared`         |
-| layouts      | `@layouts/*`  | App shells with `<router-outlet />`                            | `@core`, `@shared`                 |
-| features     | `@features/*` | One lazy folder per business domain                            | `@core`, `@shared`, its own folder |
-| environments | `@env/*`      | Build-time config                                              | none                               |
+| Interceptor  | Job                                                                |
+| ------------ | ------------------------------------------------------------------ |
+| loading      | Global progress bar (`SKIP_LOADING` to opt out)                    |
+| error        | Every failure becomes an `AppError`; failed commands show a toast  |
+| correlation  | `X-Correlation-Id`                                                 |
+| language     | `Accept-Language`                                                  |
+| idempotency  | `Idempotency-Key` when the caller uses `withIdempotencyKey()`      |
+| unauthorized | On 401: one shared refresh, then repeat; otherwise end the session |
+| retry        | GET only, after 0 / 502 / 503 / 504                                |
+| auth token   | `Authorization: Bearer`                                            |
 
-Features never import each other. These rules are documented in each layer's README.md.
-Automatic enforcement with ESLint is planned for Phase 1.
+- `mapHttpError` reads RFC 7807 ProblemDetails and the `{ IsSuccess, FailedReason, Message }`
+  envelope of the existing ERP APIs. Bodies of 5xx answers are never displayed.
+- Use `HANDLE_ERROR_LOCALLY` when the page shows the error. For `CONCURRENCY_CONFLICT`
+  call `dialogs.resolveConflict()`.
+- XHR is used instead of Fetch because Fetch cannot report upload progress.
 
-### 5.2 Feature anatomy (target)
+## 4. Authentication
 
-`<feature>.routes.ts`, `pages/` (smart), `components/` (presentational), `state/`
-(facade/signal store), `data-access/` (HTTP + DTO mappers), `models/`.
-Direction: pages → state → data-access → models.
+- `AuthGateway` is the port. `LoginFlow` handles credentials, code and forced password change.
+- "Remember me" uses localStorage, otherwise sessionStorage. Only `SessionStorage` knows this,
+  so moving to HttpOnly cookies changes one class.
+- Guards: `authGuard`, `guestGuard`, `permissionGuard(code)`, `releaseGuard(release)`,
+  `unsavedChangesGuard`. `*appCan="'code'"` hides elements. These are display rules; the server
+  must check every command.
+- Idle timeout warns one minute before the end. Sign-out in one tab signs out the others.
+- `returnUrl` accepts only paths inside the application.
 
-### 5.3 Routing (actual)
+## 5. Shared components
 
-```text
-''        → AuthLayout (loadComponent) + AUTH_ROUTES (loadChildren)
-  'login' → LoginPage (loadComponent), title "Ewan ERP | Sign in"
-  ''      → redirect 'login'
-'**'      → redirect 'login'
-```
+| Group      | Components                                                                                                                        |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Forms      | button, icon-button, text, password, number, text-area, date, select, checkbox, switch, radio-group, otp                          |
+| Popups     | `DialogService` (open, drawer, confirm, askReason, resolveConflict), `ToastService`, menu, tooltip                                |
+| Files      | file-upload, attachment-list, `FilePreviewService`                                                                                |
+| Data       | data-table, paginator, filter-bar, search-input, key-value                                                                        |
+| Feedback   | spinner, progress-bar, skeleton, empty-state, error-state, alert, badge, status-page                                              |
+| Navigation | page-header, breadcrumb, tabs, stepper, card, avatar, icon                                                                        |
+| Business   | document-status-badge, integration-status, workflow-timeline, approval-actions, quantity-breakdown, money, quantity, masked-value |
 
-The router uses `withComponentInputBinding()`, so route params bind to component `input()`s.
+Rules: form components work with Signal Forms (`[formField]`) or `[(value)]`; texts come from
+translations; styles use semantic tokens and logical properties; every control has a label.
 
-### 5.4 App providers (`app.config.ts`)
+File preview never renders HTML or SVG and never trusts the content type from the server.
 
-- `provideBrowserGlobalErrorListeners()`
-- `provideRouter(routes, withComponentInputBinding())`
-- `provideHttpClient(withFetch(), withInterceptors([]))`: interceptor list is empty and ready
-  for `core/interceptors`.
+## 5a. Workflow cycle (same as the HR system)
 
-## 6. Login page: detailed behavior
+The manager asked for the complete approval cycle of the HR system, in this order:
 
-File: `src/app/features/auth/pages/login/login-page.ts` (+ `.html`, `.scss`, `.spec.ts`).
+| Step                   | Screen (route)                                              | What it does                                                                                                                                                                                                                         |
+| ---------------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1. Organization        | `/organization` → `/:companyId/units` → `/:companyId/chart` | Companies with their managers; organization unit tree (add root, add child, edit, unique code, account code locked after creation); read-only chart with search, expand / collapse, zoom and the employees of a unit (manager first) |
+| 2. Workflow management | `/approvals/definitions`                                    | Workflow cards; assign a request type from a searchable list; steps dialog (order, time limit, units, skip condition)                                                                                                                |
+| 3. Workflow builder    | `/approvals/definitions/new`                                | Code, name, description; add steps; drag to reorder; time limit, skip condition, mandatory, units for "chosen units" steps; the same step can never follow itself; leaving with unsaved input asks first                             |
+| 4. Pending requests    | `/approvals?requestCode=`                                   | Requests waiting for the user, grouped by type; details and workflow history; approve (optional comment), reject (reason required), reassign for managers                                                                            |
+| 5. History             | `<app-workflow-request-actions>` on request lists           | History of every step (done, current, waiting, rejected, skipped, parallel tasks); submit for drafts, cancel for drafts and waiting requests                                                                                         |
 
-- **Form:** typed reactive `FormGroup` with `userName` (required), `password` (required),
-  `rememberMe` (boolean). All controls are `nonNullable`.
-- **State (signals):** `language` ('ar' default), `copy` (computed text for the current
-  language), `showPassword`, `submitted`, `showServiceUnavailable`.
-- **Submit:** marks everything touched. If invalid, shows "required" errors. If valid,
-  shows a notice that no backend is connected. It never fakes a successful login.
-- **i18n:** Arabic and English strings are hard-coded in a `LOGIN_COPY` constant inside the
-  component. The toggle switches `dir`/`lang` **on the card only**, not on `<html>`.
-  This is temporary and moves to the app-wide i18n solution in Phase 2.
-- **Accessibility:** `<label for>`, `aria-invalid`, `aria-describedby`, `role="alert"` on
-  errors, `role="status"` on the notice, `aria-label` on the password toggle, focus-visible
-  outlines, `prefers-reduced-motion` respected in the layout.
-- **UI:** native inputs with floating labels, an SVG eye icon, a gradient brand button and
-  a language button. PrimeNG is not used.
-- **Tests (3):** empty submit shows both errors; valid submit shows the "not connected"
-  notice; language toggle switches to English/LTR.
+Code: `features/organization`, `features/workflow` (pages, gateways, mocks in `composition/mock`) and the
+shared pieces in `shared/business/workflow` (progress timeline, request actions, task card and group).
+Admin pages need `admin.organization` / `admin.workflows`; the demo user has both.
+The HR "step component" dialogs (a form opened by a step instead of approve) are not built: they are
+specific to each HR request type.
 
-## 7. Styling and design tokens
+## 6. Design
 
-- Global `src/styles.scss`: Cairo `@font-face` (regular 400 only), box-sizing reset, base
-  colors, plus these tokens on `:root`:
-  `--ewan-brand #990c63`, `--ewan-brand-deep #7f0060`, `--ewan-title #10216c`,
-  `--ewan-text #3d4149`, `--ewan-danger #f4516c`.
-- Component styles are SCSS. The budget is a 4 kB warning / 8 kB error per component.
-- RTL is handled with logical properties (`inset-inline-start`, `padding-inline`).
-- _Open:_ the canonical brand color (`#990c63` vs `#a3257c` from the Core UI tokens).
+- Tokens in `src/styles/_tokens.scss`: primitives (raw values) and semantic names. Components use
+  semantic names only.
+- Brand `#a3257c`: the token of the Business and HR systems, and the closest to the logo pixels.
+- Status colours of the company are used for fills and icons. Status text uses darker shades,
+  because the originals are below WCAG AA as text.
 
-## 8. Configuration notes
+## 7. Decisions
 
-- `tsconfig.json`: `strict`, `noImplicitOverride`, `noPropertyAccessFromIndexSignature`,
-  `noImplicitReturns`, `noFallthroughCasesInSwitch`, `isolatedModules`, `module: preserve`;
-  Angular `strictTemplates`, `strictInjectionParameters`, `strictInputAccessModifiers`.
-- `angular.json`: component prefix `app`, SCSS by default, initial budget 500 kB warning /
-  1 MB error, assets from `public/` and `src/assets/`.
-- `index.html`: `lang="en"`. It should be set dynamically by a language service (Phase 2).
+| Date       | Decision                                       | Reason                                                                                |
+| ---------- | ---------------------------------------------- | ------------------------------------------------------------------------------------- |
+| 2026-11-24 | Angular CDK + own UI kit, PrimeNG removed      | PrimeNG 22 needs a paid licence; the manager asked for a free solution                |
+| 2026-11-24 | Stay on Angular 22                             | Going below 22 was only needed for PrimeNG 21                                         |
+| 2026-11-24 | Signal Forms, `httpResource` for reads         | Public API since Angular 22                                                           |
+| 2026-11-24 | No NgRx and no microfrontend now               | One team and a modular-monolith backend; module borders allow Native Federation later |
+| 2026-11-24 | Transloco with one scope per module            | One file for everything reached 186 KB in the Core system                             |
+| 2026-11-24 | `lucide` data instead of `@lucide/angular`     | The Angular package added 282 KB for 62 icons                                         |
+| 2026-11-24 | Native date input                              | Enough for now; a Hijri calendar is not in scope                                      |
+| 2026-12-02 | Separate .ts/.html/.scss, folder per component | Same layout in every area; inline templates had been used for some components only    |
+| 2026-12-02 | Shared hover motion with the HR timings        | One mixin file and tokens instead of values copied into each component                |
 
-## 9. Known gaps and technical debt
+## 8. Open questions
 
-| #   | Item                                                                                      | Planned in  |
-| --- | ----------------------------------------------------------------------------------------- | ----------- |
-| 1   | No ESLint, import-boundary rules, git hooks, commitlint or CI                             | Phase 1     |
-| 2   | Login text is hard-coded in the component, and language/direction does not apply app-wide | Phase 2     |
-| 3   | No auth service, interceptors or guards                                                   | Phase 2 / 4 |
-| 4   | No shared UI components yet. Login uses hand-written controls                             | Phase 3     |
-| 5   | Login not connected to the API ("remember me" has no effect)                              | Phase 4     |
-| 6   | No main layout (header/sidebar)                                                           | Phase 5     |
-| 7   | PrimeNG installed but unused, pending a license decision                                  | Decision D1 |
-| 8   | Only the Cairo Regular weight is loaded. Bold text is browser-synthesized or falls back   | Phase 3     |
-| 9   | Git repo has no commits or remote yet                                                     | Immediately |
+| Question                                                                          | Ask               |
+| --------------------------------------------------------------------------------- | ----------------- |
+| Which identity API: OIDC/JWT (README) or the existing `Security/Auth/Login` + OTP | Manager / backend |
+| Does this system replace the `purchasing` module of EwanHRFront?                  | Manager           |
+| Endpoints for organization, workflow set-up, request details and delegation       | Backend           |
+| Logo: HR company or holding? An SVG version is needed                             | Manager / design  |
+| Document status names (Phase 0 may rename some)                                   | Business          |
+| Permission codes                                                                  | Backend           |
 
-## 10. Decisions log
+## 9. Known limits
 
-| Date       | Decision                                                                | Reason                                                                      |
-| ---------- | ----------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| 2026-11-22 | Standalone + signals + zoneless, no NgModules                           | Angular 22 defaults and current style guide                                 |
-| 2026-11-22 | Layers: core / shared / layouts / features, with path aliases           | Clean, modular structure with one-way dependencies                          |
-| 2026-11-22 | Layouts moved out of `shared/` into their own `layouts/` layer          | Layouts are app shells that use core services; `shared` must stay stateless |
-| 2026-11-22 | Feature routes exposed as `AUTH_ROUTES` and mounted with `loadChildren` | Each feature owns its routes and is lazy-loaded                             |
-| 2026-11-22 | Native controls for login, PrimeNG not initialized                      | PrimeUI license warning seen in preview                                     |
-| 2026-11-22 | `API_BASE_URL` token instead of importing `environment` in services     | Testability and swapping environments                                       |
+- PDF preview uses the browser viewer. Browsers without one (some phones) need the download button.
+- Uploaded files are checked by extension, size and first bytes. The server must validate and scan again.
+- `select` is single choice only.
+- No dark theme yet; the tokens are ready for it.
 
-Pending decisions D1 to D7 are listed in [ARCHITECTURE_PLAN.md §7](ARCHITECTURE_PLAN.md#7-decisions-needed).
+## 10. Change log
 
-## 11. Guidance for AI assistants and new developers
-
-- Generate new code in the right layer (section 5). Use path aliases, not deep relative imports.
-- New feature: create `features/<name>/<name>.routes.ts` exporting `<NAME>_ROUTES` and mount
-  it in `app.routes.ts` with `loadChildren`.
-- Components: standalone, `inject()`, `input()`/`output()`, signals, `@if`/`@for`, and file names
-  without `.component` suffixes.
-- Never call `HttpClient` from a page. Go through `data-access/` (and `state/` when it exists).
-- Every user-facing string must support Arabic and English. Every layout must work in RTL.
-- Run `npm.cmd run build` and `npm.cmd test -- --watch=false` before opening a PR.
-
-## 12. Change log
-
-| Date       | Change                                                                                                                                                                                                                     |
-| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2026-11-22 | Phase 0: project created (Angular 22.3, PrimeNG dependency, Cairo font, Ewan assets), login page and auth layout built                                                                                                     |
-| 2026-11-22 | Restructured into core/shared/layouts/features. Added path aliases, environments, `API_BASE_URL` token, HttpClient, `AUTH_ROUTES`, explicit `strict`/`strictTemplates`, layer READMEs, architecture plan and this analysis |
+| Date       | Change                                                                                                                                |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-11-22 | Project created: login page and auth layout                                                                                           |
+| 2026-11-24 | Renamed to `ewan-procurement`; restructured to match the backend modules; core, UI kit, login flow, layouts, tests, lint and CI added |
+| 2026-11-30 | Workflow cycle as in the HR system: organization, workflow management and builder, pending requests, step history and request actions |

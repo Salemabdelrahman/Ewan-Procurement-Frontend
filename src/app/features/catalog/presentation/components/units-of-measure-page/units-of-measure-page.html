@@ -1,0 +1,33 @@
+@let headers =
+  {
+    code: 'catalog.fields.code' | transloco,
+    nameAr: 'catalog.fields.nameAr' | transloco,
+    nameEn: 'catalog.fields.nameEn' | transloco,
+    decimalPlaces: 'catalog.fields.decimalPlaces' | transloco,
+  };
+
+<app-page-header
+  [heading]="'catalog.units.title' | transloco"
+  [subheading]="'catalog.units.subtitle' | transloco"
+  [crumbs]="[
+    { label: 'catalog.products.title' | transloco, link: '/catalog/products' },
+    { label: 'catalog.units.title' | transloco },
+  ]"
+>
+  @if (canManage()) {
+    <button appButton type="button" variant="primary" icon="plus" (click)="open()">
+      {{ 'catalog.units.add' | transloco }}
+    </button>
+  }
+</app-page-header>
+
+<app-data-table
+  [caption]="'catalog.units.title' | transloco"
+  [columns]="columns(headers)"
+  [rows]="rows()"
+  [rowKey]="rowKey"
+  [loading]="units.isLoading()"
+  [failed]="!!units.error()"
+  [emptyHeading]="'catalog.units.empty' | transloco"
+  (retry)="units.reload()"
+/>

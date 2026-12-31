@@ -1,0 +1,22 @@
+<app-page-header
+  [heading]="'dashboard.welcome' | transloco: { name: name() }"
+  [subheading]="'dashboard.subtitle' | transloco"
+/>
+
+@if (data.error()) {
+  <app-error-state (retry)="data.reload()" />
+} @else if (!data.hasValue()) {
+  <app-skeleton height="10rem" />
+} @else {
+  @let figures = data.value();
+  <ul class="tiles">
+    @for (tile of tiles(); track tile.field) {
+      <li>
+        <a class="tile" [routerLink]="tile.link" [queryParams]="tile.query">
+          <span class="value" dir="ltr">{{ figure(figures, tile.field) }}</span>
+          <span class="label">{{ 'dashboard.tiles.' + tile.field | transloco }}</span>
+        </a>
+      </li>
+    }
+  </ul>
+}

@@ -1,0 +1,49 @@
+@let headers =
+  {
+    warehouse: 'catalog.limits.warehouse' | transloco,
+    minimum: 'catalog.limits.minimum' | transloco,
+    reorderPoint: 'catalog.limits.reorderPoint' | transloco,
+    maximum: 'catalog.limits.maximum' | transloco,
+    actions: 'catalog.products.columns.actions' | transloco,
+  };
+
+<app-card flush [heading]="'catalog.limits.title' | transloco">
+  @if (canManage()) {
+    <button
+      cardActions
+      appButton
+      type="button"
+      size="sm"
+      icon="plus"
+      [disabled]="loading() || failed() || !available().length"
+      (click)="open(null)"
+    >
+      {{ 'catalog.limits.add' | transloco }}
+    </button>
+  }
+  @if (noWarehouses()) {
+    <app-alert tone="info">{{ 'catalog.limits.noWarehouses' | transloco }}</app-alert>
+  }
+  <app-data-table
+    [caption]="'catalog.limits.title' | transloco"
+    [columns]="columns(headers)"
+    [rows]="limits()"
+    [rowKey]="rowKey"
+    [loading]="loading()"
+    [failed]="failed()"
+    [emptyHeading]="'catalog.limits.empty' | transloco"
+    [emptyMessage]="'catalog.limits.emptyHint' | transloco"
+    (retry)="changed.emit()"
+  >
+    <ng-template appCell="actions" [appCellOf]="limits()" let-row>
+      @if (canManage()) {
+        <button
+          appIconButton
+          icon="edit"
+          [label]="'catalog.limits.edit' | transloco"
+          (click)="open(row)"
+        ></button>
+      }
+    </ng-template>
+  </app-data-table>
+</app-card>

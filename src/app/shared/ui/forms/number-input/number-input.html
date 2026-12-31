@@ -1,0 +1,26 @@
+<app-form-field [control]="this">
+  <span class="app-control-wrap">
+    <input
+      #input
+      class="app-control u-numeric"
+      [class.with-suffix]="suffix()"
+      type="text"
+      inputmode="decimal"
+      autocomplete="off"
+      [id]="inputId()"
+      [name]="name()"
+      [placeholder]="placeholder()"
+      [value]="text()"
+      [disabled]="disabled()"
+      [readonly]="readonly()"
+      [attr.aria-required]="required() || null"
+      [attr.aria-invalid]="showErrors() || null"
+      [attr.aria-describedby]="describedBy()"
+      (input)="onInput(input)"
+      (blur)="onBlur()"
+    />
+    @if (suffix()) {
+      <span class="app-control-affix app-control-affix--end suffix">{{ suffix() }}</span>
+    }
+  </span>
+</app-form-field>

@@ -1,0 +1,16 @@
+<div class="bar" aria-hidden="true">
+  @for (part of parts(); track part.key) {
+    <span [class]="part.key" [style.inline-size.%]="part.percent"></span>
+  }
+</div>
+<dl>
+  @for (row of rows(); track row.key) {
+    <div class="row">
+      <dt>
+        <span [class]="'dot ' + row.key" aria-hidden="true"></span>
+        {{ 'quantity.' + row.key | transloco }}
+      </dt>
+      <dd><app-quantity [value]="row.value" [unit]="unit()" /></dd>
+    </div>
+  }
+</dl>

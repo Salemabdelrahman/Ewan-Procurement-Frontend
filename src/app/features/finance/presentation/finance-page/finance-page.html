@@ -1,0 +1,16 @@
+<app-page-header
+  [heading]="'finance.page.title' | transloco"
+  [subheading]="'finance.page.subtitle' | transloco"
+/>
+
+<app-tabs [label]="'finance.page.title' | transloco" [(selected)]="selected">
+  <ng-template appTab="invoices" [label]="'finance.tabs.invoices' | transloco">
+    <app-invoices-tab />
+  </ng-template>
+  <ng-template appTab="payments" [label]="'finance.tabs.payments' | transloco">
+    <app-payments-tab />
+  </ng-template>
+  <ng-template appTab="accounting" [label]="'finance.tabs.accounting' | transloco">
+    <app-accounting-tab />
+  </ng-template>
+</app-tabs>

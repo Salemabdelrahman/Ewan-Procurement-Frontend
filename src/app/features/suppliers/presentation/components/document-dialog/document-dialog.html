@@ -1,0 +1,49 @@
+<app-dialog-shell icon="file-text" [heading]="'suppliers.documents.add' | transloco">
+  <form class="form" [id]="formId" [formRoot]="form">
+    @if (failure(); as message) {
+      <app-alert tone="danger">{{ message.text ?? (message.key | transloco) }}</app-alert>
+    }
+    <app-select
+      [label]="'suppliers.documents.type' | transloco"
+      [options]="typeOptions()"
+      [formField]="form.type"
+    />
+    <div class="row">
+      <app-text-input
+        ltr
+        [label]="'suppliers.documents.number' | transloco"
+        [formField]="form.number"
+      />
+      <app-date-input
+        [label]="'suppliers.documents.expiresAt' | transloco"
+        [earliest]="earliest"
+        [formField]="form.expiresOn"
+      />
+    </div>
+    <app-file-upload
+      [label]="'suppliers.documents.file' | transloco"
+      [extensions]="['pdf', 'jpg', 'jpeg', 'png']"
+      [maxFiles]="1"
+      [disabled]="saving() || evidenceSaved()"
+      [(value)]="files"
+    />
+    @if (showFileError() && !evidenceSaved() && !hasFile()) {
+      <app-alert tone="danger">{{ 'suppliers.documents.fileRequired' | transloco }}</app-alert>
+    }
+  </form>
+  <ng-container dialogActions>
+    <button appButton type="button" (click)="ref.close(false)">
+      {{ 'common.cancel' | transloco }}
+    </button>
+    <button
+      appButton
+      type="submit"
+      variant="primary"
+      icon="check"
+      [attr.form]="formId"
+      [loading]="saving()"
+    >
+      {{ 'common.save' | transloco }}
+    </button>
+  </ng-container>
+</app-dialog-shell>

@@ -1,0 +1,77 @@
+@let typeLabels =
+  {
+    stockItem: 'catalog.types.stockItem' | transloco,
+    directExpense: 'catalog.types.directExpense' | transloco,
+    fixedAsset: 'catalog.types.fixedAsset' | transloco,
+    service: 'catalog.types.service' | transloco,
+    projectItem: 'catalog.types.projectItem' | transloco,
+  };
+
+<app-dialog-shell
+  icon="product"
+  [heading]="(product ? 'catalog.products.edit' : 'catalog.products.add') | transloco"
+>
+  <form class="form" [id]="formId" [formRoot]="form">
+    @if (failure(); as message) {
+      <app-alert tone="danger">{{ message.text ?? (message.key | transloco) }}</app-alert>
+    }
+    @if (!product) {
+      <app-text-input ltr [label]="'catalog.fields.code' | transloco" [formField]="form.code" />
+    }
+    <div class="row">
+      <app-text-input [label]="'catalog.fields.nameAr' | transloco" [formField]="form.nameAr" />
+      <app-text-input ltr [label]="'catalog.fields.nameEn' | transloco" [formField]="form.nameEn" />
+    </div>
+    <app-similar-products
+      [name]="form.nameAr().value() || form.nameEn().value()"
+      [excludedId]="product?.id ?? null"
+    />
+    @if (!product) {
+      <div class="row">
+        <app-select
+          [label]="'catalog.fields.type' | transloco"
+          [options]="typeOptions(typeLabels)"
+          [formField]="form.type"
+        />
+        <app-select
+          [label]="'catalog.fields.baseUom' | transloco"
+          [options]="unitOptions()"
+          [formField]="form.baseUomId"
+        />
+      </div>
+    }
+    <app-select
+      clearable
+      [label]="'catalog.fields.category' | transloco"
+      [options]="categoryOptions"
+      [formField]="form.categoryId"
+    />
+    <app-text-input
+      [label]="'catalog.fields.aliases' | transloco"
+      [hint]="'catalog.products.aliasesHint' | transloco"
+      [formField]="form.aliases"
+    />
+    <app-text-area
+      [label]="'catalog.fields.description' | transloco"
+      [formField]="form.description"
+    />
+    <p class="hint">
+      {{ (product ? 'catalog.products.editHint' : 'catalog.products.pendingHint') | transloco }}
+    </p>
+  </form>
+  <ng-container dialogActions>
+    <button appButton type="button" (click)="ref.close(false)">
+      {{ 'common.cancel' | transloco }}
+    </button>
+    <button
+      appButton
+      type="submit"
+      variant="primary"
+      icon="check"
+      [attr.form]="formId"
+      [loading]="saving()"
+    >
+      {{ 'common.save' | transloco }}
+    </button>
+  </ng-container>
+</app-dialog-shell>

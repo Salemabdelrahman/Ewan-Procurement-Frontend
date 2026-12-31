@@ -1,0 +1,39 @@
+﻿<app-dialog-shell
+  icon="network"
+  [heading]="(category ? 'catalog.categories.edit' : 'catalog.categories.add') | transloco"
+>
+  <form class="form" [id]="formId" [formRoot]="form">
+    @if (failure(); as message) {
+      <app-alert tone="danger">{{ message.text ?? (message.key | transloco) }}</app-alert>
+    }
+    @if (!category) {
+      <app-text-input ltr [label]="'catalog.fields.code' | transloco" [formField]="form.code" />
+    }
+    <app-text-input [label]="'catalog.categories.name' | transloco" [formField]="form.name" />
+    <app-select
+      clearable
+      [label]="'catalog.categories.parent' | transloco"
+      [hint]="'catalog.categories.parentHint' | transloco"
+      [options]="parentOptions"
+      [formField]="form.parentId"
+    />
+    @if (category) {
+      <app-switch [label]="'catalog.categories.isActive' | transloco" [formField]="form.isActive" />
+    }
+  </form>
+  <ng-container dialogActions>
+    <button appButton type="button" (click)="ref.close(false)">
+      {{ 'common.cancel' | transloco }}
+    </button>
+    <button
+      appButton
+      type="submit"
+      variant="primary"
+      icon="check"
+      [attr.form]="formId"
+      [loading]="saving()"
+    >
+      {{ 'common.save' | transloco }}
+    </button>
+  </ng-container>
+</app-dialog-shell>

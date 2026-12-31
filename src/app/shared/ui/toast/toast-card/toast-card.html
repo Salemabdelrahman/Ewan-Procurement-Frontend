@@ -1,0 +1,11 @@
+<app-icon class="icon" [name]="icon()" [size]="20" />
+<p class="text">
+  {{ toast().text ?? (toast().key ?? '' | transloco: toast().params) }}
+</p>
+<button
+  appIconButton
+  icon="close"
+  [iconSize]="16"
+  [label]="'common.close' | transloco"
+  (click)="dismissed.emit()"
+></button>

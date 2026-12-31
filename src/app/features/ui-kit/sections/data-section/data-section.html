@@ -1,0 +1,45 @@
+<app-card heading="List screen" flush>
+  <div cardActions class="row">
+    <button appButton type="button" size="sm" (click)="state.set('ready')">Ready</button>
+    <button appButton type="button" size="sm" (click)="state.set('loading')">Loading</button>
+    <button appButton type="button" size="sm" (click)="state.set('failed')">Failed</button>
+    <button appButton type="button" size="sm" (click)="query.set('zzz')">Empty</button>
+  </div>
+  <app-filter-bar [activeCount]="query() ? 1 : 0" (cleared)="query.set('')">
+    <app-search-input filterSearch [(value)]="query" />
+    <app-text-input label="Requester" />
+    <app-date-input label="From" />
+  </app-filter-bar>
+  <app-data-table
+    caption="Requisitions"
+    selectable
+    [columns]="columns"
+    [rows]="page()"
+    [rowKey]="rowKey"
+    [loading]="state() === 'loading'"
+    [failed]="state() === 'failed'"
+    [(sort)]="sort"
+    [(selection)]="selection"
+    (retry)="state.set('ready')"
+  >
+    <ng-template appCell="amount" [appCellOf]="page()" let-row>
+      <app-money [amount]="row.amount" />
+    </ng-template>
+    <ng-template appCell="status" [appCellOf]="page()" let-row>
+      <app-document-status-badge [status]="row.status" />
+    </ng-template>
+    <ng-template appCell="actions">
+      <button appIconButton icon="eye" label="View"></button>
+      <button appIconButton icon="edit" label="Edit"></button>
+    </ng-template>
+  </app-data-table>
+  <app-paginator [total]="filtered().length" [(page)]="pageNumber" [(pageSize)]="pageSize" />
+</app-card>
+
+<app-card heading="Details">
+  <app-key-value-list>
+    <app-key-value label="Number">PR-2026-0001</app-key-value>
+    <app-key-value label="Requester">أحمد علي</app-key-value>
+    <app-key-value label="Empty value" />
+  </app-key-value-list>
+</app-card>

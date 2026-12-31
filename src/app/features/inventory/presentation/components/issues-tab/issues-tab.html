@@ -1,0 +1,64 @@
+@let headers =
+  {
+    date: 'inventory.fields.date' | transloco,
+    product: 'inventory.fields.product' | transloco,
+    warehouse: 'inventory.fields.warehouse' | transloco,
+    beneficiary: 'inventory.fields.beneficiary' | transloco,
+    status: 'inventory.fields.status' | transloco,
+    actions: 'inventory.fields.actions' | transloco,
+  };
+
+<app-data-table
+  [caption]="'inventory.tabs.issues' | transloco"
+  [columns]="columns(headers)"
+  [rows]="rows()"
+  [rowKey]="rowKey"
+  [loading]="issues.isLoading()"
+  [failed]="!!issues.error()"
+  [emptyHeading]="'inventory.issues.empty' | transloco"
+  [emptyMessage]="'inventory.issues.emptyHint' | transloco"
+  (retry)="issues.reload()"
+>
+  <ng-template appCell="product" [appCellOf]="rows()" let-row>
+    <span class="cell">
+      @for (line of row.lines; track line.id) {
+        <span>
+          <span class="strong">{{ line.productName }}</span>
+          — <app-quantity [value]="line.quantity" [unit]="line.unit" />
+        </span>
+      }
+    </span>
+  </ng-template>
+  <ng-template appCell="status" [appCellOf]="rows()" let-row>
+    <span class="cell">
+      <span>
+        <app-badge [tone]="row.acknowledged ? 'success' : 'warning'">
+          {{ 'inventory.issues.' + (row.acknowledged ? 'acknowledged' : 'pending') | transloco }}
+        </app-badge>
+      </span>
+      @if (row.reference) {
+        <small>{{ row.reference }}</small>
+      }
+    </span>
+  </ng-template>
+  <ng-template appCell="actions" [appCellOf]="rows()" let-row>
+    @if (row.canAcknowledge) {
+      <button
+        appButton
+        type="button"
+        size="sm"
+        variant="primary"
+        icon="check"
+        [disabled]="busyId() === row.id"
+        (click)="acknowledge(row)"
+      >
+        {{ 'inventory.issues.acknowledge' | transloco }}
+      </button>
+    } @else {
+      —
+    }
+  </ng-template>
+</app-data-table>
+@if (total() > 0) {
+  <app-paginator [(page)]="page" [(pageSize)]="pageSize" [total]="total()" />
+}
